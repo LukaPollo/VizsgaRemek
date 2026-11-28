@@ -23,5 +23,10 @@ namespace DesktopApp
         {
             
         }
+
+        private void lblLogo_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

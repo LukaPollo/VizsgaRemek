@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Guna.UI2.WinForms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,12 +17,11 @@ namespace DesktopApp.Forms
         public LoginForm()
         {
             InitializeComponent();
-
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-
+            ListaFrissites();
         }
 
         private void pnlLeft_Paint(object sender, PaintEventArgs e)
@@ -29,7 +29,7 @@ namespace DesktopApp.Forms
 
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private void btnLogin_Click_1(object sender, EventArgs e)
         {
             string username = txtUsername.Text;
             string password = txtPassword.Text;
@@ -40,9 +40,51 @@ namespace DesktopApp.Forms
                 mainForm.FormClosed += (s, args) => Close();
                 this.Hide();
                 mainForm.Show();
-            } else
+            } else if (cmbInstitution.SelectedIndex == -1 || cmbInstitution.Text.EndsWith("találat"))
+                {
+                    MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                } else
+                    {
+                        MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+        }
+
+        List<string> osszes = new List<string>();
+        private void ListaFrissites()
+        {
+            osszes.Clear();
+            osszes.AddRange(cmbInstitution.Items.Cast<string>());
+            cmbsearch_TextChanged(null, null);
+        }
+
+        private void cmbsearch_TextChanged(object sender, EventArgs e)
+        {
+            string szoveg = cmbsearch.Text.Trim().ToLower();
+
+            string[] talalatok = szoveg == ""
+                ? osszes.ToArray()
+                : osszes.Where(x => x.ToLower().Contains(szoveg)).ToArray();
+
+            cmbInstitution.Items.Clear();
+
+            if (talalatok.Length > 0)
             {
-                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (szoveg != "")
+                    cmbInstitution.Items.Add(talalatok.Length + " találat");
+
+                cmbInstitution.Items.AddRange(talalatok);
+                cmbInstitution.DropDownHeight = Math.Min(cmbInstitution.Items.Count, 4) * cmbInstitution.ItemHeight + 2;
+
+                if (szoveg != "")
+                    cmbInstitution.SelectedIndex = 0;
+            }
+            else
+            {
+                cmbInstitution.DroppedDown = false;
+                cmbInstitution.Items.Add("Nincs találat");
+                cmbInstitution.DropDownHeight = cmbInstitution.ItemHeight + 2;
+                cmbInstitution.SelectedIndex = 0;
             }
         }
     }

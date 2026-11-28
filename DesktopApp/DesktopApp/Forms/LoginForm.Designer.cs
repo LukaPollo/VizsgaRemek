@@ -30,6 +30,9 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             this.pnlLeft = new System.Windows.Forms.Panel();
+            this.cmbsearch = new Guna.UI2.WinForms.Guna2TextBox();
+            this.cmbInstitution = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.lblInstitution = new System.Windows.Forms.Label();
             this.lblVersion = new System.Windows.Forms.Label();
             this.lblDescription = new System.Windows.Forms.Label();
             this.lblBrand = new System.Windows.Forms.Label();
@@ -39,7 +42,7 @@
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnLogin = new System.Windows.Forms.Button();
+            this.btnLogin = new Guna.UI2.WinForms.Guna2Button();
             this.pnlLeft.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -48,6 +51,9 @@
             this.pnlLeft.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlLeft.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(35)))), ((int)(((byte)(58)))));
+            this.pnlLeft.Controls.Add(this.cmbsearch);
+            this.pnlLeft.Controls.Add(this.cmbInstitution);
+            this.pnlLeft.Controls.Add(this.lblInstitution);
             this.pnlLeft.Controls.Add(this.lblVersion);
             this.pnlLeft.Controls.Add(this.lblDescription);
             this.pnlLeft.Controls.Add(this.lblBrand);
@@ -57,6 +63,73 @@
             this.pnlLeft.TabIndex = 0;
             this.pnlLeft.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlLeft_Paint);
             // 
+            // cmbsearch
+            // 
+            this.cmbsearch.BorderRadius = 5;
+            this.cmbsearch.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.cmbsearch.DefaultText = "";
+            this.cmbsearch.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.cmbsearch.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.cmbsearch.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.cmbsearch.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.cmbsearch.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbsearch.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbsearch.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbsearch.Location = new System.Drawing.Point(212, 205);
+            this.cmbsearch.Name = "cmbsearch";
+            this.cmbsearch.PlaceholderText = "Keresés....";
+            this.cmbsearch.SelectedText = "";
+            this.cmbsearch.Size = new System.Drawing.Size(158, 20);
+            this.cmbsearch.TabIndex = 7;
+            this.cmbsearch.TextChanged += new System.EventHandler(this.cmbsearch_TextChanged);
+            // 
+            // cmbInstitution
+            // 
+            this.cmbInstitution.BackColor = System.Drawing.Color.Transparent;
+            this.cmbInstitution.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(110)))));
+            this.cmbInstitution.BorderRadius = 8;
+            this.cmbInstitution.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbInstitution.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbInstitution.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbInstitution.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbInstitution.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbInstitution.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(70)))));
+            this.cmbInstitution.IntegralHeight = false;
+            this.cmbInstitution.ItemHeight = 30;
+            this.cmbInstitution.Items.AddRange(new object[] {
+            "Központi intézmény",
+            "1. számú telephely",
+            "2. számú telephely",
+            "3. számú telephely",
+            "Központi intézmény",
+            "1. számú telephely",
+            "2. számú telephely",
+            "3. számú telephely",
+            "Központi intézmény",
+            "1. számú telephely",
+            "2. számú telephely",
+            "3. számú telephely",
+            "Központi intézmény",
+            "1. számú telephely",
+            "2. számú telephely",
+            "3. számú telephely"});
+            this.cmbInstitution.Location = new System.Drawing.Point(50, 228);
+            this.cmbInstitution.MaxDropDownItems = 4;
+            this.cmbInstitution.Name = "cmbInstitution";
+            this.cmbInstitution.Size = new System.Drawing.Size(320, 36);
+            this.cmbInstitution.TabIndex = 5;
+            // 
+            // lblInstitution
+            // 
+            this.lblInstitution.AutoSize = true;
+            this.lblInstitution.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblInstitution.ForeColor = System.Drawing.Color.White;
+            this.lblInstitution.Location = new System.Drawing.Point(47, 205);
+            this.lblInstitution.Name = "lblInstitution";
+            this.lblInstitution.Size = new System.Drawing.Size(159, 20);
+            this.lblInstitution.TabIndex = 4;
+            this.lblInstitution.Text = "Intézmény kiválasztása";
+            // 
             // lblVersion
             // 
             this.lblVersion.AutoSize = true;
@@ -64,9 +137,9 @@
             this.lblVersion.ForeColor = System.Drawing.Color.LightGray;
             this.lblVersion.Location = new System.Drawing.Point(47, 389);
             this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Size = new System.Drawing.Size(72, 15);
+            this.lblVersion.Size = new System.Drawing.Size(65, 15);
             this.lblVersion.TabIndex = 2;
-            this.lblVersion.Text = "Version 1.0.0";
+            this.lblVersion.Text = "Verzió 1.0.0";
             // 
             // lblDescription
             // 
@@ -124,7 +197,7 @@
             // txtUsername
             // 
             this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtUsername.Location = new System.Drawing.Point(518, 205);
+            this.txtUsername.Location = new System.Drawing.Point(518, 202);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(200, 27);
             this.txtUsername.TabIndex = 4;
@@ -132,7 +205,7 @@
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(515, 275);
+            this.lblPassword.Location = new System.Drawing.Point(515, 265);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(36, 13);
             this.lblPassword.TabIndex = 5;
@@ -141,7 +214,7 @@
             // txtPassword
             // 
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtPassword.Location = new System.Drawing.Point(515, 305);
+            this.txtPassword.Location = new System.Drawing.Point(518, 281);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(200, 27);
             this.txtPassword.TabIndex = 6;
@@ -149,19 +222,21 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btnLogin.BorderRadius = 10;
             this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnLogin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLogin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnLogin.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(110)))), ((int)(((byte)(230)))));
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(515, 380);
+            this.btnLogin.Location = new System.Drawing.Point(518, 374);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(200, 30);
-            this.btnLogin.TabIndex = 7;
+            this.btnLogin.TabIndex = 6;
             this.btnLogin.Text = "Bejelentkezés";
-            this.btnLogin.UseVisualStyleBackColor = false;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click_1);
             // 
             // LoginForm
             // 
@@ -203,6 +278,9 @@
         private System.Windows.Forms.TextBox txtUsername;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.Label lblInstitution;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbInstitution;
+        private Guna.UI2.WinForms.Guna2Button btnLogin;
+        private Guna.UI2.WinForms.Guna2TextBox cmbsearch;
     }
 }
