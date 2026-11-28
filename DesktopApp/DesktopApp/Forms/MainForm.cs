@@ -28,5 +28,10 @@ namespace DesktopApp
         {
 
         }
+
+        private void pnlSidebar_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
