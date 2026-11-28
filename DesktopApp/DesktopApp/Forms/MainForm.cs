@@ -16,12 +16,6 @@ namespace DesktopApp
         public MainForm()
         {
             InitializeComponent();
-
-            Icon = new Icon(Path.Combine(Application.StartupPath, "Assets", "desktop.ico"));
-            Text = "Oktatási Pénzügykezelő - Asztali";
-            StartPosition = FormStartPosition.CenterScreen;
-            WindowState = FormWindowState.Maximized;
-            MinimumSize = new Size(1000, 650);
             
         }
 

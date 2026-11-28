@@ -17,15 +17,6 @@ namespace DesktopApp.Forms
         {
             InitializeComponent();
 
-            Icon = new Icon(Path.Combine(Application.StartupPath, "Assets", "desktop.ico"));
-            Text = "Oktatási Pénzügykezelő - Asztali";
-            Size = new Size(1000, 600);
-            StartPosition = FormStartPosition.CenterScreen;
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            MinimizeBox = true;
-            BackColor = Color.FromArgb(245, 247, 251);
-
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
@@ -36,6 +27,23 @@ namespace DesktopApp.Forms
         private void pnlLeft_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string username = txtUsername.Text;
+            string password = txtPassword.Text;
+
+            if (username == "admin" && password == "1234")
+            {
+                MainForm mainForm = new MainForm();
+                mainForm.FormClosed += (s, args) => Close();
+                this.Hide();
+                mainForm.Show();
+            } else
+            {
+                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
