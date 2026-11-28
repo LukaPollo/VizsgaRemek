@@ -1,0 +1,44 @@
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+*.cache
+*.log
+
+# NuGet
+*.nupkg
+packages/
+
+# Build files
+*.pdb
+*.dll
+*.exe
+*.obj
+*.ilk
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
