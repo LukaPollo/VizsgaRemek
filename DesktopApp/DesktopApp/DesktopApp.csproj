@@ -66,10 +66,10 @@
     <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="IranyitopultPage.cs">
+    <Compile Include="Pages\IranyitopultPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="IranyitopultPage.Designer.cs">
+    <Compile Include="Pages\IranyitopultPage.Designer.cs">
       <DependentUpon>IranyitopultPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
@@ -80,7 +80,7 @@
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="IranyitopultPage.resx">
+    <EmbeddedResource Include="Pages\IranyitopultPage.resx">
       <DependentUpon>IranyitopultPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
