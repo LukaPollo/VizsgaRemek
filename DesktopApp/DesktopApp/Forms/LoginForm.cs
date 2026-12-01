@@ -36,18 +36,19 @@ namespace DesktopApp.Forms
 
             if (username == "admin" && password == "1234")
             {
+                if (cmbInstitution.SelectedIndex == -1 || cmbInstitution.Text.EndsWith("találat"))
+                {
+                    MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 MainForm mainForm = new MainForm();
                 mainForm.FormClosed += (s, args) => Close();
                 this.Hide();
                 mainForm.Show();
-            } else if (cmbInstitution.SelectedIndex == -1 || cmbInstitution.Text.EndsWith("találat"))
+            } else
                 {
-                    MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                } else
-                    {
-                        MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
         }
 
         List<string> osszes = new List<string>();

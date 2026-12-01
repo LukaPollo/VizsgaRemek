@@ -33,5 +33,20 @@ namespace DesktopApp
         {
 
         }
+
+        private void guna2Button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2Button5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btniranyitopult_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
