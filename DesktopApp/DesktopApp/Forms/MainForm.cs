@@ -15,6 +15,7 @@ namespace DesktopApp
     public partial class MainForm : Form
     {
         private Guna2Button aktivgomb;
+        private List<Guna2Button> menuGombok = new List<Guna2Button>();
 
         public MainForm()
         {
@@ -24,27 +25,21 @@ namespace DesktopApp
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            menuGombok.Add(btniranyitopult);
+            menuGombok.Add(btnKerelmek);
+            menuGombok.Add(btnPenztar);
+            menuGombok.Add(btnPenzugyek);
+            menuGombok.Add(btnStatisztika);
+            menuGombok.Add(btnDiakok);
+            menuGombok.Add(btnAdmin);
+
+            foreach (Guna2Button gomb in menuGombok)
+            {
+                gomb.Click -= btniranyitopult_Click;
+                gomb.Click += btniranyitopult_Click;
+            }
+
             Megnyit(btniranyitopult);
-        }
-
-        private void lblLogo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pnlSidebar_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void guna2Button2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void guna2Button5_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void btniranyitopult_Click(object sender, EventArgs e)
@@ -77,16 +72,21 @@ namespace DesktopApp
 
         private void Kiemel(Guna2Button gomb)
         {
-            if (aktivgomb != null) 
+            if (aktivgomb != null)  
             {
-                aktivgomb.FillColor = Color.FromArgb(100, 149, 245);
-                aktivgomb.ForeColor = Color.White;
+                aktivgomb.FillColor = Color.FromArgb(27, 35, 56);
+                aktivgomb.ForeColor = Color.FromArgb(201, 211, 238);
+                aktivgomb.HoverState.FillColor = Color.FromArgb(38, 49, 79);
+                aktivgomb.Font = new Font("Segoe UI", 9.75f, FontStyle.Regular);
             }
-            gomb.FillColor = Color.FromArgb(173, 200, 255);
-            gomb.ForeColor = Color.FromArgb(27, 35, 56);
+
+            gomb.FillColor = Color.FromArgb(100, 149, 245);
+            gomb.ForeColor = Color.White;
+            gomb.HoverState.FillColor = Color.FromArgb(100, 149, 245);
+            gomb.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
             aktivgomb = gomb;
 
-            lblmenupont.Text = "/ " + gomb.Text;
+            lblmenupont.Text = gomb.Text;
         }
     }
 }

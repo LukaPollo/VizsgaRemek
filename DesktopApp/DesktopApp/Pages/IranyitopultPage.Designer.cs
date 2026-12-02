@@ -29,6 +29,19 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.TableLayoutPanel tlpJobb;
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            this.pnlHataridok = new Guna.UI2.WinForms.Guna2Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.pnlDiagram = new Guna.UI2.WinForms.Guna2Panel();
+            this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -36,15 +49,33 @@
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnKontextus = new Guna.UI2.WinForms.Guna2Button();
             this.btnFrissites = new Guna.UI2.WinForms.Guna2Button();
             this.guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(this.components);
+            this.tlpAlso = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlEsemenyek = new Guna.UI2.WinForms.Guna2Panel();
+            this.dgvEsemenyek = new System.Windows.Forms.DataGridView();
+            this.colIdo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colEsemeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label2 = new System.Windows.Forms.Label();
+            this.dgvHataridok = new System.Windows.Forms.DataGridView();
+            this.colKerelem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colHatarido = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFizetett = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.chartBefizetesek = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.lblMaiCim = new System.Windows.Forms.Label();
+            this.lblMaiErtek = new System.Windows.Forms.Label();
+            this.lblMaiAlso = new System.Windows.Forms.Label();
+            tlpJobb = new System.Windows.Forms.TableLayoutPanel();
+            tlpJobb.SuspendLayout();
+            this.pnlHataridok.SuspendLayout();
+            this.pnlDiagram.SuspendLayout();
             this.guna2Panel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.guna2Panel2.SuspendLayout();
@@ -52,7 +83,81 @@
             this.guna2Panel5.SuspendLayout();
             this.guna2Panel6.SuspendLayout();
             this.flpJobbFelso.SuspendLayout();
+            this.tlpAlso.SuspendLayout();
+            this.pnlEsemenyek.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEsemenyek)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHataridok)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartBefizetesek)).BeginInit();
             this.SuspendLayout();
+            // 
+            // tlpJobb
+            // 
+            tlpJobb.ColumnCount = 1;
+            tlpJobb.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            tlpJobb.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            tlpJobb.Controls.Add(this.pnlHataridok, 0, 0);
+            tlpJobb.Controls.Add(this.pnlDiagram, 0, 1);
+            tlpJobb.Dock = System.Windows.Forms.DockStyle.Fill;
+            tlpJobb.Location = new System.Drawing.Point(791, 0);
+            tlpJobb.Margin = new System.Windows.Forms.Padding(0);
+            tlpJobb.Name = "tlpJobb";
+            tlpJobb.RowCount = 2;
+            tlpJobb.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45F));
+            tlpJobb.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55F));
+            tlpJobb.Size = new System.Drawing.Size(573, 565);
+            tlpJobb.TabIndex = 1;
+            // 
+            // pnlHataridok
+            // 
+            this.pnlHataridok.BackColor = System.Drawing.Color.White;
+            this.pnlHataridok.BorderRadius = 8;
+            this.pnlHataridok.Controls.Add(this.dgvHataridok);
+            this.pnlHataridok.Controls.Add(this.label3);
+            this.pnlHataridok.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlHataridok.FillColor = System.Drawing.Color.White;
+            this.pnlHataridok.Location = new System.Drawing.Point(0, 0);
+            this.pnlHataridok.Margin = new System.Windows.Forms.Padding(0, 0, 0, 14);
+            this.pnlHataridok.Name = "pnlHataridok";
+            this.pnlHataridok.Padding = new System.Windows.Forms.Padding(14, 40, 14, 14);
+            this.pnlHataridok.Size = new System.Drawing.Size(573, 240);
+            this.pnlHataridok.TabIndex = 0;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.label3.Location = new System.Drawing.Point(14, 12);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(150, 21);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Közelgő határidők";
+            // 
+            // pnlDiagram
+            // 
+            this.pnlDiagram.BorderRadius = 8;
+            this.pnlDiagram.Controls.Add(this.chartBefizetesek);
+            this.pnlDiagram.Controls.Add(this.label4);
+            this.pnlDiagram.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDiagram.FillColor = System.Drawing.Color.White;
+            this.pnlDiagram.Location = new System.Drawing.Point(0, 254);
+            this.pnlDiagram.Margin = new System.Windows.Forms.Padding(0);
+            this.pnlDiagram.Name = "pnlDiagram";
+            this.pnlDiagram.Padding = new System.Windows.Forms.Padding(14, 40, 14, 14);
+            this.pnlDiagram.Size = new System.Drawing.Size(573, 311);
+            this.pnlDiagram.TabIndex = 1;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.label4.Location = new System.Drawing.Point(14, 12);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(247, 21);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Befizetések az elmúlt 7 napban";
             // 
             // label1
             // 
@@ -69,13 +174,16 @@
             this.guna2Panel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.guna2Panel1.BorderRadius = 8;
             this.guna2Panel1.BorderThickness = 1;
+            this.guna2Panel1.Controls.Add(this.lblMaiAlso);
+            this.guna2Panel1.Controls.Add(this.lblMaiErtek);
+            this.guna2Panel1.Controls.Add(this.lblMaiCim);
             this.guna2Panel1.Controls.Add(this.panel1);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel1.FillColor = System.Drawing.Color.White;
             this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel1.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(320, 100);
+            this.guna2Panel1.Size = new System.Drawing.Size(263, 100);
             this.guna2Panel1.TabIndex = 0;
             // 
             // panel1
@@ -106,19 +214,20 @@
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1660, 100);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1376, 100);
             this.tableLayoutPanel1.TabIndex = 1;
             // 
             // guna2Panel2
             // 
+            this.guna2Panel2.BorderRadius = 8;
             this.guna2Panel2.Controls.Add(this.guna2Panel3);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel2.FillColor = System.Drawing.Color.White;
-            this.guna2Panel2.Location = new System.Drawing.Point(332, 0);
+            this.guna2Panel2.Location = new System.Drawing.Point(275, 0);
             this.guna2Panel2.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel2.Name = "guna2Panel2";
-            this.guna2Panel2.Size = new System.Drawing.Size(320, 100);
+            this.guna2Panel2.Size = new System.Drawing.Size(263, 100);
             this.guna2Panel2.TabIndex = 1;
             // 
             // guna2Panel3
@@ -132,36 +241,15 @@
             // 
             // guna2Panel4
             // 
+            this.guna2Panel4.BorderRadius = 8;
             this.guna2Panel4.Controls.Add(this.panel2);
             this.guna2Panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel4.FillColor = System.Drawing.Color.White;
-            this.guna2Panel4.Location = new System.Drawing.Point(664, 0);
+            this.guna2Panel4.Location = new System.Drawing.Point(550, 0);
             this.guna2Panel4.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel4.Name = "guna2Panel4";
-            this.guna2Panel4.Size = new System.Drawing.Size(320, 100);
+            this.guna2Panel4.Size = new System.Drawing.Size(263, 100);
             this.guna2Panel4.TabIndex = 2;
-            // 
-            // guna2Panel5
-            // 
-            this.guna2Panel5.Controls.Add(this.guna2Panel7);
-            this.guna2Panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel5.FillColor = System.Drawing.Color.White;
-            this.guna2Panel5.Location = new System.Drawing.Point(996, 0);
-            this.guna2Panel5.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.guna2Panel5.Name = "guna2Panel5";
-            this.guna2Panel5.Size = new System.Drawing.Size(320, 100);
-            this.guna2Panel5.TabIndex = 3;
-            // 
-            // guna2Panel6
-            // 
-            this.guna2Panel6.Controls.Add(this.panel3);
-            this.guna2Panel6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel6.FillColor = System.Drawing.Color.White;
-            this.guna2Panel6.Location = new System.Drawing.Point(1328, 0);
-            this.guna2Panel6.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.guna2Panel6.Name = "guna2Panel6";
-            this.guna2Panel6.Size = new System.Drawing.Size(320, 100);
-            this.guna2Panel6.TabIndex = 4;
             // 
             // panel2
             // 
@@ -172,6 +260,18 @@
             this.panel2.Size = new System.Drawing.Size(8, 100);
             this.panel2.TabIndex = 0;
             // 
+            // guna2Panel5
+            // 
+            this.guna2Panel5.BorderRadius = 8;
+            this.guna2Panel5.Controls.Add(this.guna2Panel7);
+            this.guna2Panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2Panel5.FillColor = System.Drawing.Color.White;
+            this.guna2Panel5.Location = new System.Drawing.Point(825, 0);
+            this.guna2Panel5.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.guna2Panel5.Name = "guna2Panel5";
+            this.guna2Panel5.Size = new System.Drawing.Size(263, 100);
+            this.guna2Panel5.TabIndex = 3;
+            // 
             // guna2Panel7
             // 
             this.guna2Panel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(120)))), ((int)(((byte)(3)))));
@@ -180,6 +280,18 @@
             this.guna2Panel7.Name = "guna2Panel7";
             this.guna2Panel7.Size = new System.Drawing.Size(8, 100);
             this.guna2Panel7.TabIndex = 0;
+            // 
+            // guna2Panel6
+            // 
+            this.guna2Panel6.BorderRadius = 8;
+            this.guna2Panel6.Controls.Add(this.panel3);
+            this.guna2Panel6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2Panel6.FillColor = System.Drawing.Color.White;
+            this.guna2Panel6.Location = new System.Drawing.Point(1100, 0);
+            this.guna2Panel6.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.guna2Panel6.Name = "guna2Panel6";
+            this.guna2Panel6.Size = new System.Drawing.Size(264, 100);
+            this.guna2Panel6.TabIndex = 4;
             // 
             // panel3
             // 
@@ -198,7 +310,7 @@
             this.flpJobbFelso.Controls.Add(this.btnKontextus);
             this.flpJobbFelso.Controls.Add(this.btnFrissites);
             this.flpJobbFelso.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpJobbFelso.Location = new System.Drawing.Point(1355, 15);
+            this.flpJobbFelso.Location = new System.Drawing.Point(1071, 15);
             this.flpJobbFelso.Name = "flpJobbFelso";
             this.flpJobbFelso.Size = new System.Drawing.Size(313, 40);
             this.flpJobbFelso.TabIndex = 3;
@@ -250,23 +362,248 @@
             this.guna2BorderlessForm1.DockIndicatorTransparencyValue = 0.6D;
             this.guna2BorderlessForm1.TransparentWhileDrag = true;
             // 
+            // tlpAlso
+            // 
+            this.tlpAlso.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tlpAlso.ColumnCount = 2;
+            this.tlpAlso.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 58F));
+            this.tlpAlso.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42F));
+            this.tlpAlso.Controls.Add(this.pnlEsemenyek, 0, 0);
+            this.tlpAlso.Controls.Add(tlpJobb, 1, 0);
+            this.tlpAlso.Location = new System.Drawing.Point(20, 186);
+            this.tlpAlso.Name = "tlpAlso";
+            this.tlpAlso.RowCount = 1;
+            this.tlpAlso.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpAlso.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 429F));
+            this.tlpAlso.Size = new System.Drawing.Size(1364, 565);
+            this.tlpAlso.TabIndex = 4;
+            // 
+            // pnlEsemenyek
+            // 
+            this.pnlEsemenyek.BackColor = System.Drawing.Color.Transparent;
+            this.pnlEsemenyek.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
+            this.pnlEsemenyek.BorderRadius = 8;
+            this.pnlEsemenyek.BorderThickness = 1;
+            this.pnlEsemenyek.Controls.Add(this.dgvEsemenyek);
+            this.pnlEsemenyek.Controls.Add(this.label2);
+            this.pnlEsemenyek.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlEsemenyek.FillColor = System.Drawing.Color.White;
+            this.pnlEsemenyek.Location = new System.Drawing.Point(0, 0);
+            this.pnlEsemenyek.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlEsemenyek.Name = "pnlEsemenyek";
+            this.pnlEsemenyek.Padding = new System.Windows.Forms.Padding(14, 40, 14, 14);
+            this.pnlEsemenyek.Size = new System.Drawing.Size(777, 565);
+            this.pnlEsemenyek.TabIndex = 0;
+            // 
+            // dgvEsemenyek
+            // 
+            this.dgvEsemenyek.AllowUserToResizeRows = false;
+            this.dgvEsemenyek.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvEsemenyek.BackgroundColor = System.Drawing.Color.White;
+            this.dgvEsemenyek.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvEsemenyek.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvEsemenyek.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvEsemenyek.ColumnHeadersVisible = false;
+            this.dgvEsemenyek.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colIdo,
+            this.colEsemeny});
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvEsemenyek.DefaultCellStyle = dataGridViewCellStyle15;
+            this.dgvEsemenyek.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvEsemenyek.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(240)))), ((int)(((byte)(244)))));
+            this.dgvEsemenyek.Location = new System.Drawing.Point(14, 40);
+            this.dgvEsemenyek.Name = "dgvEsemenyek";
+            this.dgvEsemenyek.ReadOnly = true;
+            this.dgvEsemenyek.RowHeadersVisible = false;
+            this.dgvEsemenyek.RowTemplate.Height = 34;
+            this.dgvEsemenyek.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvEsemenyek.Size = new System.Drawing.Size(749, 511);
+            this.dgvEsemenyek.TabIndex = 1;
+            // 
+            // colIdo
+            // 
+            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
+            this.colIdo.DefaultCellStyle = dataGridViewCellStyle14;
+            this.colIdo.FillWeight = 12F;
+            this.colIdo.HeaderText = "Idő";
+            this.colIdo.Name = "colIdo";
+            this.colIdo.ReadOnly = true;
+            // 
+            // colEsemeny
+            // 
+            this.colEsemeny.FillWeight = 88F;
+            this.colEsemeny.HeaderText = "Esemény";
+            this.colEsemeny.Name = "colEsemeny";
+            this.colEsemeny.ReadOnly = true;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.label2.Location = new System.Drawing.Point(14, 12);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(160, 21);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Élő eseményfolyam";
+            // 
+            // dgvHataridok
+            // 
+            this.dgvHataridok.AllowUserToResizeRows = false;
+            this.dgvHataridok.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvHataridok.BackgroundColor = System.Drawing.Color.White;
+            this.dgvHataridok.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvHataridok.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvHataridok.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(241)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(241)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvHataridok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvHataridok.ColumnHeadersHeight = 32;
+            this.dgvHataridok.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvHataridok.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colKerelem,
+            this.colHatarido,
+            this.colFizetett});
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvHataridok.DefaultCellStyle = dataGridViewCellStyle13;
+            this.dgvHataridok.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvHataridok.EnableHeadersVisualStyles = false;
+            this.dgvHataridok.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(240)))), ((int)(((byte)(244)))));
+            this.dgvHataridok.Location = new System.Drawing.Point(14, 40);
+            this.dgvHataridok.Name = "dgvHataridok";
+            this.dgvHataridok.ReadOnly = true;
+            this.dgvHataridok.RowHeadersVisible = false;
+            this.dgvHataridok.RowTemplate.Height = 34;
+            this.dgvHataridok.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvHataridok.Size = new System.Drawing.Size(545, 186);
+            this.dgvHataridok.TabIndex = 2;
+            // 
+            // colKerelem
+            // 
+            this.colKerelem.FillWeight = 55F;
+            this.colKerelem.HeaderText = "Kérelem";
+            this.colKerelem.Name = "colKerelem";
+            this.colKerelem.ReadOnly = true;
+            // 
+            // colHatarido
+            // 
+            this.colHatarido.FillWeight = 20F;
+            this.colHatarido.HeaderText = "Határidő";
+            this.colHatarido.Name = "colHatarido";
+            this.colHatarido.ReadOnly = true;
+            // 
+            // colFizetett
+            // 
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colFizetett.DefaultCellStyle = dataGridViewCellStyle12;
+            this.colFizetett.FillWeight = 25F;
+            this.colFizetett.HeaderText = "Fizetett";
+            this.colFizetett.Name = "colFizetett";
+            this.colFizetett.ReadOnly = true;
+            // 
+            // chartBefizetesek
+            // 
+            chartArea3.Name = "ChartArea1";
+            this.chartBefizetesek.ChartAreas.Add(chartArea3);
+            this.chartBefizetesek.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.chartBefizetesek.Enabled = false;
+            legend3.Name = "Legend1";
+            this.chartBefizetesek.Legends.Add(legend3);
+            this.chartBefizetesek.Location = new System.Drawing.Point(14, 40);
+            this.chartBefizetesek.Name = "chartBefizetesek";
+            series3.ChartArea = "ChartArea1";
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chartBefizetesek.Series.Add(series3);
+            this.chartBefizetesek.Size = new System.Drawing.Size(545, 257);
+            this.chartBefizetesek.TabIndex = 1;
+            this.chartBefizetesek.Text = "chart1";
+            // 
+            // lblMaiCim
+            // 
+            this.lblMaiCim.AutoSize = true;
+            this.lblMaiCim.BackColor = System.Drawing.Color.Transparent;
+            this.lblMaiCim.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblMaiCim.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
+            this.lblMaiCim.Location = new System.Drawing.Point(18, 12);
+            this.lblMaiCim.Name = "lblMaiCim";
+            this.lblMaiCim.Size = new System.Drawing.Size(88, 15);
+            this.lblMaiCim.TabIndex = 1;
+            this.lblMaiCim.Text = "Mai befizetések";
+            // 
+            // lblMaiErtek
+            // 
+            this.lblMaiErtek.AutoSize = true;
+            this.lblMaiErtek.BackColor = System.Drawing.Color.Transparent;
+            this.lblMaiErtek.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblMaiErtek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.lblMaiErtek.Location = new System.Drawing.Point(18, 32);
+            this.lblMaiErtek.Name = "lblMaiErtek";
+            this.lblMaiErtek.Size = new System.Drawing.Size(126, 32);
+            this.lblMaiErtek.TabIndex = 2;
+            this.lblMaiErtek.Text = "142 500 Ft";
+            // 
+            // lblMaiAlso
+            // 
+            this.lblMaiAlso.AutoSize = true;
+            this.lblMaiAlso.BackColor = System.Drawing.Color.Transparent;
+            this.lblMaiAlso.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblMaiAlso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
+            this.lblMaiAlso.Location = new System.Drawing.Point(18, 70);
+            this.lblMaiAlso.Name = "lblMaiAlso";
+            this.lblMaiAlso.Size = new System.Drawing.Size(70, 15);
+            this.lblMaiAlso.TabIndex = 3;
+            this.lblMaiAlso.Text = "12 bizonylat";
+            // 
             // IranyitopultPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.tlpAlso);
             this.Controls.Add(this.flpJobbFelso);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.label1);
             this.Name = "IranyitopultPage";
-            this.Size = new System.Drawing.Size(1700, 933);
+            this.Size = new System.Drawing.Size(1416, 772);
             this.Load += new System.EventHandler(this.IranyitopultPage_Load);
+            tlpJobb.ResumeLayout(false);
+            this.pnlHataridok.ResumeLayout(false);
+            this.pnlHataridok.PerformLayout();
+            this.pnlDiagram.ResumeLayout(false);
+            this.pnlDiagram.PerformLayout();
             this.guna2Panel1.ResumeLayout(false);
+            this.guna2Panel1.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.guna2Panel2.ResumeLayout(false);
             this.guna2Panel4.ResumeLayout(false);
             this.guna2Panel5.ResumeLayout(false);
             this.guna2Panel6.ResumeLayout(false);
             this.flpJobbFelso.ResumeLayout(false);
+            this.tlpAlso.ResumeLayout(false);
+            this.pnlEsemenyek.ResumeLayout(false);
+            this.pnlEsemenyek.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEsemenyek)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHataridok)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartBefizetesek)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -290,5 +627,23 @@
         private Guna.UI2.WinForms.Guna2Button btnKontextus;
         private Guna.UI2.WinForms.Guna2Button btnFrissites;
         private Guna.UI2.WinForms.Guna2BorderlessForm guna2BorderlessForm1;
+        private System.Windows.Forms.TableLayoutPanel tlpAlso;
+        private Guna.UI2.WinForms.Guna2Panel pnlEsemenyek;
+        private Guna.UI2.WinForms.Guna2Panel pnlHataridok;
+        private System.Windows.Forms.Label label2;
+        private Guna.UI2.WinForms.Guna2Panel pnlDiagram;
+        private System.Windows.Forms.DataGridView dgvEsemenyek;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colIdo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colEsemeny;
+        private System.Windows.Forms.DataGridView dgvHataridok;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colKerelem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colHatarido;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFizetett;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartBefizetesek;
+        private System.Windows.Forms.Label lblMaiAlso;
+        private System.Windows.Forms.Label lblMaiErtek;
+        private System.Windows.Forms.Label lblMaiCim;
     }
 }
