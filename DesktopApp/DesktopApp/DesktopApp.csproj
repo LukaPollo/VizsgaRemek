@@ -73,6 +73,12 @@
     <Compile Include="Pages\IranyitopultPage.Designer.cs">
       <DependentUpon>IranyitopultPage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pages\KerelmekPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\KerelmekPage.Designer.cs">
+      <DependentUpon>KerelmekPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Forms\LoginForm.resx">
@@ -83,6 +89,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\IranyitopultPage.resx">
       <DependentUpon>IranyitopultPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\KerelmekPage.resx">
+      <DependentUpon>KerelmekPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

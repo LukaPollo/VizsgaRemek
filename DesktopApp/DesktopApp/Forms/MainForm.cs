@@ -1,4 +1,5 @@
-﻿using Guna.UI2.WinForms;
+﻿using DesktopApp.Pages;
+using Guna.UI2.WinForms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -52,10 +53,15 @@ namespace DesktopApp
             if (gomb == aktivgomb) { return; }
 
             Control oldal;
-            if (gomb == btniranyitopult) 
-            { 
+            if (gomb == btniranyitopult)
+            {
                 oldal = new IranyitopultPage();
-            } else
+            }
+            else if (gomb == btnKerelmek)
+            {
+                oldal = new KerelmekPage();
+            }
+            else
             {
                 oldal = new Label { Text = gomb.Text + " – hamarosan", Font = new Font("Segoe UI", 16) };
             }

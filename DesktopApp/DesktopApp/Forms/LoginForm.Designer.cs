@@ -43,6 +43,8 @@
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.btnLogin = new Guna.UI2.WinForms.Guna2Button();
+            this.lnkRegisztracio = new System.Windows.Forms.LinkLabel();
+            this.lnkMeghivo = new System.Windows.Forms.LinkLabel();
             this.pnlLeft.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -238,12 +240,46 @@
             this.btnLogin.Text = "Bejelentkezés";
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click_1);
             // 
+            // lnkRegisztracio
+            // 
+            this.lnkRegisztracio.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkRegisztracio.AutoSize = true;
+            this.lnkRegisztracio.BackColor = System.Drawing.Color.Transparent;
+            this.lnkRegisztracio.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lnkRegisztracio.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.lnkRegisztracio.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkRegisztracio.Location = new System.Drawing.Point(470, 417);
+            this.lnkRegisztracio.Name = "lnkRegisztracio";
+            this.lnkRegisztracio.Size = new System.Drawing.Size(104, 15);
+            this.lnkRegisztracio.TabIndex = 7;
+            this.lnkRegisztracio.TabStop = true;
+            this.lnkRegisztracio.Text = "Iskola regisztrálása";
+            this.lnkRegisztracio.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            // 
+            // lnkMeghivo
+            // 
+            this.lnkMeghivo.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkMeghivo.AutoSize = true;
+            this.lnkMeghivo.BackColor = System.Drawing.Color.Transparent;
+            this.lnkMeghivo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lnkMeghivo.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.lnkMeghivo.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkMeghivo.Location = new System.Drawing.Point(650, 417);
+            this.lnkMeghivo.Name = "lnkMeghivo";
+            this.lnkMeghivo.Size = new System.Drawing.Size(114, 15);
+            this.lnkMeghivo.TabIndex = 8;
+            this.lnkMeghivo.TabStop = true;
+            this.lnkMeghivo.Text = "Van meghívókódom";
+            this.lnkMeghivo.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(251)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lnkMeghivo);
+            this.Controls.Add(this.lnkRegisztracio);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.lblPassword);
@@ -282,5 +318,7 @@
         private Guna.UI2.WinForms.Guna2ComboBox cmbInstitution;
         private Guna.UI2.WinForms.Guna2Button btnLogin;
         private Guna.UI2.WinForms.Guna2TextBox cmbsearch;
+        private System.Windows.Forms.LinkLabel lnkRegisztracio;
+        private System.Windows.Forms.LinkLabel lnkMeghivo;
     }
 }
