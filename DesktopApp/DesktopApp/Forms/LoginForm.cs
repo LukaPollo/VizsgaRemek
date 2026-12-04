@@ -88,5 +88,21 @@ namespace DesktopApp.Forms
                 cmbInstitution.SelectedIndex = 0;
             }
         }
+
+        private void lnkMeghivo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (MeghivoForm ablak = new MeghivoForm())
+            {
+                ablak.ShowDialog(this);
+            }
+        }
+
+        private void lnkRegisztracio_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (RegisztracioForm ablak = new RegisztracioForm())
+            {
+                ablak.ShowDialog(this);
+            }
+        }
     }
 }

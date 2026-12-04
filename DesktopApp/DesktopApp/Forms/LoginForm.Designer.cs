@@ -255,6 +255,7 @@
             this.lnkRegisztracio.TabStop = true;
             this.lnkRegisztracio.Text = "Iskola regisztrálása";
             this.lnkRegisztracio.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkRegisztracio.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkRegisztracio_LinkClicked);
             // 
             // lnkMeghivo
             // 
@@ -271,6 +272,7 @@
             this.lnkMeghivo.TabStop = true;
             this.lnkMeghivo.Text = "Van meghívókódom";
             this.lnkMeghivo.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkMeghivo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkMeghivo_LinkClicked);
             // 
             // LoginForm
             // 
