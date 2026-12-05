@@ -11,17 +11,17 @@ router.post('/', async (req, res) => {
 
 
     if (!omCode || !name || !shortName || !address || !officialEmail || !contactName || !contactPosition || !contactEmail) {
-        return res.status(400).json({ Hiba: 'Minden kötelező mezőt ki kell tölteni.' });
+        return res.status(400).json({ error: 'Minden kötelező mezőt ki kell tölteni.' });
     }
 
     if (omCode.length !== 6 || isNaN(omCode)) {
-        return res.status(400).json({ Hiba: 'Az OM-azonosító 6 számjegyből áll.' });
+        return res.status(400).json({ error: 'Az OM-azonosító 6 számjegyből áll.' });
     }
     if (!officialEmail.includes('@') || !contactEmail.includes('@')) {
-        return res.status(400).json({ Hiba: 'Érvénytelen e-mail cím.' });
+        return res.status(400).json({ error: 'Érvénytelen e-mail cím.' });
     }
     if (termsAccepted !== true) {
-        return res.status(400).json({ Hiba: 'A felhasználási feltételeket el kell fogadni.' });
+        return res.status(400).json({ error: 'A felhasználási feltételeket el kell fogadni.' });
     }
 
     try {
@@ -59,7 +59,7 @@ router.post('/', async (req, res) => {
             [omCode, name, shortName, address, officialEmail, contactName, contactPosition, contactEmail, contactPhone || null, hash(token)]
         );
 
-        res.status(201).json({Uzenet: 'A jelentkezést megkaptuk. Elbírálás után az iskola hivatalos e-mail címére küldjük az aktiváló kódot.'});
+        res.status(201).json({message: 'A jelentkezést megkaptuk. Elbírálás után az iskola hivatalos e-mail címére küldjük az aktiváló kódot.'});
 
     } catch (err) {
         console.error(err);

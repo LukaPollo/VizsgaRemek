@@ -8,7 +8,7 @@ router.get('/api/v1/health', async (req, res) => {
         res.json({ status: 'ok', mysql: rows[0].version, database: rows[0].db, tables: rows[0].tables });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ Hiba: err });
+        res.status(500).json({ error: err });
     }
 });
 

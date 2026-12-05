@@ -8,7 +8,7 @@ router.get('/api/v1/institutions', async (req, res) => {
         res.json(rows);
     } catch (err) {
         console.error(err);
-        res.status(500).json({ Hiba: err });
+        res.status(500).json({ error: err });
     }
 });
 
