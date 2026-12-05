@@ -23,6 +23,22 @@ app.get('/api/v1/health', async (req, res) => {
     }
 });
 
+// Az intézmények listája a belépő ablakhoz (belépés előtt is hívható)
+app.get('/api/v1/institutions', async (req, res) => {
+    try {
+        const [rows] = await pool.query(
+            `SELECT code, short_name AS shortName, name
+               FROM institutions
+              WHERE active = TRUE
+              ORDER BY short_name`
+        );
+        res.json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 app.listen(port, () => {
     console.log(`A szerver elindult a ${port} porton`);
 });
