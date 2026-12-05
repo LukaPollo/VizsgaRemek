@@ -1,7 +1,8 @@
 import express from 'express';
+import escapeHtml from 'escape-html';
 import pool from '../src/db.js';
 import { hash, linkToken } from '../components/kodok.js';
-import { emailKuldes } from '../components/mailer.js';
+import { emailKuldes, levelSablon } from '../components/mailer.js';
 
 const router = express.Router();
 
@@ -37,25 +38,29 @@ router.post('/', async (req, res) => {
         const token = linkToken();
         const link = process.env.PUBLIC_URL + '/api/v1/registrations/review?token=' + token;
 
-        const szoveg =
-            'Új iskolaregisztráció érkezett.\n\n' +
-            'OM-azonosító: ' + omCode + '\n' +
-            'Iskola: ' + name + ' (' + shortName + ')\n' +
-            'Cím: ' + address + '\n' +
-            'Hivatalos e-mail: ' + officialEmail + '\n' +
-            'Kapcsolattartó: ' + contactName + ', ' + contactPosition + '\n' +
-            'E-mail: ' + contactEmail + '\n' +
-            'Telefon: ' + (contactPhone || '-') + '\n\n' +
-            'Elfogadás vagy elutasítás:\n' + link;
+        const tartalom =
+            '<p>Új iskolaregisztráció érkezett.</p>' +
+            '<table style="font-size:14px;">' +
+            '<tr><td style="color:#6b7280; padding-right:16px;">OM-azonosító</td><td><b>' + escapeHtml(omCode) + '</b></td></tr>' +
+            '<tr><td style="color:#6b7280;">Iskola</td><td><b>' + escapeHtml(name) + '</b> (' + escapeHtml(shortName) + ')</td></tr>' +
+            '<tr><td style="color:#6b7280;">Cím</td><td>' + escapeHtml(address) + '</td></tr>' +
+            '<tr><td style="color:#6b7280;">Hivatalos e-mail</td><td>' + escapeHtml(officialEmail) + '</td></tr>' +
+            '<tr><td style="color:#6b7280;">Kapcsolattartó</td><td>' + escapeHtml(contactName) + ', ' + escapeHtml(contactPosition) + '</td></tr>' +
+            '<tr><td style="color:#6b7280;">E-mail</td><td>' + escapeHtml(contactEmail) + '</td></tr>' +
+            '<tr><td style="color:#6b7280;">Telefon</td><td>' + escapeHtml(contactPhone || '-') + '</td></tr>' +
+            '</table>' +
+            '<p style="text-align:center; margin-top:28px;">' +
+            '<a href="' + link + '" style="background:#3d6fe0; color:#ffffff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">Elfogadás vagy elutasítás</a>' +
+            '</p>';
 
-        await emailKuldes(process.env.OPERATOR_EMAIL, 'Új iskolaregisztráció: ' + shortName, szoveg);
+        await emailKuldes(process.env.OPERATOR_EMAIL, 'Új iskolaregisztráció: ' + shortName, levelSablon('Új iskolaregisztráció', tartalom));
 
         await pool.query(`INSERT INTO institution_registrations (om_code, name, short_name, address, official_email, contact_name, contact_position, contact_email, contact_phone, review_token_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [omCode, name, shortName, address, officialEmail, contactName, contactPosition, contactEmail, contactPhone || null, hash(token)]
         );
 
         res.status(201).json({Uzenet: 'A jelentkezést megkaptuk. Elbírálás után az iskola hivatalos e-mail címére küldjük az aktiváló kódot.'});
-        
+
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
