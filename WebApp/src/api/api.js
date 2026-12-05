@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1'
 
 async function request(path, options = {}) {
   const res = await fetch(BASE_URL + path, {
@@ -12,7 +12,8 @@ async function request(path, options = {}) {
   const data = await res.json().catch(() => null)
 
   if (!res.ok) {
-    throw new Error(data?.error?.message || 'Hiba történt a kérés során.')
+    const message = typeof data?.error === 'string' ? data.error : data?.error?.message
+    throw new Error(message || 'Hiba történt a kérés során.')
   }
 
   return data
