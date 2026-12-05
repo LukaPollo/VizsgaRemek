@@ -61,6 +61,7 @@
   <ItemGroup>
     <Compile Include="DTO\Diak.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
+    <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
