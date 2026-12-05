@@ -1,91 +1,94 @@
-﻿using Guna.UI2.WinForms;
+﻿using DesktopApp.DTO;
+using DesktopApp.Services;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DesktopApp.Forms
 {
     public partial class LoginForm : Form
     {
+        private List<Intezmeny> intezmenyek = new List<Intezmeny>();
+
         public LoginForm()
         {
             InitializeComponent();
         }
 
-        private void LoginForm_Load(object sender, EventArgs e)
+        // Indításkor a szerverről tölti az iskolákat
+        private async void LoginForm_Load(object sender, EventArgs e)
         {
-            ListaFrissites();
-        }
-
-        private void pnlLeft_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void btnLogin_Click_1(object sender, EventArgs e)
-        {
-            string username = txtUsername.Text;
-            string password = txtPassword.Text;
-
-            if (username == "admin" && password == "1234")
+            cmbInstitution.Enabled = false;
+            cmbsearch.Enabled = false;
+            try
             {
-                if (cmbInstitution.SelectedIndex == -1 || cmbInstitution.Text.EndsWith("találat"))
-                {
-                    MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-                MainForm mainForm = new MainForm();
-                mainForm.FormClosed += (s, args) => Close();
-                this.Hide();
-                mainForm.Show();
-            } else
-                {
-                    MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                intezmenyek = await ApiKliens.IntezmenyekLekerese();
+                IntezmenyekSzurese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Nem sikerült elérni a szervert.\n\n" + ex.Message,
+                    "Kapcsolódási hiba", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                cmbInstitution.Enabled = true;
+                cmbsearch.Enabled = true;
+            }
         }
 
-        List<string> osszes = new List<string>();
-        private void ListaFrissites()
+        // A keresőbe írt szöveg alapján szűri a legördülőt
+        private void IntezmenyekSzurese()
         {
-            osszes.Clear();
-            osszes.AddRange(cmbInstitution.Items.Cast<string>());
-            cmbsearch_TextChanged(null, null);
+            string keres = cmbsearch.Text.Trim().ToLower();
+
+            cmbInstitution.BeginUpdate();
+            cmbInstitution.Items.Clear();
+            foreach (Intezmeny i in intezmenyek)
+            {
+                if (i.ShortName.ToLower().Contains(keres) || i.Name.ToLower().Contains(keres))
+                {
+                    cmbInstitution.Items.Add(i);
+                }
+            }
+            cmbInstitution.EndUpdate();
+
+            // ha csak egy találat van, ki is választja
+            if (cmbInstitution.Items.Count == 1)
+            {
+                cmbInstitution.SelectedIndex = 0;
+            }
         }
 
         private void cmbsearch_TextChanged(object sender, EventArgs e)
         {
-            string szoveg = cmbsearch.Text.Trim().ToLower();
+            IntezmenyekSzurese();
+        }
 
-            string[] talalatok = szoveg == ""
-                ? osszes.ToArray()
-                : osszes.Where(x => x.ToLower().Contains(szoveg)).ToArray();
-
-            cmbInstitution.Items.Clear();
-
-            if (talalatok.Length > 0)
+        private void btnLogin_Click_1(object sender, EventArgs e)
+        {
+            if (cmbInstitution.SelectedItem == null)
             {
-                if (szoveg != "")
-                    cmbInstitution.Items.Add(talalatok.Length + " találat");
+                MessageBox.Show("Intézmény választása kötelező!", "HIBA",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Intezmeny valasztott = (Intezmeny)cmbInstitution.SelectedItem;
 
-                cmbInstitution.Items.AddRange(talalatok);
-                cmbInstitution.DropDownHeight = Math.Min(cmbInstitution.Items.Count, 4) * cmbInstitution.ItemHeight + 2;
-
-                if (szoveg != "")
-                    cmbInstitution.SelectedIndex = 0;
+            // ideiglenes belépés, amíg nincs POST /auth/login
+            if (txtUsername.Text == "admin" && txtPassword.Text == "1234")
+            {
+                MainForm mainForm = new MainForm();
+                mainForm.FormClosed += (s, args) => Close();
+                Hide();
+                mainForm.Show();
             }
             else
             {
-                cmbInstitution.DroppedDown = false;
-                cmbInstitution.Items.Add("Nincs találat");
-                cmbInstitution.DropDownHeight = cmbInstitution.ItemHeight + 2;
-                cmbInstitution.SelectedIndex = 0;
+                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -103,6 +106,33 @@ namespace DesktopApp.Forms
             {
                 ablak.ShowDialog(this);
             }
+        }
+
+        private void cmbInstitution_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) { return; }
+
+            Intezmeny i = (Intezmeny)cmbInstitution.Items[e.Index];
+            bool mezoben = (e.State & DrawItemState.ComboBoxEdit) != 0;      // a zárt mező
+            bool kijelolt = (e.State & DrawItemState.Selected) != 0 && !mezoben;
+
+            // háttér: a kijelölt sor halványkék
+            Color hatter = kijelolt ? Color.FromArgb(238, 242, 251) : Color.White;
+            using (SolidBrush ecset = new SolidBrush(hatter))
+            {
+                e.Graphics.FillRectangle(ecset, e.Bounds);
+            }
+
+            // szöveg két sorba tördelve; a zárt mezőben hely marad a nyílnak
+            Rectangle hely = new Rectangle(
+                e.Bounds.X + 8,
+                e.Bounds.Y + 2,
+                e.Bounds.Width - 16 - (mezoben ? 24 : 0),
+                e.Bounds.Height - 4);
+
+            TextRenderer.DrawText(e.Graphics, i.Name, cmbInstitution.Font, hely,
+                Color.FromArgb(17, 24, 39),
+                TextFormatFlags.WordBreak | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
     }
 }

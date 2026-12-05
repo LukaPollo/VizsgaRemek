@@ -63,7 +63,6 @@
             this.pnlLeft.Name = "pnlLeft";
             this.pnlLeft.Size = new System.Drawing.Size(420, 450);
             this.pnlLeft.TabIndex = 0;
-            this.pnlLeft.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlLeft_Paint);
             // 
             // cmbsearch
             // 
@@ -97,29 +96,13 @@
             this.cmbInstitution.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbInstitution.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(70)))));
             this.cmbInstitution.IntegralHeight = false;
-            this.cmbInstitution.ItemHeight = 30;
-            this.cmbInstitution.Items.AddRange(new object[] {
-            "Központi intézmény",
-            "1. számú telephely",
-            "2. számú telephely",
-            "3. számú telephely",
-            "Központi intézmény",
-            "1. számú telephely",
-            "2. számú telephely",
-            "3. számú telephely",
-            "Központi intézmény",
-            "1. számú telephely",
-            "2. számú telephely",
-            "3. számú telephely",
-            "Központi intézmény",
-            "1. számú telephely",
-            "2. számú telephely",
-            "3. számú telephely"});
+            this.cmbInstitution.ItemHeight = 40;
             this.cmbInstitution.Location = new System.Drawing.Point(50, 228);
             this.cmbInstitution.MaxDropDownItems = 4;
             this.cmbInstitution.Name = "cmbInstitution";
-            this.cmbInstitution.Size = new System.Drawing.Size(320, 36);
+            this.cmbInstitution.Size = new System.Drawing.Size(320, 46);
             this.cmbInstitution.TabIndex = 5;
+            this.cmbInstitution.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.cmbInstitution_DrawItem);
             // 
             // lblInstitution
             // 

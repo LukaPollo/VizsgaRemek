@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DesktopApp.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,21 +18,19 @@ namespace DesktopApp.Forms
             InitializeComponent();
         }
 
-        private void btnKuldes_Click(object sender, EventArgs e)
+        async private void btnKuldes_Click(object sender, EventArgs e)
         {
             lblHiba.Text = "";
 
-            // kötelező mezők
             if (txtOm.Text.Trim() == "" || txtRovidNev.Text.Trim() == "" ||
                 txtIskolaNev.Text.Trim() == "" || txtCim.Text.Trim() == "" ||
                 txtHivatalosEmail.Text.Trim() == "" || txtKapcsNev.Text.Trim() == "" ||
                 txtBeosztas.Text.Trim() == "" || txtKapcsEmail.Text.Trim() == "")
             {
-                lblHiba.Text = "Kérjük, tölts ki minden mezőt (a telefon nem kötelező).";
+                lblHiba.Text = "Kérjük, tölts ki minden kötelező mezőt.";
                 return;
             }
 
-            // OM-azonosító: 6 számjegy
             string om = txtOm.Text.Trim();
             if (om.Length != 6 || !om.All(char.IsDigit))
             {
@@ -39,7 +38,6 @@ namespace DesktopApp.Forms
                 return;
             }
 
-            // e-mail címek
             if (!txtHivatalosEmail.Text.Contains("@") || !txtKapcsEmail.Text.Contains("@"))
             {
                 lblHiba.Text = "Érvénytelen e-mail cím.";
@@ -52,15 +50,33 @@ namespace DesktopApp.Forms
                 return;
             }
 
-            // ide jön majd a szerverhívás: POST /registrations
-            MessageBox.Show(
-                "A jelentkezést elküldtük.\n\n" +
-                "1. Erősítsd meg az e-mail címedet a kapott linkkel.\n" +
-                "2. Az iskola hivatalos címére is megy egy jóváhagyó levél.\n" +
-                "3. Jóváhagyás után e-mailben kapod meg a meghívókódot.",
-                "Iskola regisztrálása", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var adatok = new
+            {
+                omCode = txtOm.Text.Trim(),
+                name = txtIskolaNev.Text.Trim(),
+                shortName = txtRovidNev.Text.Trim(),
+                address = txtCim.Text.Trim(),
+                officialEmail = txtHivatalosEmail.Text.Trim(),
+                contactName = txtKapcsNev.Text.Trim(),
+                contactPosition = txtBeosztas.Text.Trim(),
+                contactEmail = txtKapcsEmail.Text.Trim(),
+                contactPhone = txtTelefon.Text.Trim(),
+                termsAccepted = chkFeltetelek.Checked
+            };
 
-            Close();
+            btnKuldes.Enabled = false;
+
+            try
+            {
+                string uzenet = await ApiKliens.IskolaRegisztracio(adatok);
+                MessageBox.Show(uzenet, "Iskola regisztrálása", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Close();
+            }
+            catch (Exception ex) 
+            {
+                lblHiba.Text = ex.Message;
+            }
+            btnKuldes.Enabled = true;
         }
     }
 }

@@ -1,0 +1,89 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Net.Http;
+using System.Threading.Tasks;
+using DesktopApp.DTO;
+using Newtonsoft.Json;
+using System.Text;
+
+namespace DesktopApp.Services
+{
+    public static class ApiKliens
+    {
+        private static string cim = ConfigurationManager.AppSettings["ApiUrl"] + '/';
+
+        private static HttpClient http = new HttpClient
+        {
+            BaseAddress = new Uri(cim),
+            Timeout = TimeSpan.FromSeconds(15)
+        };
+
+        private static async Task<string> Get(string utvonal)
+        {
+            HttpResponseMessage valasz;
+            try
+            {
+                valasz = await http.GetAsync(utvonal);
+            }
+            catch (Exception)
+            {
+                throw new Exception("Nem sikerült elérni a szervert. Ellenőrizd az internet kapcsolatot.");
+            }
+            return await ValaszFeldolgozasa(valasz);
+        }
+
+        private static async Task<string> Post(string utvonal, object adat)
+        {
+            string json = JsonConvert.SerializeObject(adat);
+            StringContent tartalom = new StringContent(json, Encoding.UTF8, "application/json");
+            HttpResponseMessage valasz;
+
+            try
+            {
+                valasz = await http.PostAsync(utvonal, tartalom);
+            } catch (Exception) 
+            {
+                throw new Exception("Nem sikerült elérni a szervert. Ellenőrizd az internet kapcsolatot.");
+            }
+            return await ValaszFeldolgozasa(valasz);
+        }
+
+        private static async Task<string> ValaszFeldolgozasa(HttpResponseMessage valasz)
+        {
+            string szoveg = await valasz.Content.ReadAsStringAsync();
+
+            if (valasz.IsSuccessStatusCode)
+            {
+                return szoveg;
+            }
+            string uzenet = "Ismeretlen hiba történt.";
+            try
+            {
+                SzerverValasz hiba = JsonConvert.DeserializeObject<SzerverValasz>(szoveg);
+                if (hiba != null && hiba.Error != null)
+                {
+                    uzenet = hiba.Error;
+                }
+            }
+            catch (Exception) 
+            {
+                // a valasz nem JSON volt: marad az altalanos uzenet
+            }
+            throw new Exception(uzenet);
+        }
+
+        public static async Task<List<Intezmeny>> IntezmenyekLekerese()
+        {
+            string json = await Get("institutions");
+            return JsonConvert.DeserializeObject<List<Intezmeny>>(json);
+        }
+
+        public static async Task<string> IskolaRegisztracio(object adatok)
+        {
+            string json = await Post("registrations", adatok);
+            SzerverValasz valasz = JsonConvert.DeserializeObject<SzerverValasz>(json);
+            return valasz.Message;
+        }
+    }
+}

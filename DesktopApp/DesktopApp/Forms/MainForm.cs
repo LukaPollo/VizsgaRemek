@@ -1,4 +1,5 @@
-﻿using DesktopApp.Pages;
+﻿using DesktopApp.Forms;
+using DesktopApp.Pages;
 using Guna.UI2.WinForms;
 using System;
 using System.Collections.Generic;
@@ -60,6 +61,10 @@ namespace DesktopApp
             else if (gomb == btnKerelmek)
             {
                 oldal = new KerelmekPage();
+            }
+            else if (gomb == btnPenztar)
+            {
+                oldal = new PenztarPage();
             }
             else
             {
