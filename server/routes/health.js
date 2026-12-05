@@ -1,5 +1,5 @@
 import express from 'express';
-import pool from '../src/db';
+import pool from '../src/db.js';
 
 const router = express.Router();
 
