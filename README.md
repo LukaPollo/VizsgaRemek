@@ -1,7 +1,5 @@
 # Oktatási Pénzügykezelő (OP)
 
----
-
 ## Fejlesztők
 
 - **Luka Podiashvili** – web alkalmazás (frontend, backend) és PWA mobilalkalmazás (frontend, backend)
