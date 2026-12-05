@@ -54,6 +54,7 @@
 }
 
 .form-group input,
+.form-group select,
 .password-field input {
   width: 100%;
   padding: 11px 14px;
@@ -65,6 +66,7 @@
 }
 
 .form-group input:focus,
+.form-group select:focus,
 .password-field input:focus {
   outline: none;
   border-color: var(--primary);

@@ -1,22 +1,36 @@
-import { useState } from 'react'
-import './LoginPage.css'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router'
+import './LoginPage.css' // css file
+import { apiGet, apiPost } from '../../api/api'
+import { saveSession } from '../../api/auth'
+import RegistrationModal from "../RegistrationModal/RegistrationModal"; // Teacher registration modal
 
-const DEMO_USER = {
-  email: 'demo@example.com',
-  password: 'password123'
-}
+export default function LoginPage() {
+  const navigate = useNavigate()
 
-export default function LoginPage({ onLogin }) {
+  // available institutions loaded from the backend
+  const [institutions, setInstitutions] = useState([])
+
+  // login form data
   const [form, setForm] = useState({
+    institutionCode: '',
     email: '',
     password: '',
     remember: false
   })
 
+  // form validation
   const [errors, setErrors] = useState({})
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [serverError, setServerError] = useState('')
+  const [showRequestForm, setShowRequestForm] = useState(false)
+
+  useEffect(() => {
+    apiGet('/institutions')
+      .then(data => setInstitutions(data.items || data || []))
+      .catch(() => setInstitutions([]))
+  }, [])
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -30,10 +44,16 @@ export default function LoginPage({ onLogin }) {
     setServerError('')
   }
 
+  // validate form and submit login request
   const handleSubmit = async (e) => {
     e.preventDefault()
 
     const newErrors = {}
+
+    // check required fields
+    if (!form.institutionCode) {
+      newErrors.institutionCode = 'Válassz intézményt.'
+    }
 
     if (!form.email.trim()) {
       newErrors.email = 'Az e-mail-cím megadása kötelező.'
@@ -43,33 +63,26 @@ export default function LoginPage({ onLogin }) {
 
     if (!form.password) {
       newErrors.password = 'A jelszó megadása kötelező.'
-    } else if (form.password.length < 6) {
-      newErrors.password = 'A jelszónak legalább 6 karakter hosszúnak kell lennie.'
     }
 
     setErrors(newErrors)
-
     if (Object.keys(newErrors).length) return
 
     setLoading(true)
     setServerError('')
 
     try {
-      // Ide kerül majd a Node1 API hívása.
-      await new Promise(resolve => setTimeout(resolve, 1000))
-
-      if (
-        form.email !== DEMO_USER.email ||
-        form.password !== DEMO_USER.password
-      ) {
-        throw new Error('Hibás e-mail-cím vagy jelszó.')
-      }
-
-      onLogin?.({
+      // send login to the backend
+      const data = await apiPost('/auth/login', {
+        institutionCode: form.institutionCode,
         email: form.email,
-        remember: form.remember
+        password: form.password,
+        client: 'web'
       })
 
+      // save and redirect after successful login
+      saveSession(data, form.remember)
+      navigate('/')
     } catch (err) {
       setServerError(err.message)
     } finally {
@@ -93,7 +106,30 @@ export default function LoginPage({ onLogin }) {
             </div>
           )}
 
+          {/* login form */}
           <form onSubmit={handleSubmit} className="login-form" noValidate>
+            <div className="form-group">
+              <label htmlFor="institutionCode">Intézmény</label>
+
+              <select
+                id="institutionCode"
+                name="institutionCode"
+                value={form.institutionCode}
+                onChange={handleChange}
+                className={errors.institutionCode ? 'input-error' : ''}
+              >
+                <option value="">Válassz intézményt</option>
+                {institutions.map(inst => (
+                  <option key={inst.id} value={inst.code}>
+                    {inst.shortName || inst.name}
+                  </option>
+                ))}
+              </select>
+
+              {errors.institutionCode && (
+                <span className="field-error">{errors.institutionCode}</span>
+              )}
+            </div>
 
             <div className="form-group">
               <label htmlFor="email">Iskolai e-mail-cím</label>
@@ -114,6 +150,7 @@ export default function LoginPage({ onLogin }) {
               )}
             </div>
 
+            {/* pwd visibility toggle */}
             <div className="form-group">
               <div className="label-row">
                 <label htmlFor="password">Jelszó</label>
@@ -155,6 +192,7 @@ export default function LoginPage({ onLogin }) {
               )}
             </div>
 
+            {/* remember me option (local vs session storage)*/}
             <label className="checkbox-row">
               <input
                 type="checkbox"
@@ -165,18 +203,20 @@ export default function LoginPage({ onLogin }) {
               <span>Maradjak bejelentkezve</span>
             </label>
 
+            {/* submit form btn*/}
             <button type="submit" className="btn-primary" disabled={loading}>
               {loading ? <span className="spinner" /> : 'Bejelentkezés'}
             </button>
 
           </form>
 
+          {/* teacher registration modal pre-text*/}
           <p className="signup-text">
             Még nincs hozzáférésed?{' '}
             <button
               type="button"
               className="link-button"
-              onClick={() => alert('A hozzáférés igényléséhez fordulj az iskola rendszergazdájához.')}
+              onClick={() => setShowRequestForm(true)}
             >
               Hozzáférés igénylése
             </button>
@@ -184,6 +224,14 @@ export default function LoginPage({ onLogin }) {
 
         </div>
       </main>
+
+      {/* modal form (RegistrationModal.jsx)*/}
+      {showRequestForm && (
+        <RegistrationModal
+          institutionCode={form.institutionCode}
+          onClose={() => setShowRequestForm(false)}
+        />
+      )}
     </div>
   )
 }
