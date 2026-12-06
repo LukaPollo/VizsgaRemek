@@ -5,7 +5,7 @@ import cors from 'cors';
 import health from '../routes/health.js'
 import institutions from '../routes/institutions.js'
 import registrationsRouter from '../routes/registrations.js';
-import authRouter from '../routes/auth.js';
+import authRouter from '../components/auth.js';
 
 const app = express();
 app.set('trust proxy', 1);
