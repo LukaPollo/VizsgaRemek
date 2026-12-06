@@ -6,9 +6,15 @@ import institutions from '../routes/institutions.js'
 import registrationsRouter from '../routes/registrations.js';
 
 const app = express();
+
+app.use(cors({
+    origin: ['https://www.oktatasipenzugykezelo.hu/', 'https://oktatasipenzugykezelo.hu/', 'http://localhost:5173/']
+}));
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 const API = '/api/v1';
+
 app.use(API + '/health', health)
 app.use(API + '/institutions', institutions)
 app.use(API + '/registrations', registrationsRouter);
