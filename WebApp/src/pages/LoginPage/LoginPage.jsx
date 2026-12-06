@@ -121,7 +121,7 @@ export default function LoginPage() {
                 <option value="">Válassz intézményt</option>
                 {institutions.map(inst => (
                   <option key={inst.code} value={inst.code}>
-                    {inst.shortName || inst.name}
+                    {inst.name}
                   </option>
                 ))}
               </select>
