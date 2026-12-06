@@ -9,7 +9,7 @@ import registrationsRouter from '../routes/registrations.js';
 const app = express();
 
 app.use(cors({
-    origin: ['https://www.oktatasipenzugykezelo.hu/', 'https://oktatasipenzugykezelo.hu/', 'http://localhost:5173/']
+    origin: ['https://www.oktatasipenzugykezelo.hu', 'https://oktatasipenzugykezelo.hu', 'http://localhost:5173']
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
