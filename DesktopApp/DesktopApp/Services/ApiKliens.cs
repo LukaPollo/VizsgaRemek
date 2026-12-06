@@ -110,5 +110,17 @@ namespace DesktopApp.Services
             string json = await Post("auth/login", adatok);
             return JsonConvert.DeserializeObject<BelepesValasz>(json);
         }
+
+        public static async Task<string> KodKeresJelszohoz(object adatok)
+        {
+            string json = await Post("auth/forgot-password", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> JelszoVisszaallitas(object adatok)
+        {
+            string json = await Post("auth/reset-password", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

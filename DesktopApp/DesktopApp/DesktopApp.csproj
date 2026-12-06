@@ -64,6 +64,12 @@
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
+    <Compile Include="Forms\JelszoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\JelszoForm.Designer.cs">
+      <DependentUpon>JelszoForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -115,6 +121,9 @@
     </Compile>
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
+    <EmbeddedResource Include="Forms\JelszoForm.resx">
+      <DependentUpon>JelszoForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\MeghivoForm.resx">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
     </EmbeddedResource>

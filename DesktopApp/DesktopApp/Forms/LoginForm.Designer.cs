@@ -45,6 +45,7 @@
             this.btnLogin = new Guna.UI2.WinForms.Guna2Button();
             this.lnkRegisztracio = new System.Windows.Forms.LinkLabel();
             this.lnkMeghivo = new System.Windows.Forms.LinkLabel();
+            this.lnkJelszo = new System.Windows.Forms.LinkLabel();
             this.pnlLeft.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -175,9 +176,9 @@
             this.lblUsername.AutoSize = true;
             this.lblUsername.Location = new System.Drawing.Point(515, 180);
             this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(81, 13);
+            this.lblUsername.Size = new System.Drawing.Size(56, 13);
             this.lblUsername.TabIndex = 3;
-            this.lblUsername.Text = "Felhasználónév";
+            this.lblUsername.Text = "E-mail cím";
             // 
             // txtUsername
             // 
@@ -257,12 +258,30 @@
             this.lnkMeghivo.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
             this.lnkMeghivo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkMeghivo_LinkClicked);
             // 
+            // lnkJelszo
+            // 
+            this.lnkJelszo.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(94)))), ((int)(((byte)(200)))));
+            this.lnkJelszo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lnkJelszo.AutoSize = true;
+            this.lnkJelszo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lnkJelszo.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.lnkJelszo.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkJelszo.Location = new System.Drawing.Point(625, 311);
+            this.lnkJelszo.Name = "lnkJelszo";
+            this.lnkJelszo.Size = new System.Drawing.Size(93, 15);
+            this.lnkJelszo.TabIndex = 9;
+            this.lnkJelszo.TabStop = true;
+            this.lnkJelszo.Text = "Elfelejtett jelszó?";
+            this.lnkJelszo.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.lnkJelszo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkJelszo_LinkClicked);
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(251)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lnkJelszo);
             this.Controls.Add(this.lnkMeghivo);
             this.Controls.Add(this.lnkRegisztracio);
             this.Controls.Add(this.btnLogin);
@@ -305,5 +324,6 @@
         private Guna.UI2.WinForms.Guna2TextBox cmbsearch;
         private System.Windows.Forms.LinkLabel lnkRegisztracio;
         private System.Windows.Forms.LinkLabel lnkMeghivo;
+        private System.Windows.Forms.LinkLabel lnkJelszo;
     }
 }

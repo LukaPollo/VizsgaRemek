@@ -159,5 +159,25 @@ namespace DesktopApp.Forms
 
             TextRenderer.DrawText(e.Graphics, i.Name, cmbInstitution.Font, hely, Color.FromArgb(17, 24, 39), TextFormatFlags.WordBreak | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
+
+        private void lnkJelszo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (cmbInstitution.SelectedItem == null)
+            {
+                MessageBox.Show("Előbb válaszd ki az intézményt!", "Elfelejtett jelszó", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            Intezmeny valasztott = (Intezmeny)cmbInstitution.SelectedItem;
+
+            using (JelszoForm ablak = new JelszoForm(valasztott))
+            {
+                if (ablak.ShowDialog(this) == DialogResult.OK)
+                {
+                    txtPassword.Text = "";
+                    txtPassword.Focus();
+                }
+            }
+        }
     }
 }

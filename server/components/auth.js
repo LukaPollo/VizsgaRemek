@@ -3,6 +3,9 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import pool from '../src/db.js';
+import escapeHtml from 'escape-html';
+import { hash, registerCode } from '../components/kodok.js';
+import { emailKuldes, levelSablon } from '../components/mailer.js';
 
 const router = express.Router();
 
@@ -10,6 +13,12 @@ const loginKorlat = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 30,
     message: { error: 'Túl sok belépési kísérlet. Próbáld újra 15 perc múlva.' }
+});
+
+const jelszoKorlat = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    message: { error: 'Túl sok próbálkozás. Próbáld újra 15 perc múlva.' }
 });
 
 router.post('/login', loginKorlat, async (req, res) => {
@@ -80,6 +89,95 @@ router.post('/login', loginKorlat, async (req, res) => {
             },
             schoolYear: tanev
         });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+async function felhasznaloKeresese(institutionCode, email) {
+    const [sorok] = await pool.query("SELECT u.* FROM users u JOIN institutions i ON i.id = u.institution_id WHERE i.code = ? AND u.email = ? AND i.status = 'active' AND u.active = TRUE", [institutionCode, email.trim()]);
+    if (sorok.length === 0) {
+        return null;
+    }
+    return sorok[0];
+}
+
+router.post('/forgot-password', jelszoKorlat, async (req, res) => {
+    const { institutionCode, email } = req.body;
+
+    if (!institutionCode || !email) {
+        return res.status(400).json({ error: 'Válassz intézményt, és add meg az e-mail címed.' });
+    }
+
+    const VALASZ = { message: 'Ha létezik ilyen fiók, a kódot elküldtük az e-mail címére. A kód 15 percig érvényes.' };
+
+    try {
+        const u = await felhasznaloKeresese(institutionCode, email);
+        if (u === null) {
+            return res.json(VALASZ);
+        }
+
+        await pool.query("UPDATE verification_codes SET expires_at = NOW() WHERE user_id = ? AND purpose = 'password_reset' AND used_at IS NULL", [u.id]);
+
+        const kod = registerCode();
+        await pool.query("INSERT INTO verification_codes (purpose, user_id, code_hash, expires_at) VALUES ('password_reset', ?, ?, NOW() + INTERVAL 15 MINUTE)", [u.id, hash(kod)]);
+
+        const tartalom =
+            '<p>Kedves ' + escapeHtml(u.name) + '!</p>' +
+            '<p>Jelszó-visszaállítást kértek a fiókodhoz. A kód:</p>' +
+            '<p style="font-size:32px; font-weight:bold; letter-spacing:8px; text-align:center; background:#f3f5f9; padding:16px; border-radius:8px;">' + kod + '</p>' +
+            '<p>A kód <b>15 percig</b> érvényes. Ha nem te kérted, hagyd figyelmen kívül ezt a levelet, a jelszavad nem változik.</p>';
+        await emailKuldes(u.email, 'Jelszó-visszaállítás', levelSablon('Jelszó-visszaállítás', tartalom));
+
+        res.json(VALASZ);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/reset-password', jelszoKorlat, async (req, res) => {
+    const { institutionCode, email, code, password } = req.body;
+
+    if (!institutionCode || !email || !code || !password) {
+        return res.status(400).json({ error: 'Minden mezőt ki kell tölteni.' });
+    }
+    if (password.length < 8) {
+        return res.status(400).json({ error: 'A jelszó legalább 8 karakter legyen.' });
+    }
+
+    const HIBAS = 'Hibás vagy lejárt kód.';
+
+    try {
+        const u = await felhasznaloKeresese(institutionCode, email);
+        if (u === null) {
+            return res.status(400).json({ error: HIBAS });
+        }
+
+        const [kodok] = await pool.query("SELECT *, expires_at < NOW() AS lejart FROM verification_codes WHERE user_id = ? AND purpose = 'password_reset' AND used_at IS NULL ORDER BY id DESC LIMIT 1", [u.id]);
+        if (kodok.length === 0) {
+            return res.status(400).json({ error: HIBAS });
+        }
+
+        const v = kodok[0];
+
+        if (v.lejart) {
+            return res.status(400).json({ error: 'A kód lejárt. Kérj újat.' });
+        }
+        if (v.attempts >= 5) {
+            return res.status(400).json({ error: 'Túl sok hibás próbálkozás. Kérj új kódot.' });
+        }
+        if (hash(code) !== v.code_hash) {
+            await pool.query('UPDATE verification_codes SET attempts = attempts + 1 WHERE id = ?', [v.id]);
+            return res.status(400).json({ error: HIBAS });
+        }
+
+        const jelszoHash = await bcrypt.hash(password, 12);
+        await pool.query('UPDATE users SET password_hash = ?, failed_logins = 0, locked_until = NULL, must_change_password = FALSE WHERE id = ?', [jelszoHash, u.id]);
+        await pool.query('UPDATE verification_codes SET used_at = NOW() WHERE id = ?', [v.id]);
+
+        res.json({ message: 'A jelszavad megváltozott. Most már beléphetsz az új jelszóval.' });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
