@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 
 import health from '../routes/health.js'
 import institutions from '../routes/institutions.js'
