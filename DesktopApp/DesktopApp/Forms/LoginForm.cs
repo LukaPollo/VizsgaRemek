@@ -70,26 +70,49 @@ namespace DesktopApp.Forms
             IntezmenyekSzurese();
         }
 
-        private void btnLogin_Click_1(object sender, EventArgs e)
+        private async void btnLogin_Click_1(object sender, EventArgs e)
         {
             if (cmbInstitution.SelectedItem == null)
             {
                 MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            if (txtUsername.Text.Trim() == "" || txtPassword.Text == "")
+            {
+                MessageBox.Show("Add meg az e-mail címed és a jelszavad!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             Intezmeny valasztott = (Intezmeny)cmbInstitution.SelectedItem;
 
-            // ideiglenes belépés, amíg nincs POST /auth/login
-            if (txtUsername.Text == "admin" && txtPassword.Text == "1234")
+            var adatok = new
             {
+                institutionCode = valasztott.Code,
+                email = txtUsername.Text.Trim(),
+                password = txtPassword.Text,
+                client = "desktop"
+            };
+
+            btnLogin.Enabled = false;
+
+            try
+            {
+                BelepesValasz valasz = await ApiKliens.Bejelentkezes(adatok);
+                Munkamenet.Belepes(valasz);
+
+                txtPassword.Text = "";
                 MainForm mainForm = new MainForm();
                 mainForm.FormClosed += (s, args) => Close();
                 Hide();
                 mainForm.Show();
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Sikertelen belépés", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnLogin.Enabled = true;
             }
         }
 
@@ -115,6 +138,7 @@ namespace DesktopApp.Forms
             }
         }
 
+        // ez itt meg Ai, atkell nezni
         private void cmbInstitution_DrawItem(object sender, DrawItemEventArgs e)
         {
             if (e.Index < 0) { return; }

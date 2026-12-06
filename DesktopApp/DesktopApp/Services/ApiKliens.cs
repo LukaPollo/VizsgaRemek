@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using DesktopApp.DTO;
 using Newtonsoft.Json;
 using System.Text;
+using System.Net.Http.Headers;
 
 namespace DesktopApp.Services
 {
@@ -90,6 +91,24 @@ namespace DesktopApp.Services
             string json = await Post("registrations/activate", adatok);
             SzerverValasz valasz = JsonConvert.DeserializeObject<SzerverValasz>(json);
             return valasz.Message;
+        }
+
+        public static void TokenBeallitasa(string token)
+        {
+            if (token == null)
+            {
+                http.DefaultRequestHeaders.Authorization = null;
+            }
+            else
+            {
+                http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            }
+        }
+
+        public static async Task<BelepesValasz> Bejelentkezes(object adatok)
+        {
+            string json = await Post("auth/login", adatok);
+            return JsonConvert.DeserializeObject<BelepesValasz>(json);
         }
     }
 }

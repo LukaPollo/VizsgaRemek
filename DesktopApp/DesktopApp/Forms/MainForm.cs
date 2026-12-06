@@ -1,5 +1,6 @@
 ﻿using DesktopApp.Forms;
 using DesktopApp.Pages;
+using DesktopApp.Services;
 using Guna.UI2.WinForms;
 using System;
 using System.Collections.Generic;
@@ -40,6 +41,11 @@ namespace DesktopApp
                 gomb.Click -= btniranyitopult_Click;
                 gomb.Click += btniranyitopult_Click;
             }
+
+            lblschool.Text = Munkamenet.Intezmeny.Name;
+            lblname.Text = Munkamenet.Felhasznalo.Name;
+            lblschool_year.Text = Munkamenet.Tanev;
+            lblrole.Text = Munkamenet.Felhasznalo.Role;
 
             Megnyit(btniranyitopult);
         }

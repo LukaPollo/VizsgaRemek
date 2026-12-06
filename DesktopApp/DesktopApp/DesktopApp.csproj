@@ -59,7 +59,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\BelepesValasz.cs" />
     <Compile Include="DTO\Diak.cs" />
+    <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="Forms\LoginForm.cs">
@@ -112,6 +114,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Services\ApiKliens.cs" />
+    <Compile Include="Services\Munkamenet.cs" />
     <EmbeddedResource Include="Forms\MeghivoForm.resx">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
     </EmbeddedResource>
