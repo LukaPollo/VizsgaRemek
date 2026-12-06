@@ -1,5 +1,7 @@
 # Oktatási Pénzügykezelő (OP)
 
+**Trello**: https://trello.com/b/elf2HtpA
+
 ## Fejlesztők
 
 - **Luka Podiashvili** – web alkalmazás (frontend, backend) és PWA mobilalkalmazás (frontend, backend)
