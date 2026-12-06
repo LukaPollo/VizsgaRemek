@@ -85,5 +85,11 @@ namespace DesktopApp.Services
             SzerverValasz valasz = JsonConvert.DeserializeObject<SzerverValasz>(json);
             return valasz.Message;
         }
+        public static async Task<string> IskolaAktivalas(object adatok)
+        {
+            string json = await Post("registrations/activate", adatok);
+            SzerverValasz valasz = JsonConvert.DeserializeObject<SzerverValasz>(json);
+            return valasz.Message;
+        }
     }
 }

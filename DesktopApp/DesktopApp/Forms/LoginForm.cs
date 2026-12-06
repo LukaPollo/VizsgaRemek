@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DesktopApp.Forms
@@ -17,8 +18,12 @@ namespace DesktopApp.Forms
             InitializeComponent();
         }
 
-        // Indításkor a szerverről tölti az iskolákat
         private async void LoginForm_Load(object sender, EventArgs e)
+        {
+            await IntezmenyekBetoltese();
+        }
+
+        private async Task IntezmenyekBetoltese()
         {
             cmbInstitution.Enabled = false;
             cmbsearch.Enabled = false;
@@ -39,7 +44,6 @@ namespace DesktopApp.Forms
             }
         }
 
-        // A keresőbe írt szöveg alapján szűri a legördülőt
         private void IntezmenyekSzurese()
         {
             string keres = cmbsearch.Text.Trim().ToLower();
@@ -55,7 +59,6 @@ namespace DesktopApp.Forms
             }
             cmbInstitution.EndUpdate();
 
-            // ha csak egy találat van, ki is választja
             if (cmbInstitution.Items.Count == 1)
             {
                 cmbInstitution.SelectedIndex = 0;
@@ -71,8 +74,7 @@ namespace DesktopApp.Forms
         {
             if (cmbInstitution.SelectedItem == null)
             {
-                MessageBox.Show("Intézmény választása kötelező!", "HIBA",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Intézmény választása kötelező!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Intezmeny valasztott = (Intezmeny)cmbInstitution.SelectedItem;
@@ -87,16 +89,21 @@ namespace DesktopApp.Forms
             }
             else
             {
-                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Hibás felhasználónév vagy jelszó!", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void lnkMeghivo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private async void lnkMeghivo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            DialogResult eredmeny;
             using (MeghivoForm ablak = new MeghivoForm())
             {
-                ablak.ShowDialog(this);
+                eredmeny = ablak.ShowDialog(this);
+            }
+
+            if (eredmeny == DialogResult.OK)
+            {
+                await IntezmenyekBetoltese();
             }
         }
 
@@ -124,15 +131,9 @@ namespace DesktopApp.Forms
             }
 
             // szöveg két sorba tördelve; a zárt mezőben hely marad a nyílnak
-            Rectangle hely = new Rectangle(
-                e.Bounds.X + 8,
-                e.Bounds.Y + 2,
-                e.Bounds.Width - 16 - (mezoben ? 24 : 0),
-                e.Bounds.Height - 4);
+            Rectangle hely = new Rectangle(e.Bounds.X + 8, e.Bounds.Y + 2, e.Bounds.Width - 16 - (mezoben ? 24 : 0), e.Bounds.Height - 4);
 
-            TextRenderer.DrawText(e.Graphics, i.Name, cmbInstitution.Font, hely,
-                Color.FromArgb(17, 24, 39),
-                TextFormatFlags.WordBreak | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            TextRenderer.DrawText(e.Graphics, i.Name, cmbInstitution.Font, hely, Color.FromArgb(17, 24, 39), TextFormatFlags.WordBreak | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
     }
 }

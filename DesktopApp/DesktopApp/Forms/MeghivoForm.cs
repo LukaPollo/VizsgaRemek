@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
+﻿using DesktopApp.Services;
+using System;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DesktopApp.Forms
@@ -23,20 +18,22 @@ namespace DesktopApp.Forms
             txtJelszo2.UseSystemPasswordChar = !chkMutat.Checked;
         }
 
-        private void btnLetrehoz_Click(object sender, EventArgs e)
+        private async void btnLetrehoz_Click(object sender, EventArgs e)
         {
             lblHiba.Text = "";
+
+            string om = txtOm.Text.Trim();
             string kod = txtKod.Text.Trim();
             string jelszo = txtJelszo.Text;
 
-            if (kod.Length != 8)
+            if (om.Length != 6 || !om.All(char.IsDigit))
             {
-                lblHiba.Text = "A meghívókód 8 karakterből áll.";
+                lblHiba.Text = "Az OM-azonosító 6 számjegyből áll.";
                 return;
             }
-            if (txtNev.Text.Trim() == "")
+            if (kod.Length != 6 || !kod.All(char.IsDigit))
             {
-                lblHiba.Text = "Add meg a neved.";
+                lblHiba.Text = "Az aktiváló kód 6 számjegyből áll.";
                 return;
             }
             if (jelszo.Length < 8 || !jelszo.Any(char.IsLetter) || !jelszo.Any(char.IsDigit))
@@ -50,10 +47,27 @@ namespace DesktopApp.Forms
                 return;
             }
 
-            // ide jön majd a szerverhívás: POST /auth/accept-invite
-            MessageBox.Show("A fiókod elkészült. Most már bejelentkezhetsz.",
-                "Fiók létrehozása", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            Close();
+            var adatok = new
+            {
+                omCode = om,
+                code = kod,
+                password = jelszo
+            };
+
+            btnLetrehoz.Enabled = false;
+
+            try
+            {
+                string uzenet = await ApiKliens.IskolaAktivalas(adatok);
+                MessageBox.Show(uzenet, "Iskola aktiválása", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                lblHiba.Text = ex.Message;
+                btnLetrehoz.Enabled = true;
+            }
         }
     }
 }

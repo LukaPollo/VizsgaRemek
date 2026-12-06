@@ -34,7 +34,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtKod = new Guna.UI2.WinForms.Guna2TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtNev = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtOm = new Guna.UI2.WinForms.Guna2TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtJelszo = new Guna.UI2.WinForms.Guna2TextBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -52,7 +52,7 @@
             this.lblMeghivoCim.Name = "lblMeghivoCim";
             this.lblMeghivoCim.Size = new System.Drawing.Size(476, 36);
             this.lblMeghivoCim.TabIndex = 0;
-            this.lblMeghivoCim.Text = "Fiók létrehozása meghívóval";
+            this.lblMeghivoCim.Text = "Iskola aktiválása";
             this.lblMeghivoCim.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblMeghivoAlcim
@@ -62,7 +62,7 @@
             this.lblMeghivoAlcim.Name = "lblMeghivoAlcim";
             this.lblMeghivoAlcim.Size = new System.Drawing.Size(476, 20);
             this.lblMeghivoAlcim.TabIndex = 25;
-            this.lblMeghivoAlcim.Text = "Add meg az e-mailben kapott kódot";
+            this.lblMeghivoAlcim.Text = "Az aktiváló kódot az iskola hivatalos e-mail címére küldtük.";
             this.lblMeghivoAlcim.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label2
@@ -93,7 +93,7 @@
             this.txtKod.MaxLength = 8;
             this.txtKod.Name = "txtKod";
             this.txtKod.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtKod.PlaceholderText = "pl. 7KQ2M9XD";
+            this.txtKod.PlaceholderText = "pl. 048213";
             this.txtKod.SelectedText = "";
             this.txtKod.Size = new System.Drawing.Size(476, 36);
             this.txtKod.TabIndex = 27;
@@ -104,30 +104,31 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
             this.label1.Location = new System.Drawing.Point(24, 164);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(58, 15);
+            this.label1.Size = new System.Drawing.Size(83, 15);
             this.label1.TabIndex = 28;
-            this.label1.Text = "Teljes név";
+            this.label1.Text = "OM-azonosító";
             // 
-            // txtNev
+            // txtOm
             // 
-            this.txtNev.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtNev.BorderRadius = 8;
-            this.txtNev.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtNev.DefaultText = "";
-            this.txtNev.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtNev.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtNev.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtNev.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtNev.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.txtNev.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtNev.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtNev.Location = new System.Drawing.Point(24, 182);
-            this.txtNev.Name = "txtNev";
-            this.txtNev.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtNev.PlaceholderText = "pl. Kovács Éva";
-            this.txtNev.SelectedText = "";
-            this.txtNev.Size = new System.Drawing.Size(476, 36);
-            this.txtNev.TabIndex = 29;
+            this.txtOm.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
+            this.txtOm.BorderRadius = 8;
+            this.txtOm.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtOm.DefaultText = "";
+            this.txtOm.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtOm.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtOm.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtOm.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtOm.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtOm.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.txtOm.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtOm.Location = new System.Drawing.Point(24, 182);
+            this.txtOm.MaxLength = 6;
+            this.txtOm.Name = "txtOm";
+            this.txtOm.PlaceholderForeColor = System.Drawing.Color.Gray;
+            this.txtOm.PlaceholderText = "pl. 123456";
+            this.txtOm.SelectedText = "";
+            this.txtOm.Size = new System.Drawing.Size(476, 36);
+            this.txtOm.TabIndex = 29;
             // 
             // label3
             // 
@@ -227,7 +228,7 @@
             this.btnLetrehoz.Name = "btnLetrehoz";
             this.btnLetrehoz.Size = new System.Drawing.Size(476, 44);
             this.btnLetrehoz.TabIndex = 37;
-            this.btnLetrehoz.Text = "Fiók létrehozása";
+            this.btnLetrehoz.Text = "Aktiválás";
             this.btnLetrehoz.Click += new System.EventHandler(this.btnLetrehoz_Click);
             // 
             // chkMutat
@@ -262,7 +263,7 @@
             this.Controls.Add(this.label4);
             this.Controls.Add(this.txtJelszo);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.txtNev);
+            this.Controls.Add(this.txtOm);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtKod);
             this.Controls.Add(this.label2);
@@ -276,7 +277,7 @@
             this.MinimizeBox = false;
             this.Name = "MeghivoForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Fiók létrehozása";
+            this.Text = "Iskola aktiválása";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -289,7 +290,7 @@
         private System.Windows.Forms.Label label2;
         private Guna.UI2.WinForms.Guna2TextBox txtKod;
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2TextBox txtNev;
+        private Guna.UI2.WinForms.Guna2TextBox txtOm;
         private System.Windows.Forms.Label label3;
         private Guna.UI2.WinForms.Guna2TextBox txtJelszo;
         private System.Windows.Forms.Label label4;
