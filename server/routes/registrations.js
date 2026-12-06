@@ -1,8 +1,8 @@
 import express from 'express';
 import escapeHtml from 'escape-html';
 import pool from '../src/db.js';
-import { hash, linkToken } from '../components/kodok.js';
-import { emailKuldes, levelSablon, registerCode } from '../components/mailer.js';
+import { hash, linkToken, registerCode } from '../components/kodok.js';
+import { emailKuldes, levelSablon } from '../components/mailer.js';
 
 const router = express.Router();
 
