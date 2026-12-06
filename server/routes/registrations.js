@@ -6,6 +6,8 @@ import { emailKuldes, levelSablon } from '../components/mailer.js';
 
 const router = express.Router();
 
+const EMAIL_MINTA = /^\S+@\S+\.\S+$/;
+
 router.post('/', async (req, res) => {
     const { omCode, name, shortName, address, officialEmail, contactName, contactPosition, contactEmail, contactPhone, termsAccepted } = req.body;
 
@@ -17,7 +19,7 @@ router.post('/', async (req, res) => {
     if (omCode.length !== 6 || isNaN(omCode)) {
         return res.status(400).json({ error: 'Az OM-azonosító 6 számjegyből áll.' });
     }
-    if (!officialEmail.includes('@') || !contactEmail.includes('@')) {
+    if (!EMAIL_MINTA.test(officialEmail) || !EMAIL_MINTA.test(contactEmail)) {
         return res.status(400).json({ error: 'Érvénytelen e-mail cím.' });
     }
     if (termsAccepted !== true) {

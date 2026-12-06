@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -18,7 +19,7 @@ namespace DesktopApp.Forms
             InitializeComponent();
         }
 
-        async private void btnKuldes_Click(object sender, EventArgs e)
+        private async void btnKuldes_Click(object sender, EventArgs e)
         {
             lblHiba.Text = "";
 
@@ -38,9 +39,16 @@ namespace DesktopApp.Forms
                 return;
             }
 
-            if (!txtHivatalosEmail.Text.Contains("@") || !txtKapcsEmail.Text.Contains("@"))
+            string emailMinta = @"^\S+@\S+\.\S+$";
+            if (!Regex.IsMatch(txtHivatalosEmail.Text.Trim(), emailMinta))
             {
-                lblHiba.Text = "Érvénytelen e-mail cím.";
+                lblHiba.Text = "Az iskola hivatalos e-mail címe érvénytelen.";
+                return;
+            }
+
+            if (!Regex.IsMatch(txtKapcsEmail.Text.Trim(), emailMinta))
+            {
+                lblHiba.Text = "A kapcsolattartó e-mail címe érvénytelen.";
                 return;
             }
 
@@ -75,8 +83,8 @@ namespace DesktopApp.Forms
             catch (Exception ex) 
             {
                 lblHiba.Text = ex.Message;
-            }
-            btnKuldes.Enabled = true;
+                btnKuldes.Enabled = true;
+            } 
         }
     }
 }
