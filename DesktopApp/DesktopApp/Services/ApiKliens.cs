@@ -7,6 +7,9 @@ using DesktopApp.DTO;
 using Newtonsoft.Json;
 using System.Text;
 using System.Net.Http.Headers;
+using System.Net;
+using System.Windows.Forms;
+using DesktopApp.Forms;
 
 namespace DesktopApp.Services
 {
@@ -54,6 +57,23 @@ namespace DesktopApp.Services
         {
             string szoveg = await valasz.Content.ReadAsStringAsync();
 
+            if (valasz.StatusCode == HttpStatusCode.Unauthorized && Munkamenet.Token != null)
+            {
+                Munkamenet.Kilepes();
+                MessageBox.Show("A munkamenet lejárt. Jelentkezz be újra.", "Kijelentkezés",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                foreach (Form ablak in Application.OpenForms)
+                {
+                    if (ablak is MainForm)
+                    {
+                        ablak.Close();
+                        break;
+                    }
+                }
+                throw new Exception("A munkamenet lejárt.");
+            }
+
             if (valasz.IsSuccessStatusCode)
             {
                 return szoveg;
@@ -67,7 +87,7 @@ namespace DesktopApp.Services
                     uzenet = hiba.Error;
                 }
             }
-            catch (Exception) 
+            catch (Exception)
             {
                 // a valasz nem JSON volt: marad az altalanos uzenet
             }

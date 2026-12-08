@@ -185,6 +185,7 @@ router.post('/reset-password', jelszoKorlat, async (req, res) => {
     }
 });
 
+// web apphoz a "Maradjak bejelentkezve" funkciohoz
 router.get('/me', bejelentkezve, async (req, res) => {
     try {
         const [sorok] = await pool.query('SELECT u.name, u.email, u.role, i.name AS inst_name FROM users u JOIN institutions i ON i.id = u.institution_id WHERE u.id = ?', [req.user.userId]);
