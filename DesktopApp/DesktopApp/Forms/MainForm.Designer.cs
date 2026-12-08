@@ -51,23 +51,23 @@
             this.lblname = new System.Windows.Forms.Label();
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Button9 = new Guna.UI2.WinForms.Guna2Button();
+            this.flpMorzsa = new System.Windows.Forms.FlowLayoutPanel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblmenupont = new System.Windows.Forms.Label();
+            this.flpFejlecGombok = new System.Windows.Forms.FlowLayoutPanel();
             this.guna2Button8 = new Guna.UI2.WinForms.Guna2Button();
+            this.guna2Button9 = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblmenupont = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.pnlContent = new Guna.UI2.WinForms.Guna2Panel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.flpFejlecGombok = new System.Windows.Forms.FlowLayoutPanel();
-            this.flpMorzsa = new System.Windows.Forms.FlowLayoutPanel();
-            this.label3 = new System.Windows.Forms.Label();
             this.guna2Panel1.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picturelogo)).BeginInit();
             this.guna2Panel4.SuspendLayout();
-            this.flpFejlecGombok.SuspendLayout();
             this.flpMorzsa.SuspendLayout();
+            this.flpFejlecGombok.SuspendLayout();
             this.SuspendLayout();
             // 
             // guna2Panel1
@@ -161,6 +161,7 @@
             this.btnKilepes.Size = new System.Drawing.Size(28, 28);
             this.btnKilepes.TabIndex = 13;
             this.toolTip1.SetToolTip(this.btnKilepes, "Kijelentkezés");
+            this.btnKilepes.Click += new System.EventHandler(this.btnKilepes_Click);
             // 
             // btnMonogram
             // 
@@ -438,24 +439,74 @@
             this.guna2Panel4.Size = new System.Drawing.Size(1704, 52);
             this.guna2Panel4.TabIndex = 1;
             // 
-            // guna2Button9
+            // flpMorzsa
             // 
-            this.guna2Button9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Button9.BorderRadius = 6;
-            this.guna2Button9.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button9.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button9.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button9.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button9.FillColor = System.Drawing.Color.White;
-            this.guna2Button9.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button9.ForeColor = System.Drawing.Color.White;
-            this.guna2Button9.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
-            this.guna2Button9.Image = ((System.Drawing.Image)(resources.GetObject("guna2Button9.Image")));
-            this.guna2Button9.Location = new System.Drawing.Point(44, 10);
-            this.guna2Button9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.guna2Button9.Name = "guna2Button9";
-            this.guna2Button9.Size = new System.Drawing.Size(32, 32);
-            this.guna2Button9.TabIndex = 16;
+            this.flpMorzsa.AutoSize = true;
+            this.flpMorzsa.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpMorzsa.BackColor = System.Drawing.Color.Transparent;
+            this.flpMorzsa.Controls.Add(this.label2);
+            this.flpMorzsa.Controls.Add(this.label3);
+            this.flpMorzsa.Controls.Add(this.lblmenupont);
+            this.flpMorzsa.Dock = System.Windows.Forms.DockStyle.Left;
+            this.flpMorzsa.Location = new System.Drawing.Point(0, 0);
+            this.flpMorzsa.Name = "flpMorzsa";
+            this.flpMorzsa.Padding = new System.Windows.Forms.Padding(20, 17, 0, 0);
+            this.flpMorzsa.Size = new System.Drawing.Size(279, 51);
+            this.flpMorzsa.TabIndex = 18;
+            this.flpMorzsa.WrapContents = false;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
+            this.label2.Location = new System.Drawing.Point(20, 17);
+            this.label2.Margin = new System.Windows.Forms.Padding(0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(141, 17);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Pénztári munkaállomás";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(148)))), ((int)(((byte)(163)))));
+            this.label3.Location = new System.Drawing.Point(167, 17);
+            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(12, 17);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "›";
+            // 
+            // lblmenupont
+            // 
+            this.lblmenupont.AutoSize = true;
+            this.lblmenupont.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblmenupont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
+            this.lblmenupont.Location = new System.Drawing.Point(185, 17);
+            this.lblmenupont.Margin = new System.Windows.Forms.Padding(0);
+            this.lblmenupont.Name = "lblmenupont";
+            this.lblmenupont.Size = new System.Drawing.Size(94, 17);
+            this.lblmenupont.TabIndex = 1;
+            this.lblmenupont.Text = "%menupont%";
+            // 
+            // flpFejlecGombok
+            // 
+            this.flpFejlecGombok.AutoSize = true;
+            this.flpFejlecGombok.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpFejlecGombok.BackColor = System.Drawing.Color.Transparent;
+            this.flpFejlecGombok.Controls.Add(this.guna2Button8);
+            this.flpFejlecGombok.Controls.Add(this.guna2Button9);
+            this.flpFejlecGombok.Controls.Add(this.guna2Button1);
+            this.flpFejlecGombok.Dock = System.Windows.Forms.DockStyle.Right;
+            this.flpFejlecGombok.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
+            this.flpFejlecGombok.Location = new System.Drawing.Point(1568, 0);
+            this.flpFejlecGombok.Name = "flpFejlecGombok";
+            this.flpFejlecGombok.Padding = new System.Windows.Forms.Padding(0, 10, 16, 0);
+            this.flpFejlecGombok.Size = new System.Drawing.Size(136, 51);
+            this.flpFejlecGombok.TabIndex = 17;
+            this.flpFejlecGombok.WrapContents = false;
             // 
             // guna2Button8
             // 
@@ -475,6 +526,25 @@
             this.guna2Button8.Name = "guna2Button8";
             this.guna2Button8.Size = new System.Drawing.Size(32, 32);
             this.guna2Button8.TabIndex = 15;
+            // 
+            // guna2Button9
+            // 
+            this.guna2Button9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.guna2Button9.BorderRadius = 6;
+            this.guna2Button9.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button9.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button9.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.guna2Button9.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.guna2Button9.FillColor = System.Drawing.Color.White;
+            this.guna2Button9.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.guna2Button9.ForeColor = System.Drawing.Color.White;
+            this.guna2Button9.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            this.guna2Button9.Image = ((System.Drawing.Image)(resources.GetObject("guna2Button9.Image")));
+            this.guna2Button9.Location = new System.Drawing.Point(44, 10);
+            this.guna2Button9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.guna2Button9.Name = "guna2Button9";
+            this.guna2Button9.Size = new System.Drawing.Size(32, 32);
+            this.guna2Button9.TabIndex = 16;
             // 
             // guna2Button1
             // 
@@ -504,30 +574,6 @@
             this.guna2Panel3.Size = new System.Drawing.Size(1704, 1);
             this.guna2Panel3.TabIndex = 13;
             // 
-            // lblmenupont
-            // 
-            this.lblmenupont.AutoSize = true;
-            this.lblmenupont.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.lblmenupont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.lblmenupont.Location = new System.Drawing.Point(185, 17);
-            this.lblmenupont.Margin = new System.Windows.Forms.Padding(0);
-            this.lblmenupont.Name = "lblmenupont";
-            this.lblmenupont.Size = new System.Drawing.Size(94, 17);
-            this.lblmenupont.TabIndex = 1;
-            this.lblmenupont.Text = "%menupont%";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
-            this.label2.Location = new System.Drawing.Point(20, 17);
-            this.label2.Margin = new System.Windows.Forms.Padding(0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(141, 17);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Pénztári munkaállomás";
-            // 
             // pnlContent
             // 
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -536,51 +582,6 @@
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1704, 989);
             this.pnlContent.TabIndex = 2;
-            // 
-            // flpFejlecGombok
-            // 
-            this.flpFejlecGombok.AutoSize = true;
-            this.flpFejlecGombok.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.flpFejlecGombok.BackColor = System.Drawing.Color.Transparent;
-            this.flpFejlecGombok.Controls.Add(this.guna2Button8);
-            this.flpFejlecGombok.Controls.Add(this.guna2Button9);
-            this.flpFejlecGombok.Controls.Add(this.guna2Button1);
-            this.flpFejlecGombok.Dock = System.Windows.Forms.DockStyle.Right;
-            this.flpFejlecGombok.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpFejlecGombok.Location = new System.Drawing.Point(1568, 0);
-            this.flpFejlecGombok.Name = "flpFejlecGombok";
-            this.flpFejlecGombok.Padding = new System.Windows.Forms.Padding(0, 10, 16, 0);
-            this.flpFejlecGombok.Size = new System.Drawing.Size(136, 51);
-            this.flpFejlecGombok.TabIndex = 17;
-            this.flpFejlecGombok.WrapContents = false;
-            // 
-            // flpMorzsa
-            // 
-            this.flpMorzsa.AutoSize = true;
-            this.flpMorzsa.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.flpMorzsa.BackColor = System.Drawing.Color.Transparent;
-            this.flpMorzsa.Controls.Add(this.label2);
-            this.flpMorzsa.Controls.Add(this.label3);
-            this.flpMorzsa.Controls.Add(this.lblmenupont);
-            this.flpMorzsa.Dock = System.Windows.Forms.DockStyle.Left;
-            this.flpMorzsa.Location = new System.Drawing.Point(0, 0);
-            this.flpMorzsa.Name = "flpMorzsa";
-            this.flpMorzsa.Padding = new System.Windows.Forms.Padding(20, 17, 0, 0);
-            this.flpMorzsa.Size = new System.Drawing.Size(279, 51);
-            this.flpMorzsa.TabIndex = 18;
-            this.flpMorzsa.WrapContents = false;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(148)))), ((int)(((byte)(163)))));
-            this.label3.Location = new System.Drawing.Point(167, 17);
-            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(12, 17);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "›";
             // 
             // MainForm
             // 
@@ -603,9 +604,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.picturelogo)).EndInit();
             this.guna2Panel4.ResumeLayout(false);
             this.guna2Panel4.PerformLayout();
-            this.flpFejlecGombok.ResumeLayout(false);
             this.flpMorzsa.ResumeLayout(false);
             this.flpMorzsa.PerformLayout();
+            this.flpFejlecGombok.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

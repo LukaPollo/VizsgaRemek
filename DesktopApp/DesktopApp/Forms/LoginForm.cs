@@ -102,7 +102,18 @@ namespace DesktopApp.Forms
 
                 txtPassword.Text = "";
                 MainForm mainForm = new MainForm();
-                mainForm.FormClosed += (s, args) => Close();
+                mainForm.FormClosed += (s, args) =>
+                {
+                    if (Munkamenet.Token == null)
+                    {
+                        txtPassword.Text = "";
+                        Show();
+                    }
+                    else
+                    {
+                        Close();
+                    }
+                };
                 Hide();
                 mainForm.Show();
             }

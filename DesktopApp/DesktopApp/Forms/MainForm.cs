@@ -105,5 +105,17 @@ namespace DesktopApp
 
             lblmenupont.Text = gomb.Text;
         }
+
+        private void btnKilepes_Click(object sender, EventArgs e)
+        {
+            DialogResult valasz = MessageBox.Show("Biztosan kijelentkezel?", "Kijelentkezés",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (valasz == DialogResult.Yes)
+            {
+                Munkamenet.Kilepes();
+                Close();
+            }
+        }
     }
 }
