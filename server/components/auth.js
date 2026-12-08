@@ -6,6 +6,7 @@ import pool from '../src/db.js';
 import escapeHtml from 'escape-html';
 import { hash, registerCode } from '../components/kodok.js';
 import { emailKuldes, levelSablon } from '../components/mailer.js';
+import { bejelentkezve } from '../middleware/authmiddleware.js'
 
 const router = express.Router();
 
@@ -178,6 +179,19 @@ router.post('/reset-password', jelszoKorlat, async (req, res) => {
         await pool.query('UPDATE verification_codes SET used_at = NOW() WHERE id = ?', [v.id]);
 
         res.json({ message: 'A jelszavad megváltozott. Most már beléphetsz az új jelszóval.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.get('/me', bejelentkezve, async (req, res) => {
+    try {
+        const [sorok] = await pool.query('SELECT u.name, u.email, u.role, i.name AS inst_name FROM users u JOIN institutions i ON i.id = u.institution_id WHERE u.id = ?', [req.user.userId]);
+        if (sorok.length === 0) {
+            return res.status(404).json({ error: 'A felhasználó nem található.' });
+        }
+        res.json(sorok[0]);
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
