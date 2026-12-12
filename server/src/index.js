@@ -13,7 +13,7 @@ const app = express();
 app.set('trust proxy', 1);
 
 app.use(cors({
-    origin: ['https://www.oktatasipenzugykezelo.hu', 'https://oktatasipenzugykezelo.hu', 'http://localhost:5173']
+    origin: ['https://www.oktatasipenzugykezelo.hu', 'https://oktatasipenzugykezelo.hu', 'http://localhost:5173', 'https://oktatasi-penzugykezelo-webapp.vercel.app']
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
