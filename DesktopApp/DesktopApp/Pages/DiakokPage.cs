@@ -96,10 +96,10 @@ namespace DesktopApp.Pages
             }
 
             Osztaly o = (Osztaly)e.Node.Tag;
-            lblOfo.Text = "Ofő: " + o.Ofo;
+            lblOfo.Text = o.Ofo != null ? "Ofő: " + o.Ofo : "Nincsenek tanárok megadva.";
             if (o.Helyettes != null)
             {
-                lblOfo.Text += " · helyettes: " + o.Helyettes;
+                lblOfo.Text += "\nHelyettes: " + o.Helyettes;
             }
         }
 
@@ -170,6 +170,7 @@ namespace DesktopApp.Pages
             TreeNode node = tvOsztalyok.SelectedNode;
             string keres = txtKereses.Text.Trim().ToLower();
             bool osztalyKijelolve = node != null && node.Level == 1;
+            int aktivDb = 0;
             int archivalt = 0;
 
             dgvDiakok.Rows.Clear();
@@ -181,10 +182,17 @@ namespace DesktopApp.Pages
                     continue;
                 }
 
-                if (!d.Aktiv)
+                if (d.Aktiv)
+                {
+                    aktivDb++;
+                }
+                else
                 {
                     archivalt++;
-                    continue;
+                    if (!chkArchivalt.Checked)
+                    {
+                        continue;
+                    }
                 }
 
                 if (!IlliKeresesre(d, keres))
@@ -193,19 +201,29 @@ namespace DesktopApp.Pages
                 }
 
                 string nev = osztalyKijelolve ? d.Nev : d.Nev + " (" + d.Osztaly + ")";
+                if (!d.Aktiv)
+                {
+                    nev += " (archivált)";
+                }
                 string email = d.Email != null ? d.Email : "–";
                 string fiok = d.VanFiokja ? "aktív" : "nincs";
 
                 int sor = dgvDiakok.Rows.Add(nev, d.Kod, email, fiok, Ft(d.Hatralek));
                 dgvDiakok.Rows[sor].Tag = d;
+
+                if (!d.Aktiv)
+                {
+                    dgvDiakok.Rows[sor].DefaultCellStyle.ForeColor = Color.FromArgb(156, 163, 175);
+                    dgvDiakok.Rows[sor].DefaultCellStyle.SelectionForeColor = Color.FromArgb(156, 163, 175);
+                }
             }
 
             dgvDiakok.ClearSelection();
 
-            lblDarab.Text = dgvDiakok.Rows.Count + " diák";
+            lblDarab.Text = aktivDb + " diák";
             if (archivalt > 0)
             {
-                lblDarab.Text += " · " + archivalt + " archivált rejtve";
+                lblDarab.Text += chkArchivalt.Checked ? " · " + archivalt + " archivált" : " · " + archivalt + " archivált rejtve";
             }
 
             lblUres.Text = keres != "" ? "Nincs a keresésnek megfelelő diák." : "Ebben az osztályban még nincs diák.";
@@ -278,6 +296,11 @@ namespace DesktopApp.Pages
             bool nincsTartozas = e.Value.ToString() == Ft(0);
             e.CellStyle.ForeColor = nincsTartozas ? Color.FromArgb(156, 163, 175) : Color.FromArgb(220, 38, 38);
             e.CellStyle.SelectionForeColor = e.CellStyle.ForeColor;
+        }
+
+        private void chkArchivalt_CheckedChanged(object sender, EventArgs e)
+        {
+            TablaFrissitese();
         }
     }
 }
