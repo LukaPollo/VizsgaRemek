@@ -63,6 +63,7 @@
     <Compile Include="DTO\Diak.cs" />
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
+    <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="Forms\JelszoForm.cs">
       <SubType>Form</SubType>
@@ -87,6 +88,12 @@
     </Compile>
     <Compile Include="Forms\MeghivoForm.Designer.cs">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\DiakokPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\DiakokPage.Designer.cs">
+      <DependentUpon>DiakokPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\PenztarPage.cs">
       <SubType>UserControl</SubType>
@@ -135,6 +142,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\DiakokPage.resx">
+      <DependentUpon>DiakokPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\IranyitopultPage.resx">
       <DependentUpon>IranyitopultPage.cs</DependentUpon>

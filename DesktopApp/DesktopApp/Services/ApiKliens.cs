@@ -142,5 +142,15 @@ namespace DesktopApp.Services
             string json = await Post("auth/reset-password", adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<Osztaly>> OsztalyokLekerese()
+        {
+            string json = await Get("classes");
+            return JsonConvert.DeserializeObject<List<Osztaly>>(json);
+        }
+        public static async Task<List<Diak>> DiakokLekerese()
+        {
+            string json = await Get("students");
+            return JsonConvert.DeserializeObject<List<Diak>>(json);
+        }
     }
 }

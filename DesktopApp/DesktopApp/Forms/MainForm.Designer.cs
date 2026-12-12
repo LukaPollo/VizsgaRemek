@@ -86,7 +86,7 @@
             // 
             this.lblschool_year.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.lblschool_year.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(155)))), ((int)(((byte)(196)))));
-            this.lblschool_year.Location = new System.Drawing.Point(8, 29);
+            this.lblschool_year.Location = new System.Drawing.Point(8, 27);
             this.lblschool_year.Name = "lblschool_year";
             this.lblschool_year.Size = new System.Drawing.Size(154, 18);
             this.lblschool_year.TabIndex = 1;

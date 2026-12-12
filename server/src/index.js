@@ -6,6 +6,8 @@ import health from '../routes/health.js'
 import institutions from '../routes/institutions.js'
 import registrationsRouter from '../routes/registrations.js';
 import authRouter from '../components/auth.js';
+import classesRouter from '../routes/classes.js';
+import studentsRouter from '../routes/students.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -22,6 +24,8 @@ app.use(API + '/health', health);
 app.use(API + '/institutions', institutions);
 app.use(API + '/registrations', registrationsRouter);
 app.use(API + '/auth', authRouter);
+app.use(API + '/classes', classesRouter);
+app.use(API + '/students', studentsRouter);
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {

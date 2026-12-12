@@ -30,5 +30,17 @@ namespace DesktopApp.DTO
         {
             return Nev + "  ·  " + Osztaly + "  ·  " + Ofo + "  ·  " + Kod;
         }
+
+        public int Id { get; set; }
+        public int OsztalyId { get; set; }
+        public string OmAzonosito { get; set; }
+        public string Email { get; set; }      
+        public bool Aktiv { get; set; } = true;  
+        public int Hatralek { get; set; }       
+
+        public bool VanFiokja
+        {
+            get { return Email != null; }       
+        }
     }
 }

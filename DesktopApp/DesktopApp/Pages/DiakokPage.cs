@@ -1,0 +1,283 @@
+﻿using DesktopApp.DTO;
+using DesktopApp.Services;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Globalization;
+using System.Windows.Forms;
+
+namespace DesktopApp.Pages
+{
+    public partial class DiakokPage : UserControl
+    {
+        private List<Osztaly> osztalyok = new List<Osztaly>();
+        private List<Diak> diakok = new List<Diak>();
+
+        private Font felkover = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+        private Font cimkeBetu = new Font("Segoe UI", 8.25f, FontStyle.Bold);
+        private Color kek = Color.FromArgb(61, 111, 224);
+        private Color kekHatter = Color.FromArgb(232, 239, 253);
+        private Color sotet = Color.FromArgb(31, 41, 55);
+        private CultureInfo magyar = new CultureInfo("hu-HU");
+
+        public DiakokPage()
+        {
+            InitializeComponent();
+        }
+
+        private async void DiakokPage_Load(object sender, EventArgs e)
+        {
+            colFiok.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colHatralek.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            lblOfo.Text = "";
+            lblDarab.Text = "Betöltés…";
+            this.ActiveControl = txtKereses;
+
+            try
+            {
+                osztalyok = await ApiKliens.OsztalyokLekerese();
+                diakok = await ApiKliens.DiakokLekerese();
+            }
+            catch (Exception ex)
+            {
+                lblDarab.Text = "";
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a diákokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (this.IsDisposed)
+            {
+                return;
+            }
+
+            FaFelepitese();
+            TablaFrissitese();
+        }
+
+        private void FaFelepitese()
+        {
+            tvOsztalyok.BeginUpdate();
+            tvOsztalyok.Nodes.Clear();
+            tvOsztalyok.Nodes.Add("Összes diák");
+
+            TreeNode evfolyamNode = null;
+            int elozoEvfolyam = 0;
+
+            foreach (Osztaly o in osztalyok)
+            {
+                if (o.Evfolyam != elozoEvfolyam)
+                {
+                    evfolyamNode = new TreeNode(o.Evfolyam + ". évfolyam");
+                    evfolyamNode.Tag = o.Evfolyam;
+                    tvOsztalyok.Nodes.Add(evfolyamNode);
+                    elozoEvfolyam = o.Evfolyam;
+                }
+
+                TreeNode osztalyNode = new TreeNode(o.Nev + " (" + o.Letszam + ")");
+                osztalyNode.Tag = o;
+                evfolyamNode.Nodes.Add(osztalyNode);
+            }
+
+            tvOsztalyok.ExpandAll();
+            tvOsztalyok.EndUpdate();
+        }
+
+        private void tvOsztalyok_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            tvOsztalyok.Invalidate();
+            TablaFrissitese();
+
+            if (e.Node.Level != 1)
+            {
+                lblOfo.Text = "";
+                return;
+            }
+
+            Osztaly o = (Osztaly)e.Node.Tag;
+            lblOfo.Text = "Ofő: " + o.Ofo;
+            if (o.Helyettes != null)
+            {
+                lblOfo.Text += " · helyettes: " + o.Helyettes;
+            }
+        }
+
+        private void tvOsztalyok_BeforeCollapse(object sender, TreeViewCancelEventArgs e)
+        {
+            e.Cancel = true;
+        }
+
+        private void tvOsztalyok_DrawNode(object sender, DrawTreeNodeEventArgs e)
+        {
+            if (e.Bounds.Width == 0 || e.Bounds.Height == 0)
+            {
+                return;
+            }
+
+            bool kijelolt = e.Node.IsSelected;
+            Font betu = kijelolt ? felkover : tvOsztalyok.Font;
+            Color szin = kijelolt ? kek : sotet;
+
+            Size meret = TextRenderer.MeasureText(e.Node.Text, betu);
+            Rectangle hely = new Rectangle(e.Bounds.X, e.Bounds.Y + 2, meret.Width + 6, e.Bounds.Height - 4);
+
+            e.Graphics.FillRectangle(Brushes.White, e.Bounds.X, e.Bounds.Y, tvOsztalyok.ClientSize.Width - e.Bounds.X, e.Bounds.Height);
+
+            if (kijelolt)
+            {
+                using (SolidBrush ecset = new SolidBrush(kekHatter))
+                {
+                    e.Graphics.FillRectangle(ecset, hely);
+                }
+            }
+
+            TextRenderer.DrawText(e.Graphics, e.Node.Text, betu, hely, szin,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        private bool Benne(Diak d, TreeNode node)
+        {
+            if (node == null || node.Text == "Összes diák")
+            {
+                return true;
+            }
+
+            if (node.Level == 1)
+            {
+                return d.OsztalyId == ((Osztaly)node.Tag).Id;
+            }
+
+            int evfolyam = (int)node.Tag;
+            Osztaly diakOsztalya = osztalyok.Find(o => o.Id == d.OsztalyId);
+            return diakOsztalya != null && diakOsztalya.Evfolyam == evfolyam;
+        }
+
+        private bool IlliKeresesre(Diak d, string keres)
+        {
+            if (keres == "")
+            {
+                return true;
+            }
+
+            return d.Nev.ToLower().Contains(keres)
+                || d.Kod.ToLower().Contains(keres)
+                || (d.OmAzonosito != null && d.OmAzonosito.Contains(keres));
+        }
+
+        private void TablaFrissitese()
+        {
+            TreeNode node = tvOsztalyok.SelectedNode;
+            string keres = txtKereses.Text.Trim().ToLower();
+            bool osztalyKijelolve = node != null && node.Level == 1;
+            int archivalt = 0;
+
+            dgvDiakok.Rows.Clear();
+
+            foreach (Diak d in diakok)
+            {
+                if (!Benne(d, node))
+                {
+                    continue;
+                }
+
+                if (!d.Aktiv)
+                {
+                    archivalt++;
+                    continue;
+                }
+
+                if (!IlliKeresesre(d, keres))
+                {
+                    continue;
+                }
+
+                string nev = osztalyKijelolve ? d.Nev : d.Nev + " (" + d.Osztaly + ")";
+                string email = d.Email != null ? d.Email : "–";
+                string fiok = d.VanFiokja ? "aktív" : "nincs";
+
+                int sor = dgvDiakok.Rows.Add(nev, d.Kod, email, fiok, Ft(d.Hatralek));
+                dgvDiakok.Rows[sor].Tag = d;
+            }
+
+            dgvDiakok.ClearSelection();
+
+            lblDarab.Text = dgvDiakok.Rows.Count + " diák";
+            if (archivalt > 0)
+            {
+                lblDarab.Text += " · " + archivalt + " archivált rejtve";
+            }
+
+            lblUres.Text = keres != "" ? "Nincs a keresésnek megfelelő diák." : "Ebben az osztályban még nincs diák.";
+            lblUres.Visible = dgvDiakok.Rows.Count == 0;
+        }
+
+        private string Ft(int osszeg)
+        {
+            return osszeg.ToString("N0", magyar) + " Ft";
+        }
+
+        private void txtKereses_TextChanged(object sender, EventArgs e)
+        {
+            TablaFrissitese();
+        }
+
+        private void dgvDiakok_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colFiok.Index || e.Value == null)
+            {
+                return;
+            }
+
+            e.PaintBackground(e.CellBounds, true);
+
+            string szoveg = e.Value.ToString();
+            bool aktiv = szoveg == "aktív";
+            Color hatter = aktiv ? Color.FromArgb(220, 243, 227) : Color.FromArgb(253, 232, 232);
+            Color betu = aktiv ? Color.FromArgb(22, 101, 52) : Color.FromArgb(153, 27, 27);
+
+            Size meret = TextRenderer.MeasureText(szoveg, cimkeBetu);
+            int szel = meret.Width + 10;
+            int mag = 20;
+            int x = e.CellBounds.X + (e.CellBounds.Width - szel) / 2;
+            int y = e.CellBounds.Y + (e.CellBounds.Height - mag) / 2;
+            Rectangle cimke = new Rectangle(x, y, szel, mag);
+
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (GraphicsPath ut = Lekerekitett(cimke, 10))
+            using (SolidBrush ecset = new SolidBrush(hatter))
+            {
+                e.Graphics.FillPath(ecset, ut);
+            }
+
+            TextRenderer.DrawText(e.Graphics, szoveg, cimkeBetu, cimke, betu,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+
+            e.Handled = true;
+        }
+
+        private GraphicsPath Lekerekitett(Rectangle r, int sugar)
+        {
+            int d = sugar * 2;
+            GraphicsPath ut = new GraphicsPath();
+            ut.AddArc(r.X, r.Y, d, d, 180, 90);
+            ut.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            ut.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+            ut.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            ut.CloseFigure();
+            return ut;
+        }
+
+        private void dgvDiakok_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colHatralek.Index || e.Value == null)
+            {
+                return;
+            }
+
+            bool nincsTartozas = e.Value.ToString() == Ft(0);
+            e.CellStyle.ForeColor = nincsTartozas ? Color.FromArgb(156, 163, 175) : Color.FromArgb(220, 38, 38);
+            e.CellStyle.SelectionForeColor = e.CellStyle.ForeColor;
+        }
+    }
+}
