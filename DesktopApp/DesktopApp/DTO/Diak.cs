@@ -35,12 +35,13 @@ namespace DesktopApp.DTO
         public int OsztalyId { get; set; }
         public string OmAzonosito { get; set; }
         public string Email { get; set; }      
-        public bool Aktiv { get; set; } = true;  
-        public int Hatralek { get; set; }       
+        public int Hatralek { get; set; }
+        public string Statusz { get; set; }
+        public string Fiok { get; set; }
 
-        public bool VanFiokja
+        public bool Aktiv
         {
-            get { return Email != null; }       
+            get { return Statusz == "active"; }
         }
     }
 }

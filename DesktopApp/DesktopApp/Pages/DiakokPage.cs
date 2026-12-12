@@ -206,7 +206,7 @@ namespace DesktopApp.Pages
                     nev += " (archivált)";
                 }
                 string email = d.Email != null ? d.Email : "–";
-                string fiok = d.VanFiokja ? "aktív" : "nincs";
+                string fiok = d.Fiok == "aktiv" ? "aktív" : d.Fiok;
 
                 int sor = dgvDiakok.Rows.Add(nev, d.Kod, email, fiok, Ft(d.Hatralek));
                 dgvDiakok.Rows[sor].Tag = d;
@@ -251,8 +251,8 @@ namespace DesktopApp.Pages
 
             string szoveg = e.Value.ToString();
             bool aktiv = szoveg == "aktív";
-            Color hatter = aktiv ? Color.FromArgb(220, 243, 227) : Color.FromArgb(253, 232, 232);
-            Color betu = aktiv ? Color.FromArgb(22, 101, 52) : Color.FromArgb(153, 27, 27);
+            Color hatter = szoveg == "aktív" ? Color.FromArgb(220, 243, 227) : szoveg == "nincs" ? Color.FromArgb(253, 232, 232) : Color.FromArgb(236, 238, 241);
+            Color betu = szoveg == "aktív" ? Color.FromArgb(22, 101, 52) : szoveg == "nincs" ? Color.FromArgb(153, 27, 27) : Color.FromArgb(75, 85, 99);
 
             Size meret = TextRenderer.MeasureText(szoveg, cimkeBetu);
             int szel = meret.Width + 10;
