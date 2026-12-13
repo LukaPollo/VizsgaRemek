@@ -21,12 +21,21 @@ async function tanarJo(tanarId, intezmenyId) {
 async function adatokEllenorzese(adatok, intezmenyId) {
     const { nev, evfolyam, ofoId, helyettesId } = adatok;
 
-    if (!nev || nev.trim() === '' || nev.trim().length > 20) {
-        return 'Add meg az osztály nevét (legfeljebb 20 karakter).';
+    if (!nev || nev.trim() === '') {
+        return 'Add meg az osztály nevét.';
     }
     if (!Number.isInteger(evfolyam) || evfolyam < 9 || evfolyam > 13) {
         return 'Válassz évfolyamot (9–13).';
     }
+
+    const talalat = nev.trim().toUpperCase().match(/^(\d{1,2}\/)?(\d{1,2})\.([A-Z]{1,3})$/);
+    if (!talalat) {
+        return 'Az osztály neve ilyen formájú legyen: 9.A, 10.C, 11.BH vagy 1/9.E';
+    }
+    if (Number(talalat[2]) !== evfolyam) {
+        return 'Az osztály nevében lévő évfolyam (' + talalat[2] + ') nem egyezik a kiválasztott évfolyammal (' + evfolyam + ').';
+    }
+
     if (ofoId && helyettesId && ofoId === helyettesId) {
         return 'Az osztályfőnök és a helyettes nem lehet ugyanaz a tanár.';
     }
@@ -95,7 +104,7 @@ router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
             return res.status(400).json({ error: 'Nincs aktív tanév.' });
         }
 
-        const nev = req.body.nev.trim();
+        const nev = req.body.nev.trim().toUpperCase();
         if (await nevFoglalt(nev, tanevId, 0)) {
             return res.status(409).json({ error: 'Ilyen nevű osztály már van ebben a tanévben.' });
         }
@@ -125,7 +134,7 @@ router.put('/:id', bejelentkezve, csakAdmin, async (req, res) => {
             return res.status(400).json({ error: hiba });
         }
 
-        const nev = req.body.nev.trim();
+        const nev = req.body.nev.trim().toUpperCase();
         if (await nevFoglalt(nev, tanevId, osztalyId)) {
             return res.status(409).json({ error: 'Ilyen nevű osztály már van ebben a tanévben.' });
         }

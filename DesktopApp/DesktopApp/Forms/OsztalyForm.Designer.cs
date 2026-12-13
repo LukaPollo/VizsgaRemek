@@ -115,6 +115,7 @@
             // txtNev
             // 
             this.txtNev.BorderRadius = 8;
+            this.txtNev.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtNev.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtNev.DefaultText = "";
             this.txtNev.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
@@ -129,7 +130,7 @@
             this.txtNev.MaxLength = 20;
             this.txtNev.Name = "txtNev";
             this.txtNev.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtNev.PlaceholderText = "pl. 9.A vagy 1/9.E";
+            this.txtNev.PlaceholderText = "pl. 9.A, 11.BH vagy 1/9.E";
             this.txtNev.SelectedText = "";
             this.txtNev.Size = new System.Drawing.Size(376, 36);
             this.txtNev.TabIndex = 14;

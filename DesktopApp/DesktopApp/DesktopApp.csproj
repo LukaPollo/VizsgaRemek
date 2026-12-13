@@ -65,6 +65,7 @@
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
+    <Compile Include="DTO\Tanar.cs" />
     <Compile Include="Forms\DiakForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -94,6 +95,12 @@
     </Compile>
     <Compile Include="Forms\MeghivoForm.Designer.cs">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\OsztalyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\OsztalyForm.Designer.cs">
+      <DependentUpon>OsztalyForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\DiakokPage.cs">
       <SubType>UserControl</SubType>
@@ -142,6 +149,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MeghivoForm.resx">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\OsztalyForm.resx">
+      <DependentUpon>OsztalyForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\RegisztracioForm.resx">
       <DependentUpon>RegisztracioForm.cs</DependentUpon>
