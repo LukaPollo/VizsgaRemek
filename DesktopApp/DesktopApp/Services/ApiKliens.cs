@@ -74,6 +74,19 @@ namespace DesktopApp.Services
             }
             return await ValaszFeldolgozasa(valasz);
         }
+        private static async Task<string> Delete(string utvonal)
+        {
+            HttpResponseMessage valasz;
+            try
+            {
+                valasz = await http.DeleteAsync(utvonal);
+            }
+            catch (Exception)
+            {
+                throw new Exception("Nem sikerült elérni a szervert. Ellenőrizd az internet kapcsolatot.");
+            }
+            return await ValaszFeldolgozasa(valasz);
+        }
         private static async Task<string> ValaszFeldolgozasa(HttpResponseMessage valasz)
         {
             string szoveg = await valasz.Content.ReadAsStringAsync();
@@ -223,6 +236,11 @@ namespace DesktopApp.Services
         public static async Task<string> Importalas(List<CsvSor> sorok)
         {
             string json = await Post("students/import", new { sorok = sorok, mentes = true });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> DiakTorlese(int id)
+        {
+            string json = await Delete("students/" + id);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
     }

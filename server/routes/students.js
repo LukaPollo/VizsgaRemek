@@ -252,4 +252,27 @@ router.post('/import', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.delete('/:id', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const diak = await diakKeresese(req.params.id, req.user.institutionId);
+        if (diak === null) {
+            return res.status(404).json({ error: 'A diák nem található.' });
+        }
+        if (diak.user_id !== null) {
+            return res.status(400).json({ error: 'A diáknak van app fiókja, ezért nem törölhető. Archiváld helyette.' });
+        }
+
+        await pool.query('DELETE FROM invitations WHERE student_id = ? AND used_at IS NULL', [diak.id]);
+        await pool.query('DELETE FROM students WHERE id = ?', [diak.id]);
+
+        res.json({ message: 'A diák törölve.' });
+    } catch (err) {
+        if (err.code === 'ER_ROW_IS_REFERENCED_2') {
+            return res.status(409).json({ error: 'A diákhoz már tartoznak adatok (pl. rendelés vagy befizetés), ezért nem törölhető. Archiváld helyette.' });
+        }
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 export default router;

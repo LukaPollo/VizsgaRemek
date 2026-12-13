@@ -64,6 +64,7 @@
             this.tsmiFiok = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiArchivalas = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiTorles = new System.Windows.Forms.ToolStripMenuItem();
             this.cmsOsztaly = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
             this.tsmiOsztalySzerkesztes = new System.Windows.Forms.ToolStripMenuItem();
             this.flpJobbFelso.SuspendLayout();
@@ -462,7 +463,8 @@
             this.tsmiUjJelszo,
             this.tsmiFiok,
             this.toolStripSeparator2,
-            this.tsmiArchivalas});
+            this.tsmiArchivalas,
+            this.tsmiTorles});
             this.cmsDiak.Name = "cmsDiak";
             this.cmsDiak.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
             this.cmsDiak.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro;
@@ -473,47 +475,55 @@
             this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
             this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
             this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.cmsDiak.Size = new System.Drawing.Size(153, 104);
+            this.cmsDiak.Size = new System.Drawing.Size(181, 148);
             // 
             // tsmiSzerkesztes
             // 
             this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
-            this.tsmiSzerkesztes.Size = new System.Drawing.Size(152, 22);
+            this.tsmiSzerkesztes.Size = new System.Drawing.Size(180, 22);
             this.tsmiSzerkesztes.Text = "Szerkesztés…";
             this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
             // 
             // tssFiok
             // 
             this.tssFiok.Name = "tssFiok";
-            this.tssFiok.Size = new System.Drawing.Size(149, 6);
+            this.tssFiok.Size = new System.Drawing.Size(177, 6);
             // 
             // tsmiUjJelszo
             // 
             this.tsmiUjJelszo.Name = "tsmiUjJelszo";
-            this.tsmiUjJelszo.Size = new System.Drawing.Size(152, 22);
+            this.tsmiUjJelszo.Size = new System.Drawing.Size(180, 22);
             this.tsmiUjJelszo.Text = "Új jelszó…";
             this.tsmiUjJelszo.Click += new System.EventHandler(this.tsmiUjJelszo_Click);
             // 
             // tsmiFiok
             // 
             this.tsmiFiok.Name = "tsmiFiok";
-            this.tsmiFiok.Size = new System.Drawing.Size(152, 22);
+            this.tsmiFiok.Size = new System.Drawing.Size(180, 22);
             this.tsmiFiok.Text = "Fiók letiltása";
             this.tsmiFiok.Click += new System.EventHandler(this.tsmiFiok_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(149, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(177, 6);
             // 
             // tsmiArchivalas
             // 
             this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.tsmiArchivalas.Name = "tsmiArchivalas";
-            this.tsmiArchivalas.Size = new System.Drawing.Size(152, 22);
+            this.tsmiArchivalas.Size = new System.Drawing.Size(180, 22);
             this.tsmiArchivalas.Text = "Archiválás…";
             this.tsmiArchivalas.Click += new System.EventHandler(this.tsmiArchivalas_Click);
+            // 
+            // tsmiTorles
+            // 
+            this.tsmiTorles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.tsmiTorles.Name = "tsmiTorles";
+            this.tsmiTorles.Size = new System.Drawing.Size(180, 22);
+            this.tsmiTorles.Text = "Törlés...";
+            this.tsmiTorles.Click += new System.EventHandler(this.tsmiTorles_Click);
             // 
             // cmsOsztaly
             // 
@@ -594,5 +604,6 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiOsztalySzerkesztes;
         private System.Windows.Forms.ToolStripMenuItem tsmiUjJelszo;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem tsmiTorles;
     }
 }

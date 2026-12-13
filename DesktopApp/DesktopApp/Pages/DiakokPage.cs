@@ -430,6 +430,36 @@ namespace DesktopApp.Pages
 
             tsmiArchivalas.Text = d.Aktiv ? "Archiválás…" : "Visszaállítás";
             tsmiArchivalas.ForeColor = d.Aktiv ? Color.FromArgb(220, 38, 38) : Color.FromArgb(31, 41, 55);
+
+            tsmiTorles.Visible = d.Fiok == "nincs";
+        }
+        private async void tsmiTorles_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow == null)
+            {
+                return;
+            }
+            Diak d = (Diak)dgvDiakok.CurrentRow.Tag;
+
+            DialogResult valasz = MessageBox.Show(
+                d.Nev + " (" + d.Osztaly + ") végleg törlődik a rendszerből. Ezt nem lehet visszavonni.\n\n"
+                + "Csak akkor töröld, ha tévedésből került be. Ha a diák elment vagy végzett, archiváld helyette.\n\n"
+                + "Törlöd?",
+                "Diák törlése", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                await ApiKliens.DiakTorlese(d.Id);
+                await AdatokBetoltese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült törölni", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
         private async void tsmiArchivalas_Click(object sender, EventArgs e)
         {
