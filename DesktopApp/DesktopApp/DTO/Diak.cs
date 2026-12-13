@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DesktopApp.Services;
 
 namespace DesktopApp.DTO
 {
@@ -15,15 +16,7 @@ namespace DesktopApp.DTO
 
         public string Monogram()
         {
-            string eredmeny = "";
-            foreach (string resz in Nev.Split(' '))
-            {
-                if (resz.Length > 0 && eredmeny.Length < 2)
-                {
-                    eredmeny += char.ToUpper(resz[0]);
-                }
-            }
-            return eredmeny;
+            return Segedek.Monogram(Nev);
         }
 
         public override string ToString()

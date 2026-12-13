@@ -42,10 +42,12 @@ namespace DesktopApp
                 gomb.Click += btniranyitopult_Click;
             }
 
-            lblschool.Text = Munkamenet.Intezmeny.Name;
+            lblschool.Text = Munkamenet.Intezmeny.ShortName;
+            toolTip1.SetToolTip(lblschool, Munkamenet.Intezmeny.Name);
             lblname.Text = Munkamenet.Felhasznalo.Name;
             lblschool_year.Text = Munkamenet.Tanev;
             lblrole.Text = Munkamenet.Felhasznalo.Role;
+            btnMonogram.Text = Segedek.Monogram(Munkamenet.Felhasznalo.Name);
 
             Megnyit(btniranyitopult);
         }
