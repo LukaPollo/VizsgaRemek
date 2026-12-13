@@ -139,6 +139,7 @@
             this.btnCsvImport.Size = new System.Drawing.Size(110, 34);
             this.btnCsvImport.TabIndex = 2;
             this.btnCsvImport.Text = "CSV import";
+            this.btnCsvImport.Click += new System.EventHandler(this.btnCsvImport_Click);
             // 
             // tlpFo
             // 
@@ -472,45 +473,45 @@
             this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
             this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
             this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.cmsDiak.Size = new System.Drawing.Size(181, 126);
+            this.cmsDiak.Size = new System.Drawing.Size(153, 104);
             // 
             // tsmiSzerkesztes
             // 
             this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
-            this.tsmiSzerkesztes.Size = new System.Drawing.Size(180, 22);
+            this.tsmiSzerkesztes.Size = new System.Drawing.Size(152, 22);
             this.tsmiSzerkesztes.Text = "Szerkesztés…";
             this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
             // 
             // tssFiok
             // 
             this.tssFiok.Name = "tssFiok";
-            this.tssFiok.Size = new System.Drawing.Size(177, 6);
+            this.tssFiok.Size = new System.Drawing.Size(149, 6);
             // 
             // tsmiUjJelszo
             // 
             this.tsmiUjJelszo.Name = "tsmiUjJelszo";
-            this.tsmiUjJelszo.Size = new System.Drawing.Size(180, 22);
+            this.tsmiUjJelszo.Size = new System.Drawing.Size(152, 22);
             this.tsmiUjJelszo.Text = "Új jelszó…";
             this.tsmiUjJelszo.Click += new System.EventHandler(this.tsmiUjJelszo_Click);
             // 
             // tsmiFiok
             // 
             this.tsmiFiok.Name = "tsmiFiok";
-            this.tsmiFiok.Size = new System.Drawing.Size(180, 22);
+            this.tsmiFiok.Size = new System.Drawing.Size(152, 22);
             this.tsmiFiok.Text = "Fiók letiltása";
             this.tsmiFiok.Click += new System.EventHandler(this.tsmiFiok_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(149, 6);
             // 
             // tsmiArchivalas
             // 
             this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.tsmiArchivalas.Name = "tsmiArchivalas";
-            this.tsmiArchivalas.Size = new System.Drawing.Size(180, 22);
+            this.tsmiArchivalas.Size = new System.Drawing.Size(152, 22);
             this.tsmiArchivalas.Text = "Archiválás…";
             this.tsmiArchivalas.Click += new System.EventHandler(this.tsmiArchivalas_Click);
             // 

@@ -210,5 +210,15 @@ namespace DesktopApp.Services
             string json = await Post("students/" + id + "/password", new { });
             return JObject.Parse(json)["jelszo"].ToString();
         }
+        public static async Task<List<CsvSor>> ImportEllenorzes(List<CsvSor> sorok)
+        {
+            string json = await Post("students/import", new { sorok = sorok, mentes = false });
+            return JsonConvert.DeserializeObject<List<CsvSor>>(json);
+        }
+        public static async Task<string> Importalas(List<CsvSor> sorok)
+        {
+            string json = await Post("students/import", new { sorok = sorok, mentes = true });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

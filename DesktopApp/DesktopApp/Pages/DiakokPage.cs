@@ -527,5 +527,16 @@ namespace DesktopApp.Pages
                 form.ShowDialog(this);
             }
         }
+
+        private async void btnCsvImport_Click(object sender, EventArgs e)
+        {
+            using (CsvImportForm form = new CsvImportForm())
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await AdatokBetoltese();
+                }
+            }
+        }
     }
 }

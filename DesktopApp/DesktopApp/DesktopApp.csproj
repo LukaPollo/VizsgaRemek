@@ -72,6 +72,12 @@
     <Compile Include="Forms\ArchivalasForm.Designer.cs">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CsvImportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CsvImportForm.Designer.cs">
+      <DependentUpon>CsvImportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\DiakForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -155,6 +161,9 @@
     <Compile Include="Services\Munkamenet.cs" />
     <EmbeddedResource Include="Forms\ArchivalasForm.resx">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CsvImportForm.resx">
+      <DependentUpon>CsvImportForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DiakForm.resx">
       <DependentUpon>DiakForm.cs</DependentUpon>

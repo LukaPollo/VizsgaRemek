@@ -32,6 +32,16 @@ async function diakKeresese(diakId, intezmenyId) {
     return sorok.length > 0 ? sorok[0] : null;
 }
 
+async function szabadKod() {
+    let kod = diakKod();
+    let [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
+    while (foglalt.length > 0) {
+        kod = diakKod();
+        [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
+    }
+    return kod;
+}
+
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [diakok] = await pool.query(`SELECT s.id, s.name AS nev, IFNULL(s.class_id, 0) AS osztalyId, IFNULL(c.name, '–') AS osztaly, s.public_code AS kod, s.om_id AS omAzonosito, u.email, s.status AS statusz, IF(s.user_id IS NULL, 'nincs', IF(u.active, 'aktiv', 'letiltva')) AS fiok, 0 AS hatralek FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN users u ON u.id = s.user_id WHERE s.institution_id = ? ORDER BY s.name`, [req.user.institutionId]);
@@ -59,12 +69,7 @@ router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
             return res.status(409).json({ error: 'Ezzel az OM-azonosítóval már van diák az iskolában.' });
         }
 
-        let kod = diakKod();
-        let [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
-        while (foglalt.length > 0) {
-            kod = diakKod();
-            [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
-        }
+        const kod = await szabadKod();
 
         const [eredmeny] = await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES (?, ?, ?, ?, ?, ?)`, [req.user.institutionId, osztalyId, nev.trim(), omAzonosito || null, kod, qrToken()]);
 
@@ -176,6 +181,71 @@ router.post('/:id/password', bejelentkezve, csakAdmin, async (req, res) => {
         await pool.query('UPDATE users SET password_hash = ?, must_change_password = TRUE, failed_logins = 0, locked_until = NULL WHERE id = ?', [jelszoHash, diak.user_id]);
 
         res.json({ message: 'Új jelszó beállítva.', jelszo: jelszo });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/import', bejelentkezve, csakAdmin, async (req, res) => {
+    const { sorok, mentes } = req.body;
+    if (!Array.isArray(sorok) || sorok.length === 0 || sorok.length > 2000) {
+        return res.status(400).json({ error: 'A fájl üres, vagy több mint 2000 sort tartalmaz.' });
+    }
+
+    try {
+        const [osztalyok] = await pool.query(`SELECT c.id, c.name FROM classes c JOIN school_years sy ON sy.id = c.school_year_id WHERE sy.institution_id = ? AND sy.is_active = TRUE`, [req.user.institutionId]);
+        const fajlbanLevoOmok = [];
+
+        for (const s of sorok) {
+            const nev = (s.nev || '').trim();
+            const om = (s.omAzonosito || '').trim();
+            const osztalyNev = (s.osztaly || '').trim().toUpperCase();
+            s.osztalyId = 0;
+
+            const hiba = adatokEllenorzese(nev, om);
+            if (hiba) {
+                s.eredmeny = hiba;
+                continue;
+            }
+
+            const osztaly = osztalyok.find(o => o.name.toUpperCase() === osztalyNev);
+            if (!osztaly) {
+                s.eredmeny = 'Nincs ilyen osztály: ' + (osztalyNev || '(üres)');
+                continue;
+            }
+
+            if (om && fajlbanLevoOmok.includes(om)) {
+                s.eredmeny = 'Ez az OM-azonosító többször szerepel a fájlban.';
+                continue;
+            }
+            if (om && await omFoglalt(om, req.user.institutionId, 0)) {
+                s.eredmeny = 'Ezzel az OM-azonosítóval már van diák.';
+                continue;
+            }
+
+            if (om) {
+                fajlbanLevoOmok.push(om);
+            }
+            s.osztalyId = osztaly.id;
+            s.eredmeny = 'Felvehető';
+        }
+
+        if (!mentes) {
+            return res.json(sorok);
+        }
+
+        let felvett = 0;
+        for (const s of sorok) {
+            if (s.eredmeny !== 'Felvehető') {
+                continue;
+            }
+            const kod = await szabadKod();
+            await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES (?, ?, ?, ?, ?, ?)`, [req.user.institutionId, s.osztalyId, s.nev.trim(), (s.omAzonosito || '').trim() || null, kod, qrToken()]);
+            felvett++;
+        }
+
+        res.json({ message: felvett + ' diák felvéve.' });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
