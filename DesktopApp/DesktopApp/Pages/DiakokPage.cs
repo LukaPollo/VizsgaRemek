@@ -421,10 +421,12 @@ namespace DesktopApp.Pages
             bool vanFiok = d.Fiok != "nincs";
             bool letiltva = d.Fiok == "letiltva";
 
-            tsmiUjJelszo.Enabled = vanFiok && d.Aktiv;
+            tsmiUjJelszo.Visible = vanFiok && d.Aktiv && !letiltva;
 
-            tsmiFiok.Enabled = vanFiok && (d.Aktiv || !letiltva);
+            tsmiFiok.Visible = vanFiok && (d.Aktiv || !letiltva);
             tsmiFiok.Text = letiltva ? "Fiók engedélyezése" : "Fiók letiltása";
+
+            tssFiok.Visible = tsmiUjJelszo.Visible || tsmiFiok.Visible;
 
             tsmiArchivalas.Text = d.Aktiv ? "Archiválás…" : "Visszaállítás";
             tsmiArchivalas.ForeColor = d.Aktiv ? Color.FromArgb(220, 38, 38) : Color.FromArgb(31, 41, 55);

@@ -28,7 +28,7 @@ async function omFoglalt(omAzonosito, intezmenyId, diakId) {
 }
 
 async function diakKeresese(diakId, intezmenyId) {
-    const [sorok] = await pool.query('SELECT id, user_id, status FROM students WHERE id = ? AND institution_id = ?', [diakId, intezmenyId]);
+    const [sorok] = await pool.query('SELECT s.id, s.user_id, s.status, u.active AS fiok_aktiv FROM students s LEFT JOIN users u ON u.id = s.user_id WHERE s.id = ? AND s.institution_id = ?', [diakId, intezmenyId]);
     return sorok.length > 0 ? sorok[0] : null;
 }
 
@@ -166,6 +166,9 @@ router.post('/:id/password', bejelentkezve, csakAdmin, async (req, res) => {
         }
         if (diak.status !== 'active') {
             return res.status(400).json({ error: 'Archivált diáknak nem adható új jelszó.' });
+        }
+        if (diak.fiok_aktiv === 0) {
+            return res.status(400).json({ error: 'A fiók le van tiltva. Előbb engedélyezd a fiókot.' });
         }
 
         const jelszo = ideiglenesJelszo();

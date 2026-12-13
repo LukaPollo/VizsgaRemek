@@ -95,7 +95,6 @@
             this.btnMasolas.BorderRadius = 8;
             this.btnMasolas.BorderThickness = 1;
             this.btnMasolas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMasolas.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnMasolas.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnMasolas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnMasolas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
