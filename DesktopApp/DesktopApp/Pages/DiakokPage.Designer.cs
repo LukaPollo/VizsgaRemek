@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnTanevvaltas = new Guna.UI2.WinForms.Guna2Button();
@@ -45,6 +45,7 @@
             this.lblOsztalyokCim = new System.Windows.Forms.Label();
             this.lblOfo = new System.Windows.Forms.Label();
             this.pnlDiakok = new Guna.UI2.WinForms.Guna2Panel();
+            this.chkArchivalt = new Guna.UI2.WinForms.Guna2CheckBox();
             this.lblUres = new System.Windows.Forms.Label();
             this.dgvDiakok = new System.Windows.Forms.DataGridView();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -52,15 +53,20 @@
             this.colEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFiok = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHatralek = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cmsDiak = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
+            this.tsmiSzerkesztes = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.tsmiFiok = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiArchivalas = new System.Windows.Forms.ToolStripMenuItem();
             this.lblDarab = new System.Windows.Forms.Label();
             this.btnUjDiak = new Guna.UI2.WinForms.Guna2Button();
             this.txtKereses = new Guna.UI2.WinForms.Guna2TextBox();
-            this.chkArchivalt = new Guna.UI2.WinForms.Guna2CheckBox();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlOsztalyok.SuspendLayout();
             this.pnlDiakok.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiakok)).BeginInit();
+            this.cmsDiak.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblCim
@@ -225,6 +231,28 @@
             this.pnlDiakok.Size = new System.Drawing.Size(1085, 679);
             this.pnlDiakok.TabIndex = 1;
             // 
+            // chkArchivalt
+            // 
+            this.chkArchivalt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkArchivalt.AutoSize = true;
+            this.chkArchivalt.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.chkArchivalt.CheckedState.BorderRadius = 3;
+            this.chkArchivalt.CheckedState.BorderThickness = 1;
+            this.chkArchivalt.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.chkArchivalt.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.chkArchivalt.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.chkArchivalt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
+            this.chkArchivalt.Location = new System.Drawing.Point(931, 24);
+            this.chkArchivalt.Name = "chkArchivalt";
+            this.chkArchivalt.Size = new System.Drawing.Size(137, 19);
+            this.chkArchivalt.TabIndex = 5;
+            this.chkArchivalt.Text = "Archiváltak mutatása";
+            this.chkArchivalt.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
+            this.chkArchivalt.UncheckedState.BorderRadius = 3;
+            this.chkArchivalt.UncheckedState.BorderThickness = 1;
+            this.chkArchivalt.UncheckedState.FillColor = System.Drawing.Color.White;
+            this.chkArchivalt.CheckedChanged += new System.EventHandler(this.chkArchivalt_CheckedChanged);
+            // 
             // lblUres
             // 
             this.lblUres.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -252,15 +280,15 @@
             this.dgvDiakok.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvDiakok.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvDiakok.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            dataGridViewCellStyle15.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDiakok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
+            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDiakok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDiakok.ColumnHeadersHeight = 36;
             this.dgvDiakok.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvDiakok.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -269,15 +297,16 @@
             this.colEmail,
             this.colFiok,
             this.colHatralek});
-            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle21.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle21.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
-            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvDiakok.DefaultCellStyle = dataGridViewCellStyle21;
+            this.dgvDiakok.ContextMenuStrip = this.cmsDiak;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvDiakok.DefaultCellStyle = dataGridViewCellStyle7;
             this.dgvDiakok.EnableHeadersVisualStyles = false;
             this.dgvDiakok.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.dgvDiakok.Location = new System.Drawing.Point(14, 62);
@@ -289,13 +318,15 @@
             this.dgvDiakok.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDiakok.Size = new System.Drawing.Size(1054, 600);
             this.dgvDiakok.TabIndex = 3;
+            this.dgvDiakok.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiakok_CellDoubleClick);
             this.dgvDiakok.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvDiakok_CellFormatting);
+            this.dgvDiakok.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvDiakok_CellMouseDown);
             this.dgvDiakok.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvDiakok_CellPainting);
             // 
             // colNev
             // 
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colNev.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colNev.DefaultCellStyle = dataGridViewCellStyle2;
             this.colNev.FillWeight = 150F;
             this.colNev.HeaderText = "Név";
             this.colNev.Name = "colNev";
@@ -304,8 +335,8 @@
             // 
             // colKod
             // 
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colKod.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colKod.DefaultCellStyle = dataGridViewCellStyle3;
             this.colKod.HeaderText = "Belső kód";
             this.colKod.Name = "colKod";
             this.colKod.ReadOnly = true;
@@ -313,8 +344,8 @@
             // 
             // colEmail
             // 
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colEmail.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colEmail.DefaultCellStyle = dataGridViewCellStyle4;
             this.colEmail.FillWeight = 180F;
             this.colEmail.HeaderText = "Iskolai email";
             this.colEmail.Name = "colEmail";
@@ -323,8 +354,8 @@
             // 
             // colFiok
             // 
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.colFiok.DefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colFiok.DefaultCellStyle = dataGridViewCellStyle5;
             this.colFiok.FillWeight = 70F;
             this.colFiok.HeaderText = "App fiók";
             this.colFiok.Name = "colFiok";
@@ -333,13 +364,58 @@
             // 
             // colHatralek
             // 
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colHatralek.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colHatralek.DefaultCellStyle = dataGridViewCellStyle6;
             this.colHatralek.FillWeight = 80F;
             this.colHatralek.HeaderText = "Hátralék";
             this.colHatralek.Name = "colHatralek";
             this.colHatralek.ReadOnly = true;
             this.colHatralek.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // cmsDiak
+            // 
+            this.cmsDiak.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiSzerkesztes,
+            this.toolStripSeparator1,
+            this.tsmiFiok,
+            this.tsmiArchivalas});
+            this.cmsDiak.Name = "cmsDiak";
+            this.cmsDiak.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
+            this.cmsDiak.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro;
+            this.cmsDiak.RenderStyle.ColorTable = null;
+            this.cmsDiak.RenderStyle.RoundedEdges = true;
+            this.cmsDiak.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
+            this.cmsDiak.RenderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
+            this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
+            this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
+            this.cmsDiak.Size = new System.Drawing.Size(181, 98);
+            // 
+            // tsmiSzerkesztes
+            // 
+            this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
+            this.tsmiSzerkesztes.Size = new System.Drawing.Size(180, 22);
+            this.tsmiSzerkesztes.Text = "Szerkesztés…";
+            this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            // 
+            // tsmiFiok
+            // 
+            this.tsmiFiok.Name = "tsmiFiok";
+            this.tsmiFiok.Size = new System.Drawing.Size(180, 22);
+            this.tsmiFiok.Text = "Fiók letiltása";
+            // 
+            // tsmiArchivalas
+            // 
+            this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.tsmiArchivalas.Name = "tsmiArchivalas";
+            this.tsmiArchivalas.Size = new System.Drawing.Size(180, 22);
+            this.tsmiArchivalas.Text = "Archiválás…";
             // 
             // lblDarab
             // 
@@ -368,6 +444,7 @@
             this.btnUjDiak.Size = new System.Drawing.Size(100, 36);
             this.btnUjDiak.TabIndex = 1;
             this.btnUjDiak.Text = "+ Új diák";
+            this.btnUjDiak.Click += new System.EventHandler(this.btnUjDiak_Click);
             // 
             // txtKereses
             // 
@@ -391,28 +468,6 @@
             this.txtKereses.TabIndex = 0;
             this.txtKereses.TextChanged += new System.EventHandler(this.txtKereses_TextChanged);
             // 
-            // chkArchivalt
-            // 
-            this.chkArchivalt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.chkArchivalt.AutoSize = true;
-            this.chkArchivalt.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkArchivalt.CheckedState.BorderRadius = 3;
-            this.chkArchivalt.CheckedState.BorderThickness = 1;
-            this.chkArchivalt.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkArchivalt.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.chkArchivalt.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.chkArchivalt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
-            this.chkArchivalt.Location = new System.Drawing.Point(931, 24);
-            this.chkArchivalt.Name = "chkArchivalt";
-            this.chkArchivalt.Size = new System.Drawing.Size(137, 19);
-            this.chkArchivalt.TabIndex = 5;
-            this.chkArchivalt.Text = "Archiváltak mutatása";
-            this.chkArchivalt.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
-            this.chkArchivalt.UncheckedState.BorderRadius = 3;
-            this.chkArchivalt.UncheckedState.BorderThickness = 1;
-            this.chkArchivalt.UncheckedState.FillColor = System.Drawing.Color.White;
-            this.chkArchivalt.CheckedChanged += new System.EventHandler(this.chkArchivalt_CheckedChanged);
-            // 
             // DiakokPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -429,6 +484,7 @@
             this.pnlDiakok.ResumeLayout(false);
             this.pnlDiakok.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiakok)).EndInit();
+            this.cmsDiak.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -457,5 +513,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colHatralek;
         private System.Windows.Forms.Label lblUres;
         private Guna.UI2.WinForms.Guna2CheckBox chkArchivalt;
+        private Guna.UI2.WinForms.Guna2ContextMenuStrip cmsDiak;
+        private System.Windows.Forms.ToolStripMenuItem tsmiSzerkesztes;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem tsmiFiok;
+        private System.Windows.Forms.ToolStripMenuItem tsmiArchivalas;
     }
 }

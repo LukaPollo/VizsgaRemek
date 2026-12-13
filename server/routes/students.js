@@ -2,14 +2,97 @@ import express from 'express';
 import pool from '../src/db.js';
 import { bejelentkezve } from '../middleware/authmiddleware.js';
 import { csakAdmin } from '../middleware/adminmiddleware.js';
+import { diakKod, qrToken } from '../components/kodok.js';
 
 const router = express.Router();
+
+function adatokEllenorzese(nev, omAzonosito) {
+    if (!nev || nev.trim().length < 3) {
+        return 'Add meg a diák teljes nevét.';
+    }
+    if (omAzonosito && !/^7\d{10}$/.test(omAzonosito)) {
+        return 'Az OM-azonosító 11 számjegyből áll, és 7-essel kezdődik.';
+    }
+    return null;
+}
+
+async function osztalyLetezik(osztalyId, intezmenyId) {
+    const [sorok] = await pool.query(`SELECT c.id FROM classes c JOIN school_years sy ON sy.id = c.school_year_id WHERE c.id = ? AND sy.institution_id = ? AND sy.is_active = TRUE`, [osztalyId, intezmenyId]);
+    return sorok.length > 0;
+}
+
+async function omFoglalt(omAzonosito, intezmenyId, diakId) {
+    const [sorok] = await pool.query(`SELECT id FROM students WHERE institution_id = ? AND om_id = ? AND id <> ?`, [intezmenyId, omAzonosito, diakId]);
+    return sorok.length > 0;
+}
 
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [diakok] = await pool.query(`SELECT s.id, s.name AS nev, IFNULL(s.class_id, 0) AS osztalyId, IFNULL(c.name, '–') AS osztaly, s.public_code AS kod, s.om_id AS omAzonosito, u.email, s.status AS statusz, IF(s.user_id IS NULL, 'nincs', IF(u.active, 'aktiv', 'letiltva')) AS fiok, 0 AS hatralek FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN users u ON u.id = s.user_id WHERE s.institution_id = ? ORDER BY s.name`, [req.user.institutionId]);
 
         res.json(diakok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
+    const { nev, omAzonosito, osztalyId } = req.body;
+
+    const hiba = adatokEllenorzese(nev, omAzonosito);
+    if (hiba) {
+        return res.status(400).json({ error: hiba });
+    }
+
+    try {
+        if (!(await osztalyLetezik(osztalyId, req.user.institutionId))) {
+            return res.status(400).json({ error: 'A kiválasztott osztály nem található.' });
+        }
+        if (omAzonosito && await omFoglalt(omAzonosito, req.user.institutionId, 0)) {
+            return res.status(409).json({ error: 'Ezzel az OM-azonosítóval már van diák az iskolában.' });
+        }
+
+        let kod = diakKod();
+        let [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
+        while (foglalt.length > 0) {
+            kod = diakKod();
+            [foglalt] = await pool.query('SELECT id FROM students WHERE public_code = ?', [kod]);
+        }
+
+        const [eredmeny] = await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES (?, ?, ?, ?, ?, ?)`, [req.user.institutionId, osztalyId, nev.trim(), omAzonosito || null, kod, qrToken()]);
+
+        res.status(201).json({ id: eredmeny.insertId, message: 'A diák felvéve.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.put('/:id', bejelentkezve, csakAdmin, async (req, res) => {
+    const { nev, omAzonosito, osztalyId } = req.body;
+    const diakId = req.params.id;
+
+    const hiba = adatokEllenorzese(nev, omAzonosito);
+    if (hiba) {
+        return res.status(400).json({ error: hiba });
+    }
+
+    try {
+        const [diakok] = await pool.query('SELECT id FROM students WHERE id = ? AND institution_id = ?', [diakId, req.user.institutionId]);
+        if (diakok.length === 0) {
+            return res.status(404).json({ error: 'A diák nem található.' });
+        }
+        if (!(await osztalyLetezik(osztalyId, req.user.institutionId))) {
+            return res.status(400).json({ error: 'A kiválasztott osztály nem található.' });
+        }
+        if (omAzonosito && await omFoglalt(omAzonosito, req.user.institutionId, diakId)) {
+            return res.status(409).json({ error: 'Ezzel az OM-azonosítóval már van diák az iskolában.' });
+        }
+
+        await pool.query('UPDATE students SET name = ?, om_id = ?, class_id = ? WHERE id = ?', [nev.trim(), omAzonosito || null, osztalyId, diakId]);
+
+        res.json({ message: 'A diák adatai elmentve.' });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });

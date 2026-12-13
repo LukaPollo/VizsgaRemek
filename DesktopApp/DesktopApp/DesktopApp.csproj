@@ -65,6 +65,12 @@
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
+    <Compile Include="Forms\DiakForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DiakForm.Designer.cs">
+      <DependentUpon>DiakForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\JelszoForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -128,6 +134,9 @@
     </Compile>
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
+    <EmbeddedResource Include="Forms\DiakForm.resx">
+      <DependentUpon>DiakForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\JelszoForm.resx">
       <DependentUpon>JelszoForm.cs</DependentUpon>
     </EmbeddedResource>

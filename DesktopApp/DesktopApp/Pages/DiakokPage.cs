@@ -6,6 +6,8 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
+using DesktopApp.Forms;
+using System.Threading.Tasks;
 
 namespace DesktopApp.Pages
 {
@@ -32,8 +34,14 @@ namespace DesktopApp.Pages
             colHatralek.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             lblOfo.Text = "";
-            lblDarab.Text = "Betöltés…";
             this.ActiveControl = txtKereses;
+
+            await AdatokBetoltese();
+        }
+        private async Task AdatokBetoltese()
+        {
+            int kijeloltOsztalyId = KijeloltOsztalyId();
+            lblDarab.Text = "Betöltés…";
 
             try
             {
@@ -53,9 +61,25 @@ namespace DesktopApp.Pages
             }
 
             FaFelepitese();
+
+            foreach (TreeNode evfolyam in tvOsztalyok.Nodes)
+            {
+                foreach (TreeNode osztaly in evfolyam.Nodes)
+                {
+                    if (((Osztaly)osztaly.Tag).Id == kijeloltOsztalyId)
+                    {
+                        tvOsztalyok.SelectedNode = osztaly;
+                    }
+                }
+            }
+
             TablaFrissitese();
         }
-
+        private int KijeloltOsztalyId()
+        {
+            TreeNode node = tvOsztalyok.SelectedNode;
+            return node != null && node.Level == 1 ? ((Osztaly)node.Tag).Id : 0;
+        }
         private void FaFelepitese()
         {
             tvOsztalyok.BeginUpdate();
@@ -301,6 +325,48 @@ namespace DesktopApp.Pages
         private void chkArchivalt_CheckedChanged(object sender, EventArgs e)
         {
             TablaFrissitese();
+        }
+
+        private void btnUjDiak_Click(object sender, EventArgs e)
+        {
+            DiakSzerkesztese(null);
+        }
+
+        private void dgvDiakok_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DiakSzerkesztese((Diak)dgvDiakok.Rows[e.RowIndex].Tag);
+            }
+        }
+
+        private void dgvDiakok_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvDiakok.ClearSelection();
+                dgvDiakok.CurrentCell = dgvDiakok.Rows[e.RowIndex].Cells[0];
+                dgvDiakok.Rows[e.RowIndex].Selected = true;
+            }
+        }
+
+        private async void DiakSzerkesztese(Diak d)
+        {
+            using (DiakForm form = new DiakForm(osztalyok, d, KijeloltOsztalyId()))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await AdatokBetoltese();
+                }
+            }
+        }
+
+        private void tsmiSzerkesztes_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow != null)
+            {
+                DiakSzerkesztese((Diak)dgvDiakok.CurrentRow.Tag);
+            }
         }
     }
 }
