@@ -11,6 +11,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Newtonsoft.Json.Serialization;
 
 namespace DesktopApp.Services
 {
@@ -24,6 +25,10 @@ namespace DesktopApp.Services
             Timeout = TimeSpan.FromSeconds(15)
         };
 
+        private static JsonSerializerSettings kuldesBeallitas = new JsonSerializerSettings
+        {
+            ContractResolver = new CamelCasePropertyNamesContractResolver()
+        };
         private static async Task<string> Get(string utvonal)
         {
             HttpResponseMessage valasz;
@@ -40,7 +45,7 @@ namespace DesktopApp.Services
 
         private static async Task<string> Post(string utvonal, object adat)
         {
-            string json = JsonConvert.SerializeObject(adat);
+            string json = JsonConvert.SerializeObject(adat, kuldesBeallitas);
             StringContent tartalom = new StringContent(json, Encoding.UTF8, "application/json");
             HttpResponseMessage valasz;
 
@@ -55,7 +60,7 @@ namespace DesktopApp.Services
         }
         private static async Task<string> Put(string utvonal, object adat)
         {
-            string json = JsonConvert.SerializeObject(adat);
+            string json = JsonConvert.SerializeObject(adat, kuldesBeallitas);
             StringContent tartalom = new StringContent(json, Encoding.UTF8, "application/json");
             HttpResponseMessage valasz;
 

@@ -60,6 +60,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\BelepesValasz.cs" />
+    <Compile Include="DTO\CsvSor.cs" />
     <Compile Include="DTO\Diak.cs" />
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />

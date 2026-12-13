@@ -88,7 +88,6 @@
             this.btnFajl.BorderRadius = 8;
             this.btnFajl.BorderThickness = 1;
             this.btnFajl.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnFajl.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnFajl.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnFajl.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnFajl.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -121,7 +120,6 @@
             this.btnMinta.BorderRadius = 8;
             this.btnMinta.BorderThickness = 1;
             this.btnMinta.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMinta.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnMinta.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnMinta.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnMinta.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
