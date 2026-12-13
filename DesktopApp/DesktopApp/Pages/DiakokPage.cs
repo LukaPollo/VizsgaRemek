@@ -35,6 +35,7 @@ namespace DesktopApp.Pages
 
             lblOfo.Text = "";
             this.ActiveControl = txtKereses;
+            btnUjDiak.Enabled = false;
 
             await AdatokBetoltese();
         }
@@ -111,6 +112,7 @@ namespace DesktopApp.Pages
         private void tvOsztalyok_AfterSelect(object sender, TreeViewEventArgs e)
         {
             tvOsztalyok.Invalidate();
+            btnUjDiak.Enabled = e.Node.Level == 1;
             TablaFrissitese();
 
             if (e.Node.Level != 1)
@@ -347,6 +349,7 @@ namespace DesktopApp.Pages
                 dgvDiakok.ClearSelection();
                 dgvDiakok.CurrentCell = dgvDiakok.Rows[e.RowIndex].Cells[0];
                 dgvDiakok.Rows[e.RowIndex].Selected = true;
+                cmsDiak.Show(Cursor.Position);
             }
         }
 

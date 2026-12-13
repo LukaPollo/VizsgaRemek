@@ -52,7 +52,22 @@ namespace DesktopApp.Services
             }
             return await ValaszFeldolgozasa(valasz);
         }
+        private static async Task<string> Put(string utvonal, object adat)
+        {
+            string json = JsonConvert.SerializeObject(adat);
+            StringContent tartalom = new StringContent(json, Encoding.UTF8, "application/json");
+            HttpResponseMessage valasz;
 
+            try
+            {
+                valasz = await http.PutAsync(utvonal, tartalom);
+            }
+            catch (Exception)
+            {
+                throw new Exception("Nem sikerült elérni a szervert. Ellenőrizd az internet kapcsolatot.");
+            }
+            return await ValaszFeldolgozasa(valasz);
+        }
         private static async Task<string> ValaszFeldolgozasa(HttpResponseMessage valasz)
         {
             string szoveg = await valasz.Content.ReadAsStringAsync();
@@ -151,6 +166,16 @@ namespace DesktopApp.Services
         {
             string json = await Get("students");
             return JsonConvert.DeserializeObject<List<Diak>>(json);
+        }
+        public static async Task<string> DiakFelvetele(object adatok)
+        {
+            string json = await Post("students", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> DiakModositasa(int id, object adatok)
+        {
+            string json = await Put("students/" + id, adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
     }
 }

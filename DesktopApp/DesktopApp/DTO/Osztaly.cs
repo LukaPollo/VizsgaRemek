@@ -14,5 +14,10 @@ namespace DesktopApp.DTO
         public string Ofo { get; set; }
         public string Helyettes { get; set; }
         public int Letszam { get; set; }
+
+        public override string ToString()
+        {
+            return Nev;
+        }
     }
 }

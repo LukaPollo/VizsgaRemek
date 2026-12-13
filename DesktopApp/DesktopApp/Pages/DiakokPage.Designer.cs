@@ -53,14 +53,14 @@
             this.colEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFiok = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHatralek = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblDarab = new System.Windows.Forms.Label();
+            this.btnUjDiak = new Guna.UI2.WinForms.Guna2Button();
+            this.txtKereses = new Guna.UI2.WinForms.Guna2TextBox();
             this.cmsDiak = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
             this.tsmiSzerkesztes = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiFiok = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiArchivalas = new System.Windows.Forms.ToolStripMenuItem();
-            this.lblDarab = new System.Windows.Forms.Label();
-            this.btnUjDiak = new Guna.UI2.WinForms.Guna2Button();
-            this.txtKereses = new Guna.UI2.WinForms.Guna2TextBox();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlOsztalyok.SuspendLayout();
@@ -297,7 +297,6 @@
             this.colEmail,
             this.colFiok,
             this.colHatralek});
-            this.dgvDiakok.ContextMenuStrip = this.cmsDiak;
             dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
@@ -372,51 +371,6 @@
             this.colHatralek.ReadOnly = true;
             this.colHatralek.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
-            // cmsDiak
-            // 
-            this.cmsDiak.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tsmiSzerkesztes,
-            this.toolStripSeparator1,
-            this.tsmiFiok,
-            this.tsmiArchivalas});
-            this.cmsDiak.Name = "cmsDiak";
-            this.cmsDiak.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
-            this.cmsDiak.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro;
-            this.cmsDiak.RenderStyle.ColorTable = null;
-            this.cmsDiak.RenderStyle.RoundedEdges = true;
-            this.cmsDiak.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
-            this.cmsDiak.RenderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
-            this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
-            this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.cmsDiak.Size = new System.Drawing.Size(181, 98);
-            // 
-            // tsmiSzerkesztes
-            // 
-            this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
-            this.tsmiSzerkesztes.Size = new System.Drawing.Size(180, 22);
-            this.tsmiSzerkesztes.Text = "Szerkesztés…";
-            this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
-            // 
-            // tsmiFiok
-            // 
-            this.tsmiFiok.Name = "tsmiFiok";
-            this.tsmiFiok.Size = new System.Drawing.Size(180, 22);
-            this.tsmiFiok.Text = "Fiók letiltása";
-            // 
-            // tsmiArchivalas
-            // 
-            this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.tsmiArchivalas.Name = "tsmiArchivalas";
-            this.tsmiArchivalas.Size = new System.Drawing.Size(180, 22);
-            this.tsmiArchivalas.Text = "Archiválás…";
-            // 
             // lblDarab
             // 
             this.lblDarab.AutoSize = true;
@@ -432,10 +386,10 @@
             // 
             this.btnUjDiak.BorderRadius = 8;
             this.btnUjDiak.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUjDiak.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnUjDiak.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnUjDiak.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnUjDiak.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUjDiak.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
+            this.btnUjDiak.DisabledState.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
+            this.btnUjDiak.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
+            this.btnUjDiak.DisabledState.ForeColor = System.Drawing.Color.White;
             this.btnUjDiak.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
             this.btnUjDiak.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnUjDiak.ForeColor = System.Drawing.Color.White;
@@ -467,6 +421,51 @@
             this.txtKereses.Size = new System.Drawing.Size(240, 36);
             this.txtKereses.TabIndex = 0;
             this.txtKereses.TextChanged += new System.EventHandler(this.txtKereses_TextChanged);
+            // 
+            // cmsDiak
+            // 
+            this.cmsDiak.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiSzerkesztes,
+            this.toolStripSeparator1,
+            this.tsmiFiok,
+            this.tsmiArchivalas});
+            this.cmsDiak.Name = "cmsDiak";
+            this.cmsDiak.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
+            this.cmsDiak.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro;
+            this.cmsDiak.RenderStyle.ColorTable = null;
+            this.cmsDiak.RenderStyle.RoundedEdges = true;
+            this.cmsDiak.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
+            this.cmsDiak.RenderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
+            this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
+            this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
+            this.cmsDiak.Size = new System.Drawing.Size(153, 76);
+            // 
+            // tsmiSzerkesztes
+            // 
+            this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
+            this.tsmiSzerkesztes.Size = new System.Drawing.Size(152, 22);
+            this.tsmiSzerkesztes.Text = "Szerkesztés…";
+            this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(149, 6);
+            // 
+            // tsmiFiok
+            // 
+            this.tsmiFiok.Name = "tsmiFiok";
+            this.tsmiFiok.Size = new System.Drawing.Size(152, 22);
+            this.tsmiFiok.Text = "Fiók letiltása";
+            // 
+            // tsmiArchivalas
+            // 
+            this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.tsmiArchivalas.Name = "tsmiArchivalas";
+            this.tsmiArchivalas.Size = new System.Drawing.Size(152, 22);
+            this.tsmiArchivalas.Text = "Archiválás…";
             // 
             // DiakokPage
             // 

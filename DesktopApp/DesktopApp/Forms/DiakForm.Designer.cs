@@ -139,7 +139,6 @@
             this.cmbOsztaly.Location = new System.Drawing.Point(24, 222);
             this.cmbOsztaly.Name = "cmbOsztaly";
             this.cmbOsztaly.Size = new System.Drawing.Size(376, 36);
-            this.cmbOsztaly.StartIndex = 0;
             this.cmbOsztaly.TabIndex = 7;
             // 
             // lblKod
@@ -199,6 +198,7 @@
             this.btnMentes.Size = new System.Drawing.Size(110, 36);
             this.btnMentes.TabIndex = 11;
             this.btnMentes.Text = "Mentés";
+            this.btnMentes.Click += new System.EventHandler(this.btnMentes_Click);
             // 
             // DiakForm
             // 
@@ -208,9 +208,9 @@
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnMegse;
             this.ClientSize = new System.Drawing.Size(424, 400);
+            this.Controls.Add(this.lblHiba);
             this.Controls.Add(this.btnMentes);
             this.Controls.Add(this.btnMegse);
-            this.Controls.Add(this.lblHiba);
             this.Controls.Add(this.lblKod);
             this.Controls.Add(this.cmbOsztaly);
             this.Controls.Add(this.label3);
@@ -229,6 +229,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Új diák";
+            this.Load += new System.EventHandler(this.DiakForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
