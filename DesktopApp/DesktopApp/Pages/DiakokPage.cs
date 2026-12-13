@@ -371,5 +371,49 @@ namespace DesktopApp.Pages
                 DiakSzerkesztese((Diak)dgvDiakok.CurrentRow.Tag);
             }
         }
+
+        private async void OsztalySzerkesztese(Osztaly o)
+        {
+            List<Tanar> tanarok;
+            try
+            {
+                tanarok = await ApiKliens.TanarokLekerese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a tanárokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using (OsztalyForm form = new OsztalyForm(tanarok, o))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await AdatokBetoltese();
+                }
+            }
+        }
+
+        private void btnUjOsztaly_Click(object sender, EventArgs e)
+        {
+            OsztalySzerkesztese(null);
+        }
+
+        private void tvOsztalyok_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.Node.Level == 1)
+            {
+                tvOsztalyok.SelectedNode = e.Node;
+                cmsOsztaly.Show(Cursor.Position);
+            }
+        }
+
+        private void tsmiOsztalySzerkesztes_Click(object sender, EventArgs e)
+        {
+            if (tvOsztalyok.SelectedNode != null && tvOsztalyok.SelectedNode.Level == 1)
+            {
+                OsztalySzerkesztese((Osztaly)tvOsztalyok.SelectedNode.Tag);
+            }
+        }
     }
 }

@@ -177,5 +177,20 @@ namespace DesktopApp.Services
             string json = await Put("students/" + id, adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<Tanar>> TanarokLekerese()
+        {
+            string json = await Get("teachers");
+            return JsonConvert.DeserializeObject<List<Tanar>>(json);
+        }
+        public static async Task<string> OsztalyFelvetele(object adatok)
+        {
+            string json = await Post("classes", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> OsztalyModositasa(int id, object adatok)
+        {
+            string json = await Put("classes/" + id, adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

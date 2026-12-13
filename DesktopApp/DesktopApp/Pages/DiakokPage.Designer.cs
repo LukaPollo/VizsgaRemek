@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnTanevvaltas = new Guna.UI2.WinForms.Guna2Button();
@@ -44,6 +44,7 @@
             this.tvOsztalyok = new System.Windows.Forms.TreeView();
             this.lblOsztalyokCim = new System.Windows.Forms.Label();
             this.lblOfo = new System.Windows.Forms.Label();
+            this.btnUjOsztaly = new Guna.UI2.WinForms.Guna2Button();
             this.pnlDiakok = new Guna.UI2.WinForms.Guna2Panel();
             this.chkArchivalt = new Guna.UI2.WinForms.Guna2CheckBox();
             this.lblUres = new System.Windows.Forms.Label();
@@ -61,12 +62,15 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiFiok = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiArchivalas = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmsOsztaly = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
+            this.tsmiOsztalySzerkesztes = new System.Windows.Forms.ToolStripMenuItem();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlOsztalyok.SuspendLayout();
             this.pnlDiakok.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiakok)).BeginInit();
             this.cmsDiak.SuspendLayout();
+            this.cmsOsztaly.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblCim
@@ -158,6 +162,7 @@
             this.pnlOsztalyok.Controls.Add(this.tvOsztalyok);
             this.pnlOsztalyok.Controls.Add(this.lblOsztalyokCim);
             this.pnlOsztalyok.Controls.Add(this.lblOfo);
+            this.pnlOsztalyok.Controls.Add(this.btnUjOsztaly);
             this.pnlOsztalyok.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlOsztalyok.FillColor = System.Drawing.Color.White;
             this.pnlOsztalyok.Location = new System.Drawing.Point(0, 0);
@@ -177,23 +182,24 @@
             this.tvOsztalyok.HideSelection = false;
             this.tvOsztalyok.Indent = 16;
             this.tvOsztalyok.ItemHeight = 26;
-            this.tvOsztalyok.Location = new System.Drawing.Point(14, 48);
+            this.tvOsztalyok.Location = new System.Drawing.Point(14, 84);
             this.tvOsztalyok.Name = "tvOsztalyok";
             this.tvOsztalyok.ShowLines = false;
             this.tvOsztalyok.ShowPlusMinus = false;
             this.tvOsztalyok.ShowRootLines = false;
-            this.tvOsztalyok.Size = new System.Drawing.Size(244, 573);
+            this.tvOsztalyok.Size = new System.Drawing.Size(244, 537);
             this.tvOsztalyok.TabIndex = 2;
             this.tvOsztalyok.BeforeCollapse += new System.Windows.Forms.TreeViewCancelEventHandler(this.tvOsztalyok_BeforeCollapse);
             this.tvOsztalyok.DrawNode += new System.Windows.Forms.DrawTreeNodeEventHandler(this.tvOsztalyok_DrawNode);
             this.tvOsztalyok.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.tvOsztalyok_AfterSelect);
+            this.tvOsztalyok.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.tvOsztalyok_NodeMouseClick);
             // 
             // lblOsztalyokCim
             // 
             this.lblOsztalyokCim.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblOsztalyokCim.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.lblOsztalyokCim.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.lblOsztalyokCim.Location = new System.Drawing.Point(14, 14);
+            this.lblOsztalyokCim.Location = new System.Drawing.Point(14, 50);
             this.lblOsztalyokCim.Name = "lblOsztalyokCim";
             this.lblOsztalyokCim.Size = new System.Drawing.Size(244, 34);
             this.lblOsztalyokCim.TabIndex = 1;
@@ -212,6 +218,29 @@
             this.lblOfo.TabIndex = 0;
             this.lblOfo.Text = "Ofő: Fekete Gábor · helyettes: Kiss Ágnes";
             this.lblOfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // btnUjOsztaly
+            // 
+            this.btnUjOsztaly.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
+            this.btnUjOsztaly.BorderRadius = 8;
+            this.btnUjOsztaly.BorderThickness = 1;
+            this.btnUjOsztaly.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUjOsztaly.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnUjOsztaly.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnUjOsztaly.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnUjOsztaly.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUjOsztaly.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnUjOsztaly.FillColor = System.Drawing.Color.White;
+            this.btnUjOsztaly.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUjOsztaly.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnUjOsztaly.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnUjOsztaly.Location = new System.Drawing.Point(14, 14);
+            this.btnUjOsztaly.Margin = new System.Windows.Forms.Padding(0);
+            this.btnUjOsztaly.Name = "btnUjOsztaly";
+            this.btnUjOsztaly.Size = new System.Drawing.Size(244, 36);
+            this.btnUjOsztaly.TabIndex = 4;
+            this.btnUjOsztaly.Text = "+ Új osztály";
+            this.btnUjOsztaly.Click += new System.EventHandler(this.btnUjOsztaly_Click);
             // 
             // pnlDiakok
             // 
@@ -280,15 +309,15 @@
             this.dgvDiakok.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvDiakok.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvDiakok.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDiakok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
+            dataGridViewCellStyle15.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDiakok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
             this.dgvDiakok.ColumnHeadersHeight = 36;
             this.dgvDiakok.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvDiakok.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -297,15 +326,15 @@
             this.colEmail,
             this.colFiok,
             this.colHatralek});
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvDiakok.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle21.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle21.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle21.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvDiakok.DefaultCellStyle = dataGridViewCellStyle21;
             this.dgvDiakok.EnableHeadersVisualStyles = false;
             this.dgvDiakok.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.dgvDiakok.Location = new System.Drawing.Point(14, 62);
@@ -324,8 +353,8 @@
             // 
             // colNev
             // 
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colNev.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colNev.DefaultCellStyle = dataGridViewCellStyle16;
             this.colNev.FillWeight = 150F;
             this.colNev.HeaderText = "Név";
             this.colNev.Name = "colNev";
@@ -334,8 +363,8 @@
             // 
             // colKod
             // 
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colKod.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colKod.DefaultCellStyle = dataGridViewCellStyle17;
             this.colKod.HeaderText = "Belső kód";
             this.colKod.Name = "colKod";
             this.colKod.ReadOnly = true;
@@ -343,8 +372,8 @@
             // 
             // colEmail
             // 
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colEmail.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colEmail.DefaultCellStyle = dataGridViewCellStyle18;
             this.colEmail.FillWeight = 180F;
             this.colEmail.HeaderText = "Iskolai email";
             this.colEmail.Name = "colEmail";
@@ -353,8 +382,8 @@
             // 
             // colFiok
             // 
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.colFiok.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colFiok.DefaultCellStyle = dataGridViewCellStyle19;
             this.colFiok.FillWeight = 70F;
             this.colFiok.HeaderText = "App fiók";
             this.colFiok.Name = "colFiok";
@@ -363,8 +392,8 @@
             // 
             // colHatralek
             // 
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colHatralek.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colHatralek.DefaultCellStyle = dataGridViewCellStyle20;
             this.colHatralek.FillWeight = 80F;
             this.colHatralek.HeaderText = "Hátralék";
             this.colHatralek.Name = "colHatralek";
@@ -467,6 +496,29 @@
             this.tsmiArchivalas.Size = new System.Drawing.Size(152, 22);
             this.tsmiArchivalas.Text = "Archiválás…";
             // 
+            // cmsOsztaly
+            // 
+            this.cmsOsztaly.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiOsztalySzerkesztes});
+            this.cmsOsztaly.Name = "cmsOsztaly";
+            this.cmsOsztaly.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
+            this.cmsOsztaly.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro;
+            this.cmsOsztaly.RenderStyle.ColorTable = null;
+            this.cmsOsztaly.RenderStyle.RoundedEdges = true;
+            this.cmsOsztaly.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
+            this.cmsOsztaly.RenderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
+            this.cmsOsztaly.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.cmsOsztaly.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
+            this.cmsOsztaly.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
+            this.cmsOsztaly.Size = new System.Drawing.Size(188, 48);
+            // 
+            // tsmiOsztalySzerkesztes
+            // 
+            this.tsmiOsztalySzerkesztes.Name = "tsmiOsztalySzerkesztes";
+            this.tsmiOsztalySzerkesztes.Size = new System.Drawing.Size(187, 22);
+            this.tsmiOsztalySzerkesztes.Text = "Osztály szerkesztése…";
+            this.tsmiOsztalySzerkesztes.Click += new System.EventHandler(this.tsmiOsztalySzerkesztes_Click);
+            // 
             // DiakokPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -484,6 +536,7 @@
             this.pnlDiakok.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiakok)).EndInit();
             this.cmsDiak.ResumeLayout(false);
+            this.cmsOsztaly.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -517,5 +570,8 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem tsmiFiok;
         private System.Windows.Forms.ToolStripMenuItem tsmiArchivalas;
+        private Guna.UI2.WinForms.Guna2Button btnUjOsztaly;
+        private Guna.UI2.WinForms.Guna2ContextMenuStrip cmsOsztaly;
+        private System.Windows.Forms.ToolStripMenuItem tsmiOsztalySzerkesztes;
     }
 }
