@@ -24,3 +24,15 @@ export function diakKod() {
 export function qrToken() {
     return crypto.randomBytes(16).toString('hex');
 };
+
+export function ideiglenesJelszo() {
+    const betuk = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let jelszo = '';
+    for (let i = 0; i < 9; i++) {
+        if (i === 3 || i === 6) {
+            jelszo += '-';
+        }
+        jelszo += betuk[crypto.randomInt(0, betuk.length)];
+    }
+    return jelszo;
+};

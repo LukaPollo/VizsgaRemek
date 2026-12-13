@@ -349,6 +349,7 @@ namespace DesktopApp.Pages
                 dgvDiakok.ClearSelection();
                 dgvDiakok.CurrentCell = dgvDiakok.Rows[e.RowIndex].Cells[0];
                 dgvDiakok.Rows[e.RowIndex].Selected = true;
+                MenuFrissitese((Diak)dgvDiakok.Rows[e.RowIndex].Tag);
                 cmsDiak.Show(Cursor.Position);
             }
         }
@@ -413,6 +414,115 @@ namespace DesktopApp.Pages
             if (tvOsztalyok.SelectedNode != null && tvOsztalyok.SelectedNode.Level == 1)
             {
                 OsztalySzerkesztese((Osztaly)tvOsztalyok.SelectedNode.Tag);
+            }
+        }
+        private void MenuFrissitese(Diak d)
+        {
+            bool vanFiok = d.Fiok != "nincs";
+            bool letiltva = d.Fiok == "letiltva";
+
+            tsmiUjJelszo.Enabled = vanFiok && d.Aktiv;
+
+            tsmiFiok.Enabled = vanFiok && (d.Aktiv || !letiltva);
+            tsmiFiok.Text = letiltva ? "Fiók engedélyezése" : "Fiók letiltása";
+
+            tsmiArchivalas.Text = d.Aktiv ? "Archiválás…" : "Visszaállítás";
+            tsmiArchivalas.ForeColor = d.Aktiv ? Color.FromArgb(220, 38, 38) : Color.FromArgb(31, 41, 55);
+        }
+        private async void tsmiArchivalas_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow == null)
+            {
+                return;
+            }
+            Diak d = (Diak)dgvDiakok.CurrentRow.Tag;
+
+            if (d.Aktiv)
+            {
+                using (ArchivalasForm form = new ArchivalasForm(d))
+                {
+                    if (form.ShowDialog(this) == DialogResult.OK)
+                    {
+                        await AdatokBetoltese();
+                    }
+                }
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(d.Nev + " újra aktív diák lesz, és ha van app fiókja, az is újra engedélyezve lesz.\n\nVisszaállítod?", "Diák visszaállítása", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                await ApiKliens.DiakStatuszModositasa(d.Id, "active");
+                await AdatokBetoltese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült visszaállítani", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async void tsmiFiok_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow == null)
+            {
+                return;
+            }
+            Diak d = (Diak)dgvDiakok.CurrentRow.Tag;
+            bool engedelyez = d.Fiok == "letiltva";
+
+            string kerdes = engedelyez
+                ? d.Nev + " újra be tud majd lépni a diák appba.\n\nEngedélyezed a fiókot?"
+                : d.Nev + " nem tud majd belépni a diák appba, amíg újra nem engedélyezed.\n\nLetiltod a fiókot?";
+            DialogResult valasz = MessageBox.Show(kerdes, engedelyez ? "Fiók engedélyezése" : "Fiók letiltása", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                await ApiKliens.FiokModositasa(d.Id, engedelyez);
+                await AdatokBetoltese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült módosítani a fiókot", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async void tsmiUjJelszo_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow == null)
+            {
+                return;
+            }
+            Diak d = (Diak)dgvDiakok.CurrentRow.Tag;
+
+            DialogResult valasz = MessageBox.Show("Új ideiglenes jelszót generálsz " + d.Nev + " részére. A régi jelszava nem lesz érvényes.\n\nFolytatod?", "Új jelszó", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            string jelszo;
+            try
+            {
+                jelszo = await ApiKliens.UjJelszo(d.Id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült új jelszót adni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using (UjJelszoForm form = new UjJelszoForm(d.Nev, jelszo))
+            {
+                form.ShowDialog(this);
             }
         }
     }

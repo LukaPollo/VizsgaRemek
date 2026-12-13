@@ -1,15 +1,16 @@
-﻿using System;
+﻿using DesktopApp.DTO;
+using DesktopApp.Forms;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Net.Http;
-using System.Threading.Tasks;
-using DesktopApp.DTO;
-using Newtonsoft.Json;
-using System.Text;
-using System.Net.Http.Headers;
 using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using DesktopApp.Forms;
 
 namespace DesktopApp.Services
 {
@@ -191,6 +192,23 @@ namespace DesktopApp.Services
         {
             string json = await Put("classes/" + id, adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> DiakStatuszModositasa(int id, string statusz)
+        {
+            string json = await Put("students/" + id + "/archive", new { statusz = statusz });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> FiokModositasa(int id, bool aktiv)
+        {
+            string json = await Put("students/" + id + "/account", new { aktiv = aktiv });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> UjJelszo(int id)
+        {
+            string json = await Post("students/" + id + "/password", new { });
+            return JObject.Parse(json)["jelszo"].ToString();
         }
     }
 }

@@ -66,6 +66,12 @@
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="DTO\Tanar.cs" />
+    <Compile Include="Forms\ArchivalasForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ArchivalasForm.Designer.cs">
+      <DependentUpon>ArchivalasForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\DiakForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -101,6 +107,12 @@
     </Compile>
     <Compile Include="Forms\OsztalyForm.Designer.cs">
       <DependentUpon>OsztalyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UjJelszoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UjJelszoForm.Designer.cs">
+      <DependentUpon>UjJelszoForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\DiakokPage.cs">
       <SubType>UserControl</SubType>
@@ -141,6 +153,9 @@
     </Compile>
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
+    <EmbeddedResource Include="Forms\ArchivalasForm.resx">
+      <DependentUpon>ArchivalasForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\DiakForm.resx">
       <DependentUpon>DiakForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -161,6 +176,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\UjJelszoForm.resx">
+      <DependentUpon>UjJelszoForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\DiakokPage.resx">
       <DependentUpon>DiakokPage.cs</DependentUpon>

@@ -1,8 +1,9 @@
 import express from 'express';
 import pool from '../src/db.js';
+import bcrypt from 'bcryptjs';
 import { bejelentkezve } from '../middleware/authmiddleware.js';
 import { csakAdmin } from '../middleware/adminmiddleware.js';
-import { diakKod, qrToken } from '../components/kodok.js';
+import { diakKod, qrToken, ideiglenesJelszo } from '../components/kodok.js';
 
 const router = express.Router();
 
@@ -24,6 +25,11 @@ async function osztalyLetezik(osztalyId, intezmenyId) {
 async function omFoglalt(omAzonosito, intezmenyId, diakId) {
     const [sorok] = await pool.query(`SELECT id FROM students WHERE institution_id = ? AND om_id = ? AND id <> ?`, [intezmenyId, omAzonosito, diakId]);
     return sorok.length > 0;
+}
+
+async function diakKeresese(diakId, intezmenyId) {
+    const [sorok] = await pool.query('SELECT id, user_id, status FROM students WHERE id = ? AND institution_id = ?', [diakId, intezmenyId]);
+    return sorok.length > 0 ? sorok[0] : null;
 }
 
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
@@ -93,6 +99,80 @@ router.put('/:id', bejelentkezve, csakAdmin, async (req, res) => {
         await pool.query('UPDATE students SET name = ?, om_id = ?, class_id = ? WHERE id = ?', [nev.trim(), omAzonosito || null, osztalyId, diakId]);
 
         res.json({ message: 'A diák adatai elmentve.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.put('/:id/archive', bejelentkezve, csakAdmin, async (req, res) => {
+    const { statusz } = req.body;
+    if (!['active', 'graduated', 'left'].includes(statusz)) {
+        return res.status(400).json({ error: 'Érvénytelen státusz.' });
+    }
+
+    try {
+        const diak = await diakKeresese(req.params.id, req.user.institutionId);
+        if (diak === null) {
+            return res.status(404).json({ error: 'A diák nem található.' });
+        }
+
+        await pool.query('UPDATE students SET status = ? WHERE id = ?', [statusz, diak.id]);
+        if (diak.user_id !== null) {
+            await pool.query('UPDATE users SET active = ? WHERE id = ?', [statusz === 'active', diak.user_id]);
+        }
+
+        res.json({ message: statusz === 'active' ? 'A diák visszaállítva.' : 'A diák archiválva.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.put('/:id/account', bejelentkezve, csakAdmin, async (req, res) => {
+    const { aktiv } = req.body;
+    if (typeof aktiv !== 'boolean') {
+        return res.status(400).json({ error: 'Érvénytelen kérés.' });
+    }
+
+    try {
+        const diak = await diakKeresese(req.params.id, req.user.institutionId);
+        if (diak === null) {
+            return res.status(404).json({ error: 'A diák nem található.' });
+        }
+        if (diak.user_id === null) {
+            return res.status(400).json({ error: 'A diáknak nincs app fiókja.' });
+        }
+        if (aktiv && diak.status !== 'active') {
+            return res.status(400).json({ error: 'Archivált diák fiókja nem engedélyezhető. Előbb állítsd vissza a diákot.' });
+        }
+
+        await pool.query('UPDATE users SET active = ? WHERE id = ?', [aktiv, diak.user_id]);
+        res.json({ message: aktiv ? 'A fiók engedélyezve.' : 'A fiók letiltva.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/:id/password', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const diak = await diakKeresese(req.params.id, req.user.institutionId);
+        if (diak === null) {
+            return res.status(404).json({ error: 'A diák nem található.' });
+        }
+        if (diak.user_id === null) {
+            return res.status(400).json({ error: 'A diáknak nincs app fiókja.' });
+        }
+        if (diak.status !== 'active') {
+            return res.status(400).json({ error: 'Archivált diáknak nem adható új jelszó.' });
+        }
+
+        const jelszo = ideiglenesJelszo();
+        const jelszoHash = await bcrypt.hash(jelszo, 12);
+        await pool.query('UPDATE users SET password_hash = ?, must_change_password = TRUE, failed_logins = 0, locked_until = NULL WHERE id = ?', [jelszoHash, diak.user_id]);
+
+        res.json({ message: 'Új jelszó beállítva.', jelszo: jelszo });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
