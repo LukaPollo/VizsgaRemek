@@ -34,20 +34,20 @@
             this.lblIntezmeny = new System.Windows.Forms.Label();
             this.lblLepes1 = new System.Windows.Forms.Label();
             this.lblEmail = new System.Windows.Forms.Label();
-            this.txtEmail = new Guna.UI2.WinForms.Guna2TextBox();
-            this.btnKodKuldes = new Guna.UI2.WinForms.Guna2Button();
+            this.txtEmail = new DesktopApp.Vezerlok.KerekTextBox();
+            this.btnKodKuldes = new DesktopApp.Vezerlok.KerekGomb();
             this.lblVonal = new System.Windows.Forms.Label();
             this.lblLepes2 = new System.Windows.Forms.Label();
             this.lblKod = new System.Windows.Forms.Label();
-            this.txtKod = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtKod = new DesktopApp.Vezerlok.KerekTextBox();
             this.lblJelszo = new System.Windows.Forms.Label();
-            this.txtJelszo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtJelszo = new DesktopApp.Vezerlok.KerekTextBox();
             this.lblJelszo2 = new System.Windows.Forms.Label();
-            this.txtJelszo2 = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtJelszo2 = new DesktopApp.Vezerlok.KerekTextBox();
             this.lblTipp = new System.Windows.Forms.Label();
-            this.chkMutat = new Guna.UI2.WinForms.Guna2CheckBox();
+            this.chkMutat = new DesktopApp.Vezerlok.KerekCheckBox();
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnMentes = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMentes = new DesktopApp.Vezerlok.KerekGomb();
             this.SuspendLayout();
             // 
             // lblCim
@@ -375,19 +375,19 @@
         private System.Windows.Forms.Label lblIntezmeny;
         private System.Windows.Forms.Label lblLepes1;
         private System.Windows.Forms.Label lblEmail;
-        private Guna.UI2.WinForms.Guna2TextBox txtEmail;
-        private Guna.UI2.WinForms.Guna2Button btnKodKuldes;
+        private DesktopApp.Vezerlok.KerekTextBox txtEmail;
+        private DesktopApp.Vezerlok.KerekGomb btnKodKuldes;
         private System.Windows.Forms.Label lblVonal;
         private System.Windows.Forms.Label lblLepes2;
         private System.Windows.Forms.Label lblKod;
-        private Guna.UI2.WinForms.Guna2TextBox txtKod;
+        private DesktopApp.Vezerlok.KerekTextBox txtKod;
         private System.Windows.Forms.Label lblJelszo;
-        private Guna.UI2.WinForms.Guna2TextBox txtJelszo;
+        private DesktopApp.Vezerlok.KerekTextBox txtJelszo;
         private System.Windows.Forms.Label lblJelszo2;
-        private Guna.UI2.WinForms.Guna2TextBox txtJelszo2;
+        private DesktopApp.Vezerlok.KerekTextBox txtJelszo2;
         private System.Windows.Forms.Label lblTipp;
-        private Guna.UI2.WinForms.Guna2CheckBox chkMutat;
+        private DesktopApp.Vezerlok.KerekCheckBox chkMutat;
         private System.Windows.Forms.Label lblHiba;
-        private Guna.UI2.WinForms.Guna2Button btnMentes;
+        private DesktopApp.Vezerlok.KerekGomb btnMentes;
     }
 }

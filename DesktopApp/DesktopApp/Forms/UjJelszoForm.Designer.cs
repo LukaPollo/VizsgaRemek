@@ -31,10 +31,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UjJelszoForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.lblInfo = new System.Windows.Forms.Label();
-            this.txtJelszo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtJelszo = new DesktopApp.Vezerlok.KerekTextBox();
             this.lblMegjegyzes = new System.Windows.Forms.Label();
-            this.btnMasolas = new Guna.UI2.WinForms.Guna2Button();
-            this.btnKesz = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMasolas = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnKesz = new DesktopApp.Vezerlok.KerekGomb();
             this.SuspendLayout();
             // 
             // lblCim
@@ -161,9 +161,9 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label lblInfo;
-        private Guna.UI2.WinForms.Guna2TextBox txtJelszo;
+        private DesktopApp.Vezerlok.KerekTextBox txtJelszo;
         private System.Windows.Forms.Label lblMegjegyzes;
-        private Guna.UI2.WinForms.Guna2Button btnMasolas;
-        private Guna.UI2.WinForms.Guna2Button btnKesz;
+        private DesktopApp.Vezerlok.KerekGomb btnMasolas;
+        private DesktopApp.Vezerlok.KerekGomb btnKesz;
     }
 }

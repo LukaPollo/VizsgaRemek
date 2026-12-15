@@ -39,9 +39,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CsvImportForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.lblLeiras = new System.Windows.Forms.Label();
-            this.btnFajl = new Guna.UI2.WinForms.Guna2Button();
+            this.btnFajl = new DesktopApp.Vezerlok.KerekGomb();
             this.lblFajl = new System.Windows.Forms.Label();
-            this.btnMinta = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMinta = new DesktopApp.Vezerlok.KerekGomb();
             this.dgvElonezet = new System.Windows.Forms.DataGridView();
             this.colSor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -49,12 +49,12 @@
             this.colOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEredmeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblOsszegzes = new System.Windows.Forms.Label();
-            this.btnMegse = new Guna.UI2.WinForms.Guna2Button();
-            this.btnImport = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnImport = new DesktopApp.Vezerlok.KerekGomb();
             this.ofdCsv = new System.Windows.Forms.OpenFileDialog();
             this.sfdMinta = new System.Windows.Forms.SaveFileDialog();
             this.ttSugo = new System.Windows.Forms.ToolTip(this.components);
-            this.guna2CirclePictureBox1 = new Guna.UI2.WinForms.Guna2CirclePictureBox();
+            this.guna2CirclePictureBox1 = new DesktopApp.Vezerlok.KorKep();
             ((System.ComponentModel.ISupportInitialize)(this.dgvElonezet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -314,7 +314,6 @@
             this.guna2CirclePictureBox1.ImageRotate = 0F;
             this.guna2CirclePictureBox1.Location = new System.Drawing.Point(556, 56);
             this.guna2CirclePictureBox1.Name = "guna2CirclePictureBox1";
-            this.guna2CirclePictureBox1.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.guna2CirclePictureBox1.Size = new System.Drawing.Size(20, 20);
             this.guna2CirclePictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.guna2CirclePictureBox1.TabIndex = 26;
@@ -360,9 +359,9 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label lblLeiras;
-        private Guna.UI2.WinForms.Guna2Button btnFajl;
+        private DesktopApp.Vezerlok.KerekGomb btnFajl;
         private System.Windows.Forms.Label lblFajl;
-        private Guna.UI2.WinForms.Guna2Button btnMinta;
+        private DesktopApp.Vezerlok.KerekGomb btnMinta;
         private System.Windows.Forms.DataGridView dgvElonezet;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSor;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNev;
@@ -370,11 +369,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colOsztaly;
         private System.Windows.Forms.DataGridViewTextBoxColumn colEredmeny;
         private System.Windows.Forms.Label lblOsszegzes;
-        private Guna.UI2.WinForms.Guna2Button btnMegse;
-        private Guna.UI2.WinForms.Guna2Button btnImport;
+        private DesktopApp.Vezerlok.KerekGomb btnMegse;
+        private DesktopApp.Vezerlok.KerekGomb btnImport;
         private System.Windows.Forms.OpenFileDialog ofdCsv;
         private System.Windows.Forms.SaveFileDialog sfdMinta;
         private System.Windows.Forms.ToolTip ttSugo;
-        private Guna.UI2.WinForms.Guna2CirclePictureBox guna2CirclePictureBox1;
+        private DesktopApp.Vezerlok.KorKep guna2CirclePictureBox1;
     }
 }

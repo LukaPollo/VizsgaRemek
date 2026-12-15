@@ -1,4 +1,4 @@
-﻿using Guna.UI2.WinForms;
+﻿using DesktopApp.Vezerlok;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,8 +13,8 @@ namespace DesktopApp.Pages
 {
     public partial class KerelmekPage : UserControl
     {
-        private Guna2Panel kijeloltKerelem;
-        private Guna2Button aktivFul;
+        private KerekPanel kijeloltKerelem;
+        private KerekGomb aktivFul;
 
         public KerelmekPage()
         {
@@ -24,7 +24,7 @@ namespace DesktopApp.Pages
         {
             int szel = flpKerelmek.ClientSize.Width - 25;   // görgetősávnak hely
 
-            Guna2Panel kartya = new Guna2Panel();
+            KerekPanel kartya = new KerekPanel();
             kartya.Size = new Size(szel, 74);
             kartya.BorderRadius = 8;
             kartya.FillColor = Color.White;
@@ -51,7 +51,7 @@ namespace DesktopApp.Pages
             lblInfo.Location = new Point(10, 30);
             lblInfo.Size = new Size(szel - 20, 18);
 
-            Guna2ProgressBar pb = new Guna2ProgressBar();
+            KerekProgressBar pb = new KerekProgressBar();
             pb.Value = szazalek;
             pb.Location = new Point(10, 56);
             pb.Size = new Size(szel - 60, 8);
@@ -83,7 +83,7 @@ namespace DesktopApp.Pages
             flpKerelmek.Controls.Add(kartya);
         }
 
-        private void KerelemKivalaszt(Guna2Panel kartya)
+        private void KerelemKivalaszt(KerekPanel kartya)
         {
             if (kijeloltKerelem != null)
             {
@@ -111,7 +111,7 @@ namespace DesktopApp.Pages
             KerelemHozzaad("Bécsi adventi kirándulás", "Fizetési · 11–12. évf. · dec. 6.", 89);
             KerelemHozzaad("Szekrénykulcs pótlás", "Kauciós · egyéni · folyamatos", 50);
             KerelemHozzaad("Szalagtűző bál – vacsora", "Piszkozat · 12. évf.", 0);
-            KerelemKivalaszt((Guna2Panel)flpKerelmek.Controls[0]);
+            KerelemKivalaszt((KerekPanel)flpKerelmek.Controls[0]);
 
             colAllapot.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colFizetendo.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -139,7 +139,7 @@ namespace DesktopApp.Pages
             FulValt(btnFulDiakok, pnlFulDiakok);
         }
 
-        private void FulValt(Guna2Button ful, Panel tartalom)
+        private void FulValt(KerekGomb ful, Panel tartalom)
         {
             if (aktivFul != null)
             {

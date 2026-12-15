@@ -59,15 +59,14 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle55 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnUjKerelem = new Guna.UI2.WinForms.Guna2Button();
-            this.btnKatalogus = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(this.components);
-            this.txtKereses = new Guna.UI2.WinForms.Guna2TextBox();
-            this.cmbAllapot = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.btnUjKerelem = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnKatalogus = new DesktopApp.Vezerlok.KerekGomb();
+            this.txtKereses = new DesktopApp.Vezerlok.KerekTextBox();
+            this.cmbAllapot = new DesktopApp.Vezerlok.KerekComboBox();
             this.tlpFo = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlLista = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnlLista = new DesktopApp.Vezerlok.KerekPanel();
             this.flpKerelmek = new System.Windows.Forms.FlowLayoutPanel();
-            this.pnlReszletek = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnlReszletek = new DesktopApp.Vezerlok.KerekPanel();
             this.pnlFulTargyak = new System.Windows.Forms.Panel();
             this.dgvTargyak = new System.Windows.Forms.DataGridView();
             this.colTOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -97,20 +96,19 @@
             this.colOfonel = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAllapot = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblDiakDarab = new System.Windows.Forms.Label();
-            this.cmbDiakAllapot = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.cmbOsztaly = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbDiakAllapot = new DesktopApp.Vezerlok.KerekComboBox();
+            this.cmbOsztaly = new DesktopApp.Vezerlok.KerekComboBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.flpFulek = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnFulDiakok = new Guna.UI2.WinForms.Guna2Button();
-            this.btnFulRendelesek = new Guna.UI2.WinForms.Guna2Button();
-            this.btnFulTargyak = new Guna.UI2.WinForms.Guna2Button();
+            this.btnFulDiakok = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnFulRendelesek = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnFulTargyak = new DesktopApp.Vezerlok.KerekGomb();
             this.flpReszletGombok = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnLezaras = new Guna.UI2.WinForms.Guna2Button();
-            this.btnPotkor = new Guna.UI2.WinForms.Guna2Button();
-            this.btnSzerkesztes = new Guna.UI2.WinForms.Guna2Button();
+            this.btnLezaras = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnPotkor = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnSzerkesztes = new DesktopApp.Vezerlok.KerekGomb();
             this.lblReszletInfo = new System.Windows.Forms.Label();
             this.lblReszletCim = new System.Windows.Forms.Label();
-            this.guna2BorderlessForm2 = new Guna.UI2.WinForms.Guna2BorderlessForm(this.components);
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlLista.SuspendLayout();
@@ -180,12 +178,6 @@
             this.btnKatalogus.Size = new System.Drawing.Size(130, 34);
             this.btnKatalogus.TabIndex = 1;
             this.btnKatalogus.Text = "Tárgykatalógus";
-            // 
-            // guna2BorderlessForm1
-            // 
-            this.guna2BorderlessForm1.ContainerControl = this;
-            this.guna2BorderlessForm1.DockIndicatorTransparencyValue = 0.6D;
-            this.guna2BorderlessForm1.TransparentWhileDrag = true;
             // 
             // txtKereses
             // 
@@ -944,12 +936,6 @@
             this.lblReszletCim.TabIndex = 0;
             this.lblReszletCim.Text = "%cim%";
             // 
-            // guna2BorderlessForm2
-            // 
-            this.guna2BorderlessForm2.ContainerControl = this;
-            this.guna2BorderlessForm2.DockIndicatorTransparencyValue = 0.6D;
-            this.guna2BorderlessForm2.TransparentWhileDrag = true;
-            // 
             // KerelmekPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -985,33 +971,32 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
-        private Guna.UI2.WinForms.Guna2Button btnUjKerelem;
-        private Guna.UI2.WinForms.Guna2Button btnKatalogus;
-        private Guna.UI2.WinForms.Guna2BorderlessForm guna2BorderlessForm1;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbAllapot;
-        private Guna.UI2.WinForms.Guna2TextBox txtKereses;
+        private DesktopApp.Vezerlok.KerekGomb btnUjKerelem;
+        private DesktopApp.Vezerlok.KerekGomb btnKatalogus;
+        private DesktopApp.Vezerlok.KerekComboBox cmbAllapot;
+        private DesktopApp.Vezerlok.KerekTextBox txtKereses;
         private System.Windows.Forms.TableLayoutPanel tlpFo;
-        private Guna.UI2.WinForms.Guna2Panel pnlLista;
-        private Guna.UI2.WinForms.Guna2Panel pnlReszletek;
+        private DesktopApp.Vezerlok.KerekPanel pnlLista;
+        private DesktopApp.Vezerlok.KerekPanel pnlReszletek;
         private System.Windows.Forms.FlowLayoutPanel flpKerelmek;
         private System.Windows.Forms.Label lblReszletInfo;
         private System.Windows.Forms.Label lblReszletCim;
         private System.Windows.Forms.FlowLayoutPanel flpReszletGombok;
-        private Guna.UI2.WinForms.Guna2Button btnLezaras;
-        private Guna.UI2.WinForms.Guna2Button btnPotkor;
-        private Guna.UI2.WinForms.Guna2Button btnSzerkesztes;
+        private DesktopApp.Vezerlok.KerekGomb btnLezaras;
+        private DesktopApp.Vezerlok.KerekGomb btnPotkor;
+        private DesktopApp.Vezerlok.KerekGomb btnSzerkesztes;
         private System.Windows.Forms.FlowLayoutPanel flpFulek;
-        private Guna.UI2.WinForms.Guna2Button btnFulDiakok;
-        private Guna.UI2.WinForms.Guna2Button btnFulRendelesek;
-        private Guna.UI2.WinForms.Guna2Button btnFulTargyak;
+        private DesktopApp.Vezerlok.KerekGomb btnFulDiakok;
+        private DesktopApp.Vezerlok.KerekGomb btnFulRendelesek;
+        private DesktopApp.Vezerlok.KerekGomb btnFulTargyak;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel pnlFulTargyak;
         private System.Windows.Forms.Panel pnlFulRendelesek;
         private System.Windows.Forms.Panel pnlFulDiakok;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbOsztaly;
+        private DesktopApp.Vezerlok.KerekComboBox cmbOsztaly;
         private System.Windows.Forms.DataGridView dgvDiakok;
         private System.Windows.Forms.Label lblDiakDarab;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbDiakAllapot;
+        private DesktopApp.Vezerlok.KerekComboBox cmbDiakAllapot;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDiak;
         private System.Windows.Forms.DataGridViewTextBoxColumn colRendeles;
         private System.Windows.Forms.DataGridViewTextBoxColumn colFizetendo;
@@ -1036,6 +1021,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colTKiosztva;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTAlairva;
         private System.Windows.Forms.DataGridViewLinkColumn colTMuvelet;
-        private Guna.UI2.WinForms.Guna2BorderlessForm guna2BorderlessForm2;
     }
 }

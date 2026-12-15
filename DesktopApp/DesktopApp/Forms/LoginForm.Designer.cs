@@ -30,8 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             this.pnlLeft = new System.Windows.Forms.Panel();
-            this.cmbsearch = new Guna.UI2.WinForms.Guna2TextBox();
-            this.cmbInstitution = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbsearch = new DesktopApp.Vezerlok.KerekTextBox();
+            this.cmbInstitution = new DesktopApp.Vezerlok.KerekComboBox();
             this.lblInstitution = new System.Windows.Forms.Label();
             this.lblVersion = new System.Windows.Forms.Label();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -42,7 +42,7 @@
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnLogin = new Guna.UI2.WinForms.Guna2Button();
+            this.btnLogin = new DesktopApp.Vezerlok.KerekGomb();
             this.lnkRegisztracio = new System.Windows.Forms.LinkLabel();
             this.lnkMeghivo = new System.Windows.Forms.LinkLabel();
             this.lnkJelszo = new System.Windows.Forms.LinkLabel();
@@ -319,9 +319,9 @@
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label lblInstitution;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbInstitution;
-        private Guna.UI2.WinForms.Guna2Button btnLogin;
-        private Guna.UI2.WinForms.Guna2TextBox cmbsearch;
+        private DesktopApp.Vezerlok.KerekComboBox cmbInstitution;
+        private DesktopApp.Vezerlok.KerekGomb btnLogin;
+        private DesktopApp.Vezerlok.KerekTextBox cmbsearch;
         private System.Windows.Forms.LinkLabel lnkRegisztracio;
         private System.Windows.Forms.LinkLabel lnkMeghivo;
         private System.Windows.Forms.LinkLabel lnkJelszo;

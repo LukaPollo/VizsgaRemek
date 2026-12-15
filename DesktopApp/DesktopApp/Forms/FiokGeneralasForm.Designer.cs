@@ -39,9 +39,9 @@
             this.lblInfo = new System.Windows.Forms.Label();
             this.dgvKodok = new System.Windows.Forms.DataGridView();
             this.lblFigyelmeztetes = new System.Windows.Forms.Label();
-            this.btnGeneralas = new Guna.UI2.WinForms.Guna2Button();
-            this.btnNyomtatas = new Guna.UI2.WinForms.Guna2Button();
-            this.btnBezaras = new Guna.UI2.WinForms.Guna2Button();
+            this.btnGeneralas = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnNyomtatas = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnBezaras = new DesktopApp.Vezerlok.KerekGomb();
             this.pdLapok = new System.Drawing.Printing.PrintDocument();
             this.ppdElonezet = new System.Windows.Forms.PrintPreviewDialog();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -292,9 +292,9 @@
         private System.Windows.Forms.Label lblInfo;
         private System.Windows.Forms.DataGridView dgvKodok;
         private System.Windows.Forms.Label lblFigyelmeztetes;
-        private Guna.UI2.WinForms.Guna2Button btnGeneralas;
-        private Guna.UI2.WinForms.Guna2Button btnNyomtatas;
-        private Guna.UI2.WinForms.Guna2Button btnBezaras;
+        private DesktopApp.Vezerlok.KerekGomb btnGeneralas;
+        private DesktopApp.Vezerlok.KerekGomb btnNyomtatas;
+        private DesktopApp.Vezerlok.KerekGomb btnBezaras;
         private System.Drawing.Printing.PrintDocument pdLapok;
         private System.Windows.Forms.PrintPreviewDialog ppdElonezet;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNev;

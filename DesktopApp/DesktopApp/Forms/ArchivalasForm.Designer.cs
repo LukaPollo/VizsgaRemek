@@ -32,12 +32,12 @@
             this.lblCim = new System.Windows.Forms.Label();
             this.lblDiak = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.rbVegzett = new Guna.UI2.WinForms.Guna2RadioButton();
-            this.rbElment = new Guna.UI2.WinForms.Guna2RadioButton();
+            this.rbVegzett = new DesktopApp.Vezerlok.KerekRadioButton();
+            this.rbElment = new DesktopApp.Vezerlok.KerekRadioButton();
             this.lblFigyelmeztetes = new System.Windows.Forms.Label();
             this.lblFiokInfo = new System.Windows.Forms.Label();
-            this.btnArchivalas = new Guna.UI2.WinForms.Guna2Button();
-            this.btnMegse = new Guna.UI2.WinForms.Guna2Button();
+            this.btnArchivalas = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
             this.SuspendLayout();
             // 
             // lblCim
@@ -211,11 +211,11 @@
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label lblDiak;
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2RadioButton rbVegzett;
-        private Guna.UI2.WinForms.Guna2RadioButton rbElment;
+        private DesktopApp.Vezerlok.KerekRadioButton rbVegzett;
+        private DesktopApp.Vezerlok.KerekRadioButton rbElment;
         private System.Windows.Forms.Label lblFigyelmeztetes;
         private System.Windows.Forms.Label lblFiokInfo;
-        private Guna.UI2.WinForms.Guna2Button btnArchivalas;
-        private Guna.UI2.WinForms.Guna2Button btnMegse;
+        private DesktopApp.Vezerlok.KerekGomb btnArchivalas;
+        private DesktopApp.Vezerlok.KerekGomb btnMegse;
     }
 }

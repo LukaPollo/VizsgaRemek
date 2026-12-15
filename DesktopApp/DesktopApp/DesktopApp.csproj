@@ -34,9 +34,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Guna.UI2, Version=2.0.5.1, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
-      <HintPath>..\packages\Guna.UI2.WinForms.2.0.5.1\lib\net48\Guna.UI2.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -175,6 +172,7 @@
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
     <Compile Include="Services\Segedek.cs" />
+    <Compile Include="Vezerlok.cs" />
     <EmbeddedResource Include="Forms\ArchivalasForm.resx">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
     </EmbeddedResource>

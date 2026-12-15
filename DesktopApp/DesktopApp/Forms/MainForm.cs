@@ -1,7 +1,7 @@
 ﻿using DesktopApp.Forms;
 using DesktopApp.Pages;
 using DesktopApp.Services;
-using Guna.UI2.WinForms;
+using DesktopApp.Vezerlok;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,8 +17,8 @@ namespace DesktopApp
 {
     public partial class MainForm : Form
     {
-        private Guna2Button aktivgomb;
-        private List<Guna2Button> menuGombok = new List<Guna2Button>();
+        private KerekGomb aktivgomb;
+        private List<KerekGomb> menuGombok = new List<KerekGomb>();
 
         public MainForm()
         {
@@ -36,7 +36,7 @@ namespace DesktopApp
             menuGombok.Add(btnDiakok);
             menuGombok.Add(btnAdmin);
 
-            foreach (Guna2Button gomb in menuGombok)
+            foreach (KerekGomb gomb in menuGombok)
             {
                 gomb.Click -= btniranyitopult_Click;
                 gomb.Click += btniranyitopult_Click;
@@ -54,10 +54,10 @@ namespace DesktopApp
 
         private void btniranyitopult_Click(object sender, EventArgs e)
         {
-            Megnyit((Guna2Button)sender);
+            Megnyit((KerekGomb)sender);
         }
 
-        private void Megnyit(Guna2Button gomb) 
+        private void Megnyit(KerekGomb gomb) 
         {
             if (gomb == aktivgomb) { return; }
 
@@ -93,7 +93,7 @@ namespace DesktopApp
             Kiemel(gomb);
         }
 
-        private void Kiemel(Guna2Button gomb)
+        private void Kiemel(KerekGomb gomb)
         {
             if (aktivgomb != null)  
             {

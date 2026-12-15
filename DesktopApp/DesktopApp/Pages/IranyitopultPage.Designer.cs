@@ -38,36 +38,35 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.pnlHataridok = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnlHataridok = new DesktopApp.Vezerlok.KerekPanel();
             this.dgvHataridok = new System.Windows.Forms.DataGridView();
             this.colKerelem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHatarido = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFizetett = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label3 = new System.Windows.Forms.Label();
-            this.pnlDiagram = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnlDiagram = new DesktopApp.Vezerlok.KerekPanel();
             this.chartBefizetesek = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Panel1 = new DesktopApp.Vezerlok.KerekPanel();
             this.lblMaiAlso = new System.Windows.Forms.Label();
             this.lblKerelemErtek = new System.Windows.Forms.Label();
             this.lblMaiCim = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Panel2 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel3 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel4 = new DesktopApp.Vezerlok.KerekPanel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Panel5 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel7 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel6 = new DesktopApp.Vezerlok.KerekPanel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnKontextus = new Guna.UI2.WinForms.Guna2Button();
-            this.btnFrissites = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(this.components);
+            this.btnKontextus = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnFrissites = new DesktopApp.Vezerlok.KerekGomb();
             this.tlpAlso = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlEsemenyek = new Guna.UI2.WinForms.Guna2Panel();
+            this.pnlEsemenyek = new DesktopApp.Vezerlok.KerekPanel();
             this.dgvEsemenyek = new System.Windows.Forms.DataGridView();
             this.colIdo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEsemeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -499,12 +498,6 @@
             this.btnFrissites.TabIndex = 3;
             this.btnFrissites.Text = "Frissítés";
             // 
-            // guna2BorderlessForm1
-            // 
-            this.guna2BorderlessForm1.ContainerControl = this;
-            this.guna2BorderlessForm1.DockIndicatorTransparencyValue = 0.6D;
-            this.guna2BorderlessForm1.TransparentWhileDrag = true;
-            // 
             // tlpAlso
             // 
             this.tlpAlso.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -783,26 +776,25 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel4;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel2;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel3;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel4;
         private System.Windows.Forms.Panel panel2;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel5;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel7;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel6;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel5;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel7;
+        private DesktopApp.Vezerlok.KerekPanel guna2Panel6;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
-        private Guna.UI2.WinForms.Guna2Button btnKontextus;
-        private Guna.UI2.WinForms.Guna2Button btnFrissites;
-        private Guna.UI2.WinForms.Guna2BorderlessForm guna2BorderlessForm1;
+        private DesktopApp.Vezerlok.KerekGomb btnKontextus;
+        private DesktopApp.Vezerlok.KerekGomb btnFrissites;
         private System.Windows.Forms.TableLayoutPanel tlpAlso;
-        private Guna.UI2.WinForms.Guna2Panel pnlEsemenyek;
-        private Guna.UI2.WinForms.Guna2Panel pnlHataridok;
+        private DesktopApp.Vezerlok.KerekPanel pnlEsemenyek;
+        private DesktopApp.Vezerlok.KerekPanel pnlHataridok;
         private System.Windows.Forms.Label label2;
-        private Guna.UI2.WinForms.Guna2Panel pnlDiagram;
+        private DesktopApp.Vezerlok.KerekPanel pnlDiagram;
         private System.Windows.Forms.DataGridView dgvEsemenyek;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;

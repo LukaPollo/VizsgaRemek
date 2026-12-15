@@ -32,17 +32,17 @@
             this.lblMeghivoCim = new System.Windows.Forms.Label();
             this.lblMeghivoAlcim = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtKod = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtKod = new DesktopApp.Vezerlok.KerekTextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtOm = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtOm = new DesktopApp.Vezerlok.KerekTextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txtJelszo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtJelszo = new DesktopApp.Vezerlok.KerekTextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtJelszo2 = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtJelszo2 = new DesktopApp.Vezerlok.KerekTextBox();
             this.lblJelszoTipp = new System.Windows.Forms.Label();
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnLetrehoz = new Guna.UI2.WinForms.Guna2Button();
-            this.chkMutat = new Guna.UI2.WinForms.Guna2CheckBox();
+            this.btnLetrehoz = new DesktopApp.Vezerlok.KerekGomb();
+            this.chkMutat = new DesktopApp.Vezerlok.KerekCheckBox();
             this.SuspendLayout();
             // 
             // lblMeghivoCim
@@ -288,16 +288,16 @@
         private System.Windows.Forms.Label lblMeghivoCim;
         private System.Windows.Forms.Label lblMeghivoAlcim;
         private System.Windows.Forms.Label label2;
-        private Guna.UI2.WinForms.Guna2TextBox txtKod;
+        private DesktopApp.Vezerlok.KerekTextBox txtKod;
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2TextBox txtOm;
+        private DesktopApp.Vezerlok.KerekTextBox txtOm;
         private System.Windows.Forms.Label label3;
-        private Guna.UI2.WinForms.Guna2TextBox txtJelszo;
+        private DesktopApp.Vezerlok.KerekTextBox txtJelszo;
         private System.Windows.Forms.Label label4;
-        private Guna.UI2.WinForms.Guna2TextBox txtJelszo2;
+        private DesktopApp.Vezerlok.KerekTextBox txtJelszo2;
         private System.Windows.Forms.Label lblJelszoTipp;
         private System.Windows.Forms.Label lblHiba;
-        private Guna.UI2.WinForms.Guna2Button btnLetrehoz;
-        private Guna.UI2.WinForms.Guna2CheckBox chkMutat;
+        private DesktopApp.Vezerlok.KerekGomb btnLetrehoz;
+        private DesktopApp.Vezerlok.KerekCheckBox chkMutat;
     }
 }

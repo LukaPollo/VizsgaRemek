@@ -30,17 +30,17 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OsztalyForm));
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnMentes = new Guna.UI2.WinForms.Guna2Button();
-            this.btnMegse = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMentes = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtNev = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtNev = new DesktopApp.Vezerlok.KerekTextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lblCim = new System.Windows.Forms.Label();
-            this.cmbEvfolyam = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.cmbOfo = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbEvfolyam = new DesktopApp.Vezerlok.KerekComboBox();
+            this.cmbOfo = new DesktopApp.Vezerlok.KerekComboBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.cmbHelyettes = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbHelyettes = new DesktopApp.Vezerlok.KerekComboBox();
             this.SuspendLayout();
             // 
             // lblHiba
@@ -256,16 +256,16 @@
         #endregion
 
         private System.Windows.Forms.Label lblHiba;
-        private Guna.UI2.WinForms.Guna2Button btnMentes;
-        private Guna.UI2.WinForms.Guna2Button btnMegse;
+        private DesktopApp.Vezerlok.KerekGomb btnMentes;
+        private DesktopApp.Vezerlok.KerekGomb btnMegse;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private Guna.UI2.WinForms.Guna2TextBox txtNev;
+        private DesktopApp.Vezerlok.KerekTextBox txtNev;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblCim;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbEvfolyam;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbOfo;
+        private DesktopApp.Vezerlok.KerekComboBox cmbEvfolyam;
+        private DesktopApp.Vezerlok.KerekComboBox cmbOfo;
         private System.Windows.Forms.Label label4;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbHelyettes;
+        private DesktopApp.Vezerlok.KerekComboBox cmbHelyettes;
     }
 }

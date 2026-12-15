@@ -31,15 +31,15 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DiakForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtNev = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtNev = new DesktopApp.Vezerlok.KerekTextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtOm = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtOm = new DesktopApp.Vezerlok.KerekTextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.cmbOsztaly = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbOsztaly = new DesktopApp.Vezerlok.KerekComboBox();
             this.lblKod = new System.Windows.Forms.Label();
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnMegse = new Guna.UI2.WinForms.Guna2Button();
-            this.btnMentes = new Guna.UI2.WinForms.Guna2Button();
+            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMentes = new DesktopApp.Vezerlok.KerekGomb();
             this.SuspendLayout();
             // 
             // lblCim
@@ -239,14 +239,14 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2TextBox txtNev;
+        private DesktopApp.Vezerlok.KerekTextBox txtNev;
         private System.Windows.Forms.Label label2;
-        private Guna.UI2.WinForms.Guna2TextBox txtOm;
+        private DesktopApp.Vezerlok.KerekTextBox txtOm;
         private System.Windows.Forms.Label label3;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbOsztaly;
+        private DesktopApp.Vezerlok.KerekComboBox cmbOsztaly;
         private System.Windows.Forms.Label lblKod;
         private System.Windows.Forms.Label lblHiba;
-        private Guna.UI2.WinForms.Guna2Button btnMegse;
-        private Guna.UI2.WinForms.Guna2Button btnMentes;
+        private DesktopApp.Vezerlok.KerekGomb btnMegse;
+        private DesktopApp.Vezerlok.KerekGomb btnMentes;
     }
 }
