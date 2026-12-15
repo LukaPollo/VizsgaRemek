@@ -119,7 +119,8 @@ namespace DesktopApp.Forms
                     e.Graphics.DrawString("Meghívókód:", kicsi, Brushes.Gray, x + 12, y + 60);
                     e.Graphics.DrawString(m.Meghivo, kodBetu, Brushes.Black, x + 12, y + 74);
                     e.Graphics.DrawString("Iskola kódja: " + Munkamenet.Intezmeny.Code + "   ·   Érvényes: " + m.Ervenyes, kicsi, Brushes.Black, x + 12, y + 112);
-                    e.Graphics.DrawString("Nyisd meg: " + AppCim + ", és válaszd a „Van kódom” gombot.", kicsi, Brushes.Black, x + 12, y + 130);
+                    RectangleF szovegHelye = new RectangleF(x + 12, y + 130, szel - 24, mag - 136);
+                    e.Graphics.DrawString("Nyisd meg: " + AppCim + ", és válaszd a „Van kódom” gombot.", kicsi, Brushes.Black, szovegHelye);
 
                     kovetkezoLap++;
                 }

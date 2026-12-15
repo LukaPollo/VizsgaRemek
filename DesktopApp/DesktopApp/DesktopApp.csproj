@@ -64,6 +64,7 @@
     <Compile Include="DTO\Diak.cs" />
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
+    <Compile Include="DTO\MeghivoSor.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="DTO\Tanar.cs" />
@@ -84,6 +85,12 @@
     </Compile>
     <Compile Include="Forms\DiakForm.Designer.cs">
       <DependentUpon>DiakForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FiokGeneralasForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FiokGeneralasForm.Designer.cs">
+      <DependentUpon>FiokGeneralasForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\JelszoForm.cs">
       <SubType>Form</SubType>
@@ -169,6 +176,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DiakForm.resx">
       <DependentUpon>DiakForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FiokGeneralasForm.resx">
+      <DependentUpon>FiokGeneralasForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\JelszoForm.resx">
       <DependentUpon>JelszoForm.cs</DependentUpon>

@@ -30,11 +30,11 @@
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FiokGeneralasForm));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FiokGeneralasForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.lblInfo = new System.Windows.Forms.Label();
             this.dgvKodok = new System.Windows.Forms.DataGridView();
@@ -42,12 +42,12 @@
             this.btnGeneralas = new Guna.UI2.WinForms.Guna2Button();
             this.btnNyomtatas = new Guna.UI2.WinForms.Guna2Button();
             this.btnBezaras = new Guna.UI2.WinForms.Guna2Button();
+            this.pdLapok = new System.Drawing.Printing.PrintDocument();
+            this.ppdElonezet = new System.Windows.Forms.PrintPreviewDialog();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colKod = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMeghivo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colErvenyes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pdLapok = new System.Drawing.Printing.PrintDocument();
-            this.ppdElonezet = new System.Windows.Forms.PrintPreviewDialog();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKodok)).BeginInit();
             this.SuspendLayout();
             // 
@@ -162,10 +162,10 @@
             this.btnNyomtatas.BorderRadius = 8;
             this.btnNyomtatas.BorderThickness = 1;
             this.btnNyomtatas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNyomtatas.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnNyomtatas.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.btnNyomtatas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNyomtatas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNyomtatas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnNyomtatas.DisabledState.FillColor = System.Drawing.Color.White;
+            this.btnNyomtatas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
             this.btnNyomtatas.Enabled = false;
             this.btnNyomtatas.FillColor = System.Drawing.Color.White;
             this.btnNyomtatas.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -201,6 +201,23 @@
             this.btnBezaras.TabIndex = 27;
             this.btnBezaras.Text = "Bezárás";
             // 
+            // pdLapok
+            // 
+            this.pdLapok.DocumentName = "Belépési lapok";
+            this.pdLapok.BeginPrint += new System.Drawing.Printing.PrintEventHandler(this.pdLapok_BeginPrint);
+            this.pdLapok.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.pdLapok_PrintPage);
+            // 
+            // ppdElonezet
+            // 
+            this.ppdElonezet.AutoScrollMargin = new System.Drawing.Size(0, 0);
+            this.ppdElonezet.AutoScrollMinSize = new System.Drawing.Size(0, 0);
+            this.ppdElonezet.ClientSize = new System.Drawing.Size(400, 300);
+            this.ppdElonezet.Document = this.pdLapok;
+            this.ppdElonezet.Enabled = true;
+            this.ppdElonezet.Icon = ((System.Drawing.Icon)(resources.GetObject("ppdElonezet.Icon")));
+            this.ppdElonezet.Name = "ppdElonezet";
+            this.ppdElonezet.Visible = false;
+            // 
             // colNev
             // 
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -221,7 +238,7 @@
             // 
             // colMeghivo
             // 
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.colMeghivo.DefaultCellStyle = dataGridViewCellStyle4;
             this.colMeghivo.FillWeight = 110F;
@@ -231,28 +248,11 @@
             // 
             // colErvenyes
             // 
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             this.colErvenyes.DefaultCellStyle = dataGridViewCellStyle5;
             this.colErvenyes.HeaderText = "Érvényes eddig";
             this.colErvenyes.Name = "colErvenyes";
             this.colErvenyes.ReadOnly = true;
-            // 
-            // pdLapok
-            // 
-            this.pdLapok.DocumentName = "Belépési lapok";
-            this.pdLapok.BeginPrint += new System.Drawing.Printing.PrintEventHandler(this.pdLapok_BeginPrint);
-            this.pdLapok.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.pdLapok_PrintPage);
-            // 
-            // ppdElonezet
-            // 
-            this.ppdElonezet.AutoScrollMargin = new System.Drawing.Size(0, 0);
-            this.ppdElonezet.AutoScrollMinSize = new System.Drawing.Size(0, 0);
-            this.ppdElonezet.ClientSize = new System.Drawing.Size(400, 300);
-            this.ppdElonezet.Document = this.pdLapok;
-            this.ppdElonezet.Enabled = true;
-            this.ppdElonezet.Icon = ((System.Drawing.Icon)(resources.GetObject("ppdElonezet.Icon")));
-            this.ppdElonezet.Name = "ppdElonezet";
-            this.ppdElonezet.Visible = false;
             // 
             // FiokGeneralasForm
             // 
@@ -295,11 +295,11 @@
         private Guna.UI2.WinForms.Guna2Button btnGeneralas;
         private Guna.UI2.WinForms.Guna2Button btnNyomtatas;
         private Guna.UI2.WinForms.Guna2Button btnBezaras;
+        private System.Drawing.Printing.PrintDocument pdLapok;
+        private System.Windows.Forms.PrintPreviewDialog ppdElonezet;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNev;
         private System.Windows.Forms.DataGridViewTextBoxColumn colKod;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMeghivo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colErvenyes;
-        private System.Drawing.Printing.PrintDocument pdLapok;
-        private System.Windows.Forms.PrintPreviewDialog ppdElonezet;
     }
 }

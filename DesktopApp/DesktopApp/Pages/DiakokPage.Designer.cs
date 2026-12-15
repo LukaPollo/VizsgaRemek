@@ -95,9 +95,9 @@
             this.flpJobbFelso.Controls.Add(this.btnFiokok);
             this.flpJobbFelso.Controls.Add(this.btnCsvImport);
             this.flpJobbFelso.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpJobbFelso.Location = new System.Drawing.Point(1037, 20);
+            this.flpJobbFelso.Location = new System.Drawing.Point(997, 20);
             this.flpJobbFelso.Name = "flpJobbFelso";
-            this.flpJobbFelso.Size = new System.Drawing.Size(356, 34);
+            this.flpJobbFelso.Size = new System.Drawing.Size(396, 34);
             this.flpJobbFelso.TabIndex = 2;
             this.flpJobbFelso.WrapContents = false;
             // 
@@ -115,7 +115,7 @@
             this.btnTanevvaltas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTanevvaltas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
             this.btnTanevvaltas.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnTanevvaltas.Location = new System.Drawing.Point(236, 0);
+            this.btnTanevvaltas.Location = new System.Drawing.Point(276, 0);
             this.btnTanevvaltas.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnTanevvaltas.Name = "btnTanevvaltas";
             this.btnTanevvaltas.Size = new System.Drawing.Size(120, 34);
@@ -128,10 +128,10 @@
             this.btnFiokok.BorderRadius = 8;
             this.btnFiokok.BorderThickness = 1;
             this.btnFiokok.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnFiokok.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnFiokok.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.btnFiokok.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFiokok.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFiokok.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnFiokok.DisabledState.FillColor = System.Drawing.Color.White;
+            this.btnFiokok.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
             this.btnFiokok.Enabled = false;
             this.btnFiokok.FillColor = System.Drawing.Color.White;
             this.btnFiokok.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -140,7 +140,7 @@
             this.btnFiokok.Location = new System.Drawing.Point(118, 0);
             this.btnFiokok.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnFiokok.Name = "btnFiokok";
-            this.btnFiokok.Size = new System.Drawing.Size(110, 34);
+            this.btnFiokok.Size = new System.Drawing.Size(150, 34);
             this.btnFiokok.TabIndex = 3;
             this.btnFiokok.Text = "Fiókok generálása";
             this.btnFiokok.Click += new System.EventHandler(this.btnFiokok_Click);
