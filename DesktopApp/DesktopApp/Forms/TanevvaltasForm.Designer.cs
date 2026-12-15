@@ -125,7 +125,6 @@
             // 
             // chkUj9
             // 
-            this.chkUj9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkUj9.AutoSize = true;
             this.chkUj9.Checked = true;
             this.chkUj9.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));

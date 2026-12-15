@@ -43,11 +43,13 @@ namespace DesktopApp.Pages
         {
             int kijeloltOsztalyId = KijeloltOsztalyId();
             lblDarab.Text = "Betöltés…";
+            string tanev;
 
             try
             {
                 osztalyok = await ApiKliens.OsztalyokLekerese();
                 diakok = await ApiKliens.DiakokLekerese();
+                tanev = await ApiKliens.AktivTanev();
             }
             catch (Exception ex)
             {
@@ -62,6 +64,7 @@ namespace DesktopApp.Pages
             }
 
             FaFelepitese();
+            lblOsztalyokCim.Text = "Osztályok · " + tanev;
 
             foreach (TreeNode evfolyam in tvOsztalyok.Nodes)
             {
