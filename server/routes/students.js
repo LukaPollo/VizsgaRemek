@@ -42,6 +42,14 @@ async function szabadKod() {
     return kod;
 }
 
+function osztalyNevEgyseges(nev) {
+    let n = (nev || '').replace(/\s/g, '').toUpperCase();
+    if (/^(\d{1,2}\/)?\d{1,2}[A-Z]{1,3}$/.test(n)) {
+        n = n.replace(/(\d)([A-Z])/, '$1.$2');
+    }
+    return n;
+}
+
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [diakok] = await pool.query(`SELECT s.id, s.name AS nev, IFNULL(s.class_id, 0) AS osztalyId, IFNULL(c.name, '–') AS osztaly, s.public_code AS kod, s.om_id AS omAzonosito, u.email, s.status AS statusz, IF(s.user_id IS NULL, 'nincs', IF(u.active, 'aktiv', 'letiltva')) AS fiok, 0 AS hatralek FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN users u ON u.id = s.user_id WHERE s.institution_id = ? ORDER BY s.name`, [req.user.institutionId]);
@@ -200,7 +208,7 @@ router.post('/import', bejelentkezve, csakAdmin, async (req, res) => {
         for (const s of sorok) {
             const nev = (s.nev || '').trim();
             const om = (s.omAzonosito || '').trim();
-            const osztalyNev = (s.osztaly || '').trim().toUpperCase();
+            const osztalyNev = osztalyNevEgyseges(s.osztaly);
             s.osztalyId = 0;
 
             const hiba = adatokEllenorzese(nev, om);
@@ -209,7 +217,7 @@ router.post('/import', bejelentkezve, csakAdmin, async (req, res) => {
                 continue;
             }
 
-            const osztaly = osztalyok.find(o => o.name.toUpperCase() === osztalyNev);
+            const osztaly = osztalyok.find(o => osztalyNevEgyseges(o.name) === osztalyNev);
             if (!osztaly) {
                 s.eredmeny = 'Nincs ilyen osztály: ' + (osztalyNev || '(üres)');
                 continue;
