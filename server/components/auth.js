@@ -185,6 +185,55 @@ router.post('/reset-password', jelszoKorlat, async (req, res) => {
     }
 });
 
+// ezt a diak app fogja hivni
+router.post('/redeem-invite', jelszoKorlat, async (req, res) => {
+    const { institutionCode, code, email, password } = req.body;
+
+    if (!institutionCode || !code || !email || !password) {
+        return res.status(400).json({ error: 'Minden mezőt ki kell tölteni.' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return res.status(400).json({ error: 'Adj meg egy érvényes e-mail címet.' });
+    }
+    if (password.length < 8) {
+        return res.status(400).json({ error: 'A jelszó legalább 8 karakter legyen.' });
+    }
+
+    const tisztaKod = code.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const HIBAS = 'Hibás vagy lejárt kód.';
+
+    try {
+        const [sorok] = await pool.query(`SELECT inv.id, inv.institution_id, inv.used_at, inv.expires_at < NOW() AS lejart, s.id AS diak_id, s.name, s.user_id, s.status FROM invitations inv JOIN institutions i ON i.id = inv.institution_id JOIN students s ON s.id = inv.student_id WHERE i.code = ? AND i.status = 'active' AND inv.role = 'student' AND inv.code_hash = ?`, [institutionCode, hash(tisztaKod)]);
+        if (sorok.length === 0) {
+            return res.status(400).json({ error: HIBAS });
+        }
+
+        const m = sorok[0];
+        if (m.used_at !== null || m.lejart) {
+            return res.status(400).json({ error: HIBAS });
+        }
+        if (m.user_id !== null || m.status !== 'active') {
+            return res.status(400).json({ error: 'Ehhez a diákhoz már nem lehet fiókot létrehozni.' });
+        }
+
+        const [foglalt] = await pool.query('SELECT id FROM users WHERE institution_id = ? AND email = ?', [m.institution_id, email.trim()]);
+        if (foglalt.length > 0) {
+            return res.status(409).json({ error: 'Ezzel az e-mail címmel már van fiók az iskolában.' });
+        }
+
+        const jelszoHash = await bcrypt.hash(password, 12);
+        const [uj] = await pool.query(`INSERT INTO users (institution_id, name, email, password_hash, role, must_change_password) VALUES (?, ?, ?, ?, 'student', FALSE)`, [m.institution_id, m.name, email.trim(), jelszoHash]);
+
+        await pool.query('UPDATE students SET user_id = ? WHERE id = ?', [uj.insertId, m.diak_id]);
+        await pool.query('UPDATE invitations SET used_at = NOW(), email = ? WHERE id = ?', [email.trim(), m.id]);
+
+        res.json({ message: 'A fiókod elkészült. Most már beléphetsz.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 // web apphoz a "Maradjak bejelentkezve" funkciohoz
 router.get('/me', bejelentkezve, async (req, res) => {
     try {

@@ -243,5 +243,10 @@ namespace DesktopApp.Services
             string json = await Delete("students/" + id);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<MeghivoSor>> MeghivokGeneralasa(int osztalyId)
+        {
+            string json = await Post("students/invitations", new { osztalyId = osztalyId });
+            return JsonConvert.DeserializeObject<List<MeghivoSor>>(json);
+        }
     }
 }

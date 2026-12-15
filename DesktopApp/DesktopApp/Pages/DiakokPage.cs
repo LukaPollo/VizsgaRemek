@@ -113,6 +113,7 @@ namespace DesktopApp.Pages
         {
             tvOsztalyok.Invalidate();
             btnUjDiak.Enabled = e.Node.Level == 1;
+            btnFiokok.Enabled = e.Node.Level == 1;
             TablaFrissitese();
 
             if (e.Node.Level != 1)
@@ -566,6 +567,21 @@ namespace DesktopApp.Pages
                 {
                     await AdatokBetoltese();
                 }
+            }
+        }
+        private void btnFiokok_Click(object sender, EventArgs e)
+        {
+            if (tvOsztalyok.SelectedNode == null || tvOsztalyok.SelectedNode.Level != 1)
+            {
+                return;
+            }
+
+            Osztaly o = (Osztaly)tvOsztalyok.SelectedNode.Tag;
+            List<Diak> fiokNelkul = diakok.FindAll(d => d.OsztalyId == o.Id && d.Aktiv && d.Fiok == "nincs");
+
+            using (FiokGeneralasForm form = new FiokGeneralasForm(o, fiokNelkul))
+            {
+                form.ShowDialog(this);
             }
         }
     }

@@ -38,6 +38,7 @@
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnTanevvaltas = new Guna.UI2.WinForms.Guna2Button();
+            this.btnFiokok = new Guna.UI2.WinForms.Guna2Button();
             this.btnCsvImport = new Guna.UI2.WinForms.Guna2Button();
             this.tlpFo = new System.Windows.Forms.TableLayoutPanel();
             this.pnlOsztalyok = new Guna.UI2.WinForms.Guna2Panel();
@@ -91,11 +92,12 @@
             this.flpJobbFelso.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.flpJobbFelso.AutoSize = true;
             this.flpJobbFelso.Controls.Add(this.btnTanevvaltas);
+            this.flpJobbFelso.Controls.Add(this.btnFiokok);
             this.flpJobbFelso.Controls.Add(this.btnCsvImport);
             this.flpJobbFelso.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpJobbFelso.Location = new System.Drawing.Point(1155, 20);
+            this.flpJobbFelso.Location = new System.Drawing.Point(1037, 20);
             this.flpJobbFelso.Name = "flpJobbFelso";
-            this.flpJobbFelso.Size = new System.Drawing.Size(238, 34);
+            this.flpJobbFelso.Size = new System.Drawing.Size(356, 34);
             this.flpJobbFelso.TabIndex = 2;
             this.flpJobbFelso.WrapContents = false;
             // 
@@ -113,12 +115,35 @@
             this.btnTanevvaltas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTanevvaltas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
             this.btnTanevvaltas.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnTanevvaltas.Location = new System.Drawing.Point(118, 0);
+            this.btnTanevvaltas.Location = new System.Drawing.Point(236, 0);
             this.btnTanevvaltas.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.btnTanevvaltas.Name = "btnTanevvaltas";
             this.btnTanevvaltas.Size = new System.Drawing.Size(120, 34);
             this.btnTanevvaltas.TabIndex = 0;
             this.btnTanevvaltas.Text = "Tanévváltás…";
+            // 
+            // btnFiokok
+            // 
+            this.btnFiokok.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
+            this.btnFiokok.BorderRadius = 8;
+            this.btnFiokok.BorderThickness = 1;
+            this.btnFiokok.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnFiokok.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnFiokok.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnFiokok.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnFiokok.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnFiokok.Enabled = false;
+            this.btnFiokok.FillColor = System.Drawing.Color.White;
+            this.btnFiokok.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnFiokok.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnFiokok.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnFiokok.Location = new System.Drawing.Point(118, 0);
+            this.btnFiokok.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnFiokok.Name = "btnFiokok";
+            this.btnFiokok.Size = new System.Drawing.Size(110, 34);
+            this.btnFiokok.TabIndex = 3;
+            this.btnFiokok.Text = "Fiókok generálása";
+            this.btnFiokok.Click += new System.EventHandler(this.btnFiokok_Click);
             // 
             // btnCsvImport
             // 
@@ -475,45 +500,45 @@
             this.cmsDiak.RenderStyle.SelectionForeColor = System.Drawing.Color.White;
             this.cmsDiak.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
             this.cmsDiak.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.cmsDiak.Size = new System.Drawing.Size(181, 148);
+            this.cmsDiak.Size = new System.Drawing.Size(153, 126);
             // 
             // tsmiSzerkesztes
             // 
             this.tsmiSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.tsmiSzerkesztes.Name = "tsmiSzerkesztes";
-            this.tsmiSzerkesztes.Size = new System.Drawing.Size(180, 22);
+            this.tsmiSzerkesztes.Size = new System.Drawing.Size(152, 22);
             this.tsmiSzerkesztes.Text = "Szerkesztés…";
             this.tsmiSzerkesztes.Click += new System.EventHandler(this.tsmiSzerkesztes_Click);
             // 
             // tssFiok
             // 
             this.tssFiok.Name = "tssFiok";
-            this.tssFiok.Size = new System.Drawing.Size(177, 6);
+            this.tssFiok.Size = new System.Drawing.Size(149, 6);
             // 
             // tsmiUjJelszo
             // 
             this.tsmiUjJelszo.Name = "tsmiUjJelszo";
-            this.tsmiUjJelszo.Size = new System.Drawing.Size(180, 22);
+            this.tsmiUjJelszo.Size = new System.Drawing.Size(152, 22);
             this.tsmiUjJelszo.Text = "Új jelszó…";
             this.tsmiUjJelszo.Click += new System.EventHandler(this.tsmiUjJelszo_Click);
             // 
             // tsmiFiok
             // 
             this.tsmiFiok.Name = "tsmiFiok";
-            this.tsmiFiok.Size = new System.Drawing.Size(180, 22);
+            this.tsmiFiok.Size = new System.Drawing.Size(152, 22);
             this.tsmiFiok.Text = "Fiók letiltása";
             this.tsmiFiok.Click += new System.EventHandler(this.tsmiFiok_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(149, 6);
             // 
             // tsmiArchivalas
             // 
             this.tsmiArchivalas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.tsmiArchivalas.Name = "tsmiArchivalas";
-            this.tsmiArchivalas.Size = new System.Drawing.Size(180, 22);
+            this.tsmiArchivalas.Size = new System.Drawing.Size(152, 22);
             this.tsmiArchivalas.Text = "Archiválás…";
             this.tsmiArchivalas.Click += new System.EventHandler(this.tsmiArchivalas_Click);
             // 
@@ -521,7 +546,7 @@
             // 
             this.tsmiTorles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.tsmiTorles.Name = "tsmiTorles";
-            this.tsmiTorles.Size = new System.Drawing.Size(180, 22);
+            this.tsmiTorles.Size = new System.Drawing.Size(152, 22);
             this.tsmiTorles.Text = "Törlés...";
             this.tsmiTorles.Click += new System.EventHandler(this.tsmiTorles_Click);
             // 
@@ -605,5 +630,6 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiUjJelszo;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem tsmiTorles;
+        private Guna.UI2.WinForms.Guna2Button btnFiokok;
     }
 }

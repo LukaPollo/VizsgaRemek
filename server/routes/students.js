@@ -3,7 +3,7 @@ import pool from '../src/db.js';
 import bcrypt from 'bcryptjs';
 import { bejelentkezve } from '../middleware/authmiddleware.js';
 import { csakAdmin } from '../middleware/adminmiddleware.js';
-import { diakKod, qrToken, ideiglenesJelszo } from '../components/kodok.js';
+import { diakKod, qrToken, ideiglenesJelszo, hash } from '../components/kodok.js';
 
 const router = express.Router();
 
@@ -270,6 +270,44 @@ router.delete('/:id', bejelentkezve, csakAdmin, async (req, res) => {
         if (err.code === 'ER_ROW_IS_REFERENCED_2') {
             return res.status(409).json({ error: 'A diákhoz már tartoznak adatok (pl. rendelés vagy befizetés), ezért nem törölhető. Archiváld helyette.' });
         }
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/invitations', bejelentkezve, csakAdmin, async (req, res) => {
+    const { osztalyId } = req.body;
+
+    try {
+        if (!(await osztalyLetezik(osztalyId, req.user.institutionId))) {
+            return res.status(400).json({ error: 'A kiválasztott osztály nem található.' });
+        }
+
+        const [diakok] = await pool.query(`SELECT id, name, public_code FROM students WHERE institution_id = ? AND class_id = ? AND status = 'active' AND user_id IS NULL ORDER BY name`, [req.user.institutionId, osztalyId]);
+        if (diakok.length === 0) {
+            return res.status(400).json({ error: 'Ebben az osztályban mindenkinek van már app fiókja.' });
+        }
+
+        const [datum] = await pool.query(`SELECT DATE_FORMAT(NOW() + INTERVAL 14 DAY, '%Y. %m. %d.') AS ervenyes`);
+        const ervenyes = datum[0].ervenyes;
+        const eredmeny = [];
+
+        for (const d of diakok) {
+            await pool.query('UPDATE invitations SET expires_at = NOW() WHERE student_id = ? AND used_at IS NULL AND expires_at > NOW()', [d.id]);
+
+            const kod = diakKod();
+            await pool.query(`INSERT INTO invitations (institution_id, email, role, student_id, code_hash, invited_by, expires_at) VALUES (?, NULL, 'student', ?, ?, ?, NOW() + INTERVAL 14 DAY)`, [req.user.institutionId, d.id, hash(kod), req.user.userId]);
+
+            eredmeny.push({
+                nev: d.name,
+                kod: d.public_code,
+                meghivo: kod.substring(0, 4) + '-' + kod.substring(4),
+                ervenyes: ervenyes
+            });
+        }
+
+        res.json(eredmeny);
+    } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
     }
