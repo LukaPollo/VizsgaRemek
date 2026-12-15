@@ -9,6 +9,7 @@ import authRouter from '../components/auth.js';
 import classesRouter from '../routes/classes.js';
 import studentsRouter from '../routes/students.js';
 import teachers from '../routes/teachers.js';
+import schoolYears from '../routes/schoolYears.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -28,6 +29,7 @@ app.use(API + '/auth', authRouter);
 app.use(API + '/classes', classesRouter);
 app.use(API + '/students', studentsRouter);
 app.use(API + '/teachers', teachers);
+app.use(API + '/school-years', schoolYears);
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {

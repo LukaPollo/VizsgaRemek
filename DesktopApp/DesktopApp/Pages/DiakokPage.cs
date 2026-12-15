@@ -584,5 +584,21 @@ namespace DesktopApp.Pages
                 form.ShowDialog(this);
             }
         }
+        private async void btnTanevvaltas_Click(object sender, EventArgs e)
+        {
+            if (osztalyok.Count == 0)
+            {
+                MessageBox.Show("Az aktív tanévben még nincs osztály.", "Tanévváltás", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (TanevvaltasForm form = new TanevvaltasForm(osztalyok, diakok))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await AdatokBetoltese();
+                }
+            }
+        }
     }
 }

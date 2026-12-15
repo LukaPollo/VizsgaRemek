@@ -66,6 +66,7 @@
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\MeghivoSor.cs" />
     <Compile Include="DTO\Osztaly.cs" />
+    <Compile Include="DTO\OsztalyLeptetes.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="DTO\Tanar.cs" />
     <Compile Include="Forms\ArchivalasForm.cs">
@@ -121,6 +122,12 @@
     </Compile>
     <Compile Include="Forms\OsztalyForm.Designer.cs">
       <DependentUpon>OsztalyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TanevvaltasForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TanevvaltasForm.Designer.cs">
+      <DependentUpon>TanevvaltasForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\UjJelszoForm.cs">
       <SubType>Form</SubType>
@@ -197,6 +204,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\TanevvaltasForm.resx">
+      <DependentUpon>TanevvaltasForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\UjJelszoForm.resx">
       <DependentUpon>UjJelszoForm.cs</DependentUpon>

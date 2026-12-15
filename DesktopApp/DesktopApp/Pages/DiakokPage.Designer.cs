@@ -121,6 +121,7 @@
             this.btnTanevvaltas.Size = new System.Drawing.Size(120, 34);
             this.btnTanevvaltas.TabIndex = 0;
             this.btnTanevvaltas.Text = "Tanévváltás…";
+            this.btnTanevvaltas.Click += new System.EventHandler(this.btnTanevvaltas_Click);
             // 
             // btnFiokok
             // 

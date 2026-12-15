@@ -248,5 +248,15 @@ namespace DesktopApp.Services
             string json = await Post("students/invitations", new { osztalyId = osztalyId });
             return JsonConvert.DeserializeObject<List<MeghivoSor>>(json);
         }
+        public static async Task<string> AktivTanev()
+        {
+            string json = await Get("school-years/active");
+            return JObject.Parse(json)["cim"].ToString();
+        }
+
+        public static async Task TanevValtas(List<OsztalyLeptetes> osztalyok, List<string> uj9, bool ofok)
+        {
+            await Post("school-years/rollover", new { osztalyok = osztalyok, uj9 = uj9, ofok = ofok });
+        }
     }
 }
