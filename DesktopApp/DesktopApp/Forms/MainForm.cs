@@ -1,7 +1,6 @@
 ﻿using DesktopApp.Forms;
 using DesktopApp.Pages;
 using DesktopApp.Services;
-using DesktopApp.Vezerlok;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,8 +16,8 @@ namespace DesktopApp
 {
     public partial class MainForm : Form
     {
-        private KerekGomb aktivgomb;
-        private List<KerekGomb> menuGombok = new List<KerekGomb>();
+        private Button aktivgomb;
+        private List<Button> menuGombok = new List<Button>();
 
         public MainForm()
         {
@@ -28,6 +27,13 @@ namespace DesktopApp
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(guna2Panel1, 8);
+            Segedek.Lekerekit(btnKilepes, 6);
+            Segedek.Lekerekit(guna2Button1, 6);
+            Segedek.Lekerekit(guna2Button8, 6);
+            Segedek.Lekerekit(guna2Button9, 6);
+            Segedek.Kor(btnMonogram);
+
             menuGombok.Add(btniranyitopult);
             menuGombok.Add(btnKerelmek);
             menuGombok.Add(btnPenztar);
@@ -36,10 +42,11 @@ namespace DesktopApp
             menuGombok.Add(btnDiakok);
             menuGombok.Add(btnAdmin);
 
-            foreach (KerekGomb gomb in menuGombok)
+            foreach (Button gomb in menuGombok)
             {
                 gomb.Click -= btniranyitopult_Click;
                 gomb.Click += btniranyitopult_Click;
+                Segedek.Lekerekit(gomb, 8);
             }
 
             lblschool.Text = Munkamenet.Intezmeny.ShortName;
@@ -54,10 +61,10 @@ namespace DesktopApp
 
         private void btniranyitopult_Click(object sender, EventArgs e)
         {
-            Megnyit((KerekGomb)sender);
+            Megnyit((Button)sender);
         }
 
-        private void Megnyit(KerekGomb gomb) 
+        private void Megnyit(Button gomb) 
         {
             if (gomb == aktivgomb) { return; }
 
@@ -93,19 +100,19 @@ namespace DesktopApp
             Kiemel(gomb);
         }
 
-        private void Kiemel(KerekGomb gomb)
+        private void Kiemel(Button gomb)
         {
             if (aktivgomb != null)  
             {
-                aktivgomb.FillColor = Color.FromArgb(27, 35, 56);
+                aktivgomb.BackColor = Color.FromArgb(27, 35, 56);
                 aktivgomb.ForeColor = Color.FromArgb(201, 211, 238);
-                aktivgomb.HoverState.FillColor = Color.FromArgb(38, 49, 79);
+                aktivgomb.FlatAppearance.MouseOverBackColor = Color.FromArgb(38, 49, 79);
                 aktivgomb.Font = new Font("Segoe UI", 9.75f, FontStyle.Regular);
             }
 
-            gomb.FillColor = Color.FromArgb(100, 149, 245);
+            gomb.BackColor = Color.FromArgb(100, 149, 245);
             gomb.ForeColor = Color.White;
-            gomb.HoverState.FillColor = Color.FromArgb(100, 149, 245);
+            gomb.FlatAppearance.MouseOverBackColor = Color.FromArgb(100, 149, 245);
             gomb.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
             aktivgomb = gomb;
 

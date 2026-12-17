@@ -32,17 +32,17 @@
             this.lblMeghivoCim = new System.Windows.Forms.Label();
             this.lblMeghivoAlcim = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtKod = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtKod = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtOm = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtOm = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txtJelszo = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtJelszo = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtJelszo2 = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtJelszo2 = new System.Windows.Forms.TextBox();
             this.lblJelszoTipp = new System.Windows.Forms.Label();
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnLetrehoz = new DesktopApp.Vezerlok.KerekGomb();
-            this.chkMutat = new DesktopApp.Vezerlok.KerekCheckBox();
+            this.btnLetrehoz = new System.Windows.Forms.Button();
+            this.chkMutat = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // lblMeghivoCim
@@ -77,23 +77,13 @@
             // 
             // txtKod
             // 
-            this.txtKod.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtKod.BorderRadius = 8;
             this.txtKod.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtKod.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtKod.DefaultText = "";
-            this.txtKod.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtKod.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtKod.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtKod.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtKod.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtKod.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtKod.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtKod.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtKod.Location = new System.Drawing.Point(24, 118);
             this.txtKod.MaxLength = 8;
             this.txtKod.Name = "txtKod";
-            this.txtKod.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtKod.PlaceholderText = "pl. 048213";
             this.txtKod.SelectedText = "";
             this.txtKod.Size = new System.Drawing.Size(476, 36);
             this.txtKod.TabIndex = 27;
@@ -110,22 +100,12 @@
             // 
             // txtOm
             // 
-            this.txtOm.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtOm.BorderRadius = 8;
             this.txtOm.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtOm.DefaultText = "";
-            this.txtOm.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtOm.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtOm.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtOm.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtOm.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtOm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOm.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtOm.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtOm.Location = new System.Drawing.Point(24, 182);
             this.txtOm.MaxLength = 6;
             this.txtOm.Name = "txtOm";
-            this.txtOm.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtOm.PlaceholderText = "pl. 123456";
             this.txtOm.SelectedText = "";
             this.txtOm.Size = new System.Drawing.Size(476, 36);
             this.txtOm.TabIndex = 29;
@@ -142,21 +122,11 @@
             // 
             // txtJelszo
             // 
-            this.txtJelszo.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtJelszo.BorderRadius = 8;
             this.txtJelszo.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtJelszo.DefaultText = "";
-            this.txtJelszo.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtJelszo.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtJelszo.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtJelszo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtJelszo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtJelszo.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtJelszo.Location = new System.Drawing.Point(24, 246);
             this.txtJelszo.Name = "txtJelszo";
-            this.txtJelszo.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtJelszo.PlaceholderText = "Legalább 8 karakter";
             this.txtJelszo.SelectedText = "";
             this.txtJelszo.Size = new System.Drawing.Size(476, 36);
             this.txtJelszo.TabIndex = 31;
@@ -174,21 +144,11 @@
             // 
             // txtJelszo2
             // 
-            this.txtJelszo2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtJelszo2.BorderRadius = 8;
             this.txtJelszo2.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtJelszo2.DefaultText = "";
-            this.txtJelszo2.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtJelszo2.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtJelszo2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo2.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo2.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtJelszo2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtJelszo2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtJelszo2.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtJelszo2.Location = new System.Drawing.Point(24, 310);
             this.txtJelszo2.Name = "txtJelszo2";
-            this.txtJelszo2.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtJelszo2.PlaceholderText = "\tJelszó még egyszer";
             this.txtJelszo2.SelectedText = "";
             this.txtJelszo2.Size = new System.Drawing.Size(476, 36);
             this.txtJelszo2.TabIndex = 33;
@@ -216,12 +176,9 @@
             // 
             // btnLetrehoz
             // 
-            this.btnLetrehoz.BorderRadius = 8;
-            this.btnLetrehoz.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLetrehoz.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLetrehoz.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLetrehoz.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLetrehoz.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnLetrehoz.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLetrehoz.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnLetrehoz.FlatAppearance.BorderSize = 0;
             this.btnLetrehoz.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnLetrehoz.ForeColor = System.Drawing.Color.White;
             this.btnLetrehoz.Location = new System.Drawing.Point(24, 430);
@@ -234,19 +191,11 @@
             // chkMutat
             // 
             this.chkMutat.AutoSize = true;
-            this.chkMutat.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.chkMutat.CheckedState.BorderRadius = 3;
-            this.chkMutat.CheckedState.BorderThickness = 0;
-            this.chkMutat.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
             this.chkMutat.Location = new System.Drawing.Point(24, 376);
             this.chkMutat.Name = "chkMutat";
             this.chkMutat.Size = new System.Drawing.Size(132, 19);
             this.chkMutat.TabIndex = 38;
             this.chkMutat.Text = "Jelszó megjelenítése";
-            this.chkMutat.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(163)))), ((int)(((byte)(175)))));
-            this.chkMutat.UncheckedState.BorderRadius = 3;
-            this.chkMutat.UncheckedState.BorderThickness = 1;
-            this.chkMutat.UncheckedState.FillColor = System.Drawing.Color.White;
             this.chkMutat.CheckedChanged += new System.EventHandler(this.chkMutat_CheckedChanged);
             // 
             // MeghivoForm
@@ -288,16 +237,16 @@
         private System.Windows.Forms.Label lblMeghivoCim;
         private System.Windows.Forms.Label lblMeghivoAlcim;
         private System.Windows.Forms.Label label2;
-        private DesktopApp.Vezerlok.KerekTextBox txtKod;
+        private System.Windows.Forms.TextBox txtKod;
         private System.Windows.Forms.Label label1;
-        private DesktopApp.Vezerlok.KerekTextBox txtOm;
+        private System.Windows.Forms.TextBox txtOm;
         private System.Windows.Forms.Label label3;
-        private DesktopApp.Vezerlok.KerekTextBox txtJelszo;
+        private System.Windows.Forms.TextBox txtJelszo;
         private System.Windows.Forms.Label label4;
-        private DesktopApp.Vezerlok.KerekTextBox txtJelszo2;
+        private System.Windows.Forms.TextBox txtJelszo2;
         private System.Windows.Forms.Label lblJelszoTipp;
         private System.Windows.Forms.Label lblHiba;
-        private DesktopApp.Vezerlok.KerekGomb btnLetrehoz;
-        private DesktopApp.Vezerlok.KerekCheckBox chkMutat;
+        private System.Windows.Forms.Button btnLetrehoz;
+        private System.Windows.Forms.CheckBox chkMutat;
     }
 }

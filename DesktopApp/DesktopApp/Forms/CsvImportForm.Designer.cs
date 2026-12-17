@@ -39,9 +39,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CsvImportForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.lblLeiras = new System.Windows.Forms.Label();
-            this.btnFajl = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnFajl = new System.Windows.Forms.Button();
             this.lblFajl = new System.Windows.Forms.Label();
-            this.btnMinta = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMinta = new System.Windows.Forms.Button();
             this.dgvElonezet = new System.Windows.Forms.DataGridView();
             this.colSor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -49,12 +49,12 @@
             this.colOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEredmeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblOsszegzes = new System.Windows.Forms.Label();
-            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnImport = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMegse = new System.Windows.Forms.Button();
+            this.btnImport = new System.Windows.Forms.Button();
             this.ofdCsv = new System.Windows.Forms.OpenFileDialog();
             this.sfdMinta = new System.Windows.Forms.SaveFileDialog();
             this.ttSugo = new System.Windows.Forms.ToolTip(this.components);
-            this.guna2CirclePictureBox1 = new DesktopApp.Vezerlok.KorKep();
+            this.guna2CirclePictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvElonezet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -84,18 +84,14 @@
             // 
             // btnFajl
             // 
-            this.btnFajl.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnFajl.BorderRadius = 8;
-            this.btnFajl.BorderThickness = 1;
             this.btnFajl.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnFajl.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnFajl.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFajl.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFajl.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnFajl.FillColor = System.Drawing.Color.White;
+            this.btnFajl.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFajl.BackColor = System.Drawing.Color.White;
+            this.btnFajl.FlatAppearance.BorderSize = 1;
+            this.btnFajl.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnFajl.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnFajl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnFajl.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnFajl.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnFajl.Location = new System.Drawing.Point(24, 104);
             this.btnFajl.Margin = new System.Windows.Forms.Padding(0);
             this.btnFajl.Name = "btnFajl";
@@ -116,18 +112,14 @@
             // 
             // btnMinta
             // 
-            this.btnMinta.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMinta.BorderRadius = 8;
-            this.btnMinta.BorderThickness = 1;
             this.btnMinta.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMinta.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMinta.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMinta.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMinta.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMinta.FillColor = System.Drawing.Color.White;
+            this.btnMinta.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMinta.BackColor = System.Drawing.Color.White;
+            this.btnMinta.FlatAppearance.BorderSize = 1;
+            this.btnMinta.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnMinta.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMinta.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnMinta.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnMinta.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMinta.Location = new System.Drawing.Point(769, 104);
             this.btnMinta.Margin = new System.Windows.Forms.Padding(0);
             this.btnMinta.Name = "btnMinta";
@@ -249,19 +241,15 @@
             // 
             // btnMegse
             // 
-            this.btnMegse.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMegse.BorderRadius = 8;
-            this.btnMegse.BorderThickness = 1;
             this.btnMegse.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMegse.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnMegse.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMegse.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMegse.FillColor = System.Drawing.Color.White;
+            this.btnMegse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMegse.BackColor = System.Drawing.Color.White;
+            this.btnMegse.FlatAppearance.BorderSize = 1;
+            this.btnMegse.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnMegse.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMegse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnMegse.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnMegse.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMegse.Location = new System.Drawing.Point(660, 474);
             this.btnMegse.Margin = new System.Windows.Forms.Padding(0);
             this.btnMegse.Name = "btnMegse";
@@ -271,14 +259,11 @@
             // 
             // btnImport
             // 
-            this.btnImport.BorderRadius = 8;
             this.btnImport.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnImport.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnImport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnImport.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
-            this.btnImport.DisabledState.ForeColor = System.Drawing.Color.White;
             this.btnImport.Enabled = false;
-            this.btnImport.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnImport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnImport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnImport.FlatAppearance.BorderSize = 0;
             this.btnImport.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnImport.ForeColor = System.Drawing.Color.White;
             this.btnImport.Location = new System.Drawing.Point(789, 474);
@@ -311,7 +296,6 @@
             // guna2CirclePictureBox1
             // 
             this.guna2CirclePictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("guna2CirclePictureBox1.Image")));
-            this.guna2CirclePictureBox1.ImageRotate = 0F;
             this.guna2CirclePictureBox1.Location = new System.Drawing.Point(556, 56);
             this.guna2CirclePictureBox1.Name = "guna2CirclePictureBox1";
             this.guna2CirclePictureBox1.Size = new System.Drawing.Size(20, 20);
@@ -359,9 +343,9 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label lblLeiras;
-        private DesktopApp.Vezerlok.KerekGomb btnFajl;
+        private System.Windows.Forms.Button btnFajl;
         private System.Windows.Forms.Label lblFajl;
-        private DesktopApp.Vezerlok.KerekGomb btnMinta;
+        private System.Windows.Forms.Button btnMinta;
         private System.Windows.Forms.DataGridView dgvElonezet;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSor;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNev;
@@ -369,11 +353,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colOsztaly;
         private System.Windows.Forms.DataGridViewTextBoxColumn colEredmeny;
         private System.Windows.Forms.Label lblOsszegzes;
-        private DesktopApp.Vezerlok.KerekGomb btnMegse;
-        private DesktopApp.Vezerlok.KerekGomb btnImport;
+        private System.Windows.Forms.Button btnMegse;
+        private System.Windows.Forms.Button btnImport;
         private System.Windows.Forms.OpenFileDialog ofdCsv;
         private System.Windows.Forms.SaveFileDialog sfdMinta;
         private System.Windows.Forms.ToolTip ttSugo;
-        private DesktopApp.Vezerlok.KorKep guna2CirclePictureBox1;
+        private System.Windows.Forms.PictureBox guna2CirclePictureBox1;
     }
 }

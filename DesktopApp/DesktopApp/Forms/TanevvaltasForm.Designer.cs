@@ -35,8 +35,8 @@
             this.lblLepes = new System.Windows.Forms.Label();
             this.pnlTartalom = new System.Windows.Forms.Panel();
             this.pnlOsztalyok = new System.Windows.Forms.Panel();
-            this.chkOfok = new DesktopApp.Vezerlok.KerekCheckBox();
-            this.chkUj9 = new DesktopApp.Vezerlok.KerekCheckBox();
+            this.chkOfok = new System.Windows.Forms.CheckBox();
+            this.chkUj9 = new System.Windows.Forms.CheckBox();
             this.dgvLeptetes = new System.Windows.Forms.DataGridView();
             this.colJelenlegi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colLetszam = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -49,9 +49,9 @@
             this.lblFigyelmeztetes = new System.Windows.Forms.Label();
             this.lblOsszegzes = new System.Windows.Forms.Label();
             this.lblTanevek = new System.Windows.Forms.Label();
-            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnVissza = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnTovabb = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMegse = new System.Windows.Forms.Button();
+            this.btnVissza = new System.Windows.Forms.Button();
+            this.btnTovabb = new System.Windows.Forms.Button();
             this.pnlTartalom.SuspendLayout();
             this.pnlOsztalyok.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeptetes)).BeginInit();
@@ -106,11 +106,6 @@
             // 
             this.chkOfok.AutoSize = true;
             this.chkOfok.BackColor = System.Drawing.Color.Transparent;
-            this.chkOfok.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkOfok.CheckedState.BorderRadius = 3;
-            this.chkOfok.CheckedState.BorderThickness = 1;
-            this.chkOfok.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkOfok.CheckMarkColor = System.Drawing.Color.White;
             this.chkOfok.Cursor = System.Windows.Forms.Cursors.Hand;
             this.chkOfok.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.chkOfok.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
@@ -119,10 +114,6 @@
             this.chkOfok.Size = new System.Drawing.Size(424, 20);
             this.chkOfok.TabIndex = 7;
             this.chkOfok.Text = "Ofők és helyettesek átvitele az új osztályokba (utólag kézzel is megadhatók)";
-            this.chkOfok.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
-            this.chkOfok.UncheckedState.BorderRadius = 3;
-            this.chkOfok.UncheckedState.BorderThickness = 1;
-            this.chkOfok.UncheckedState.FillColor = System.Drawing.Color.White;
             this.chkOfok.UseVisualStyleBackColor = false;
             // 
             // chkUj9
@@ -130,11 +121,6 @@
             this.chkUj9.AutoSize = true;
             this.chkUj9.BackColor = System.Drawing.Color.Transparent;
             this.chkUj9.Checked = true;
-            this.chkUj9.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkUj9.CheckedState.BorderRadius = 3;
-            this.chkUj9.CheckedState.BorderThickness = 1;
-            this.chkUj9.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.chkUj9.CheckMarkColor = System.Drawing.Color.White;
             this.chkUj9.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkUj9.Cursor = System.Windows.Forms.Cursors.Hand;
             this.chkUj9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
@@ -144,10 +130,6 @@
             this.chkUj9.Size = new System.Drawing.Size(230, 20);
             this.chkUj9.TabIndex = 6;
             this.chkUj9.Text = "Új 9. évfolyamos osztályok létrehozása";
-            this.chkUj9.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
-            this.chkUj9.UncheckedState.BorderRadius = 3;
-            this.chkUj9.UncheckedState.BorderThickness = 1;
-            this.chkUj9.UncheckedState.FillColor = System.Drawing.Color.White;
             this.chkUj9.UseVisualStyleBackColor = false;
             // 
             // dgvLeptetes
@@ -317,93 +299,62 @@
             // 
             // btnMegse
             // 
-            this.btnMegse.BackColor = System.Drawing.Color.Transparent;
-            this.btnMegse.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMegse.BorderRadius = 8;
-            this.btnMegse.BorderThickness = 1;
             this.btnMegse.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMegse.CustomBorderColor = System.Drawing.Color.Empty;
-            this.btnMegse.CustomBorderThickness = new System.Windows.Forms.Padding(0);
             this.btnMegse.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnMegse.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMegse.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMegse.FillColor = System.Drawing.Color.White;
+            this.btnMegse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMegse.BackColor = System.Drawing.Color.White;
+            this.btnMegse.FlatAppearance.BorderSize = 1;
+            this.btnMegse.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnMegse.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMegse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnMegse.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnMegse.ImageAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnMegse.ImageOffset = new System.Drawing.Point(0, 0);
-            this.btnMegse.ImageSize = new System.Drawing.Size(20, 20);
+            this.btnMegse.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnMegse.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnMegse.Location = new System.Drawing.Point(24, 493);
             this.btnMegse.Margin = new System.Windows.Forms.Padding(0);
             this.btnMegse.Name = "btnMegse";
             this.btnMegse.Size = new System.Drawing.Size(120, 36);
             this.btnMegse.TabIndex = 19;
             this.btnMegse.Text = "Mégse";
-            this.btnMegse.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnMegse.TextOffset = new System.Drawing.Point(0, 0);
+            this.btnMegse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnMegse.UseVisualStyleBackColor = false;
             // 
             // btnVissza
             // 
-            this.btnVissza.BackColor = System.Drawing.Color.Transparent;
-            this.btnVissza.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnVissza.BorderRadius = 8;
-            this.btnVissza.BorderThickness = 1;
             this.btnVissza.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnVissza.CustomBorderColor = System.Drawing.Color.Empty;
-            this.btnVissza.CustomBorderThickness = new System.Windows.Forms.Padding(0);
-            this.btnVissza.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
-            this.btnVissza.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnVissza.DisabledState.FillColor = System.Drawing.Color.White;
-            this.btnVissza.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
-            this.btnVissza.FillColor = System.Drawing.Color.White;
+            this.btnVissza.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVissza.BackColor = System.Drawing.Color.White;
+            this.btnVissza.FlatAppearance.BorderSize = 1;
+            this.btnVissza.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnVissza.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnVissza.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnVissza.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnVissza.ImageAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnVissza.ImageOffset = new System.Drawing.Point(0, 0);
-            this.btnVissza.ImageSize = new System.Drawing.Size(20, 20);
+            this.btnVissza.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnVissza.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnVissza.Location = new System.Drawing.Point(420, 493);
             this.btnVissza.Margin = new System.Windows.Forms.Padding(0);
             this.btnVissza.Name = "btnVissza";
             this.btnVissza.Size = new System.Drawing.Size(120, 36);
             this.btnVissza.TabIndex = 20;
             this.btnVissza.Text = "‹ Vissza";
-            this.btnVissza.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnVissza.TextOffset = new System.Drawing.Point(0, 0);
+            this.btnVissza.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnVissza.UseVisualStyleBackColor = false;
             this.btnVissza.Click += new System.EventHandler(this.btnVissza_Click);
             // 
             // btnTovabb
             // 
-            this.btnTovabb.BackColor = System.Drawing.Color.Transparent;
-            this.btnTovabb.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(218)))), ((int)(((byte)(223)))));
-            this.btnTovabb.BorderRadius = 8;
-            this.btnTovabb.BorderThickness = 0;
             this.btnTovabb.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTovabb.CustomBorderColor = System.Drawing.Color.Empty;
-            this.btnTovabb.CustomBorderThickness = new System.Windows.Forms.Padding(0);
-            this.btnTovabb.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnTovabb.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnTovabb.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
-            this.btnTovabb.DisabledState.ForeColor = System.Drawing.Color.White;
             this.btnTovabb.Enabled = false;
-            this.btnTovabb.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnTovabb.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTovabb.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnTovabb.FlatAppearance.BorderSize = 0;
             this.btnTovabb.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTovabb.ForeColor = System.Drawing.Color.White;
-            this.btnTovabb.ImageAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnTovabb.ImageOffset = new System.Drawing.Point(0, 0);
-            this.btnTovabb.ImageSize = new System.Drawing.Size(20, 20);
+            this.btnTovabb.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnTovabb.Location = new System.Drawing.Point(560, 493);
             this.btnTovabb.Name = "btnTovabb";
             this.btnTovabb.Size = new System.Drawing.Size(180, 36);
             this.btnTovabb.TabIndex = 25;
             this.btnTovabb.Text = "Tovább ›";
-            this.btnTovabb.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.btnTovabb.TextOffset = new System.Drawing.Point(0, 0);
+            this.btnTovabb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnTovabb.UseVisualStyleBackColor = false;
             this.btnTovabb.Click += new System.EventHandler(this.btnTovabb_Click);
             // 
@@ -451,15 +402,15 @@
         private System.Windows.Forms.Panel pnlOsztalyok;
         private System.Windows.Forms.Label lblLeiras;
         private System.Windows.Forms.DataGridView dgvLeptetes;
-        private DesktopApp.Vezerlok.KerekCheckBox chkOfok;
-        private DesktopApp.Vezerlok.KerekCheckBox chkUj9;
+        private System.Windows.Forms.CheckBox chkOfok;
+        private System.Windows.Forms.CheckBox chkUj9;
         private System.Windows.Forms.Panel pnlOsszegzes;
         private System.Windows.Forms.Label lblOsszegzes;
         private System.Windows.Forms.Label lblFigyelmeztetes;
         private System.Windows.Forms.Label lblVegleges;
-        private DesktopApp.Vezerlok.KerekGomb btnMegse;
-        private DesktopApp.Vezerlok.KerekGomb btnVissza;
-        private DesktopApp.Vezerlok.KerekGomb btnTovabb;
+        private System.Windows.Forms.Button btnMegse;
+        private System.Windows.Forms.Button btnVissza;
+        private System.Windows.Forms.Button btnTovabb;
         private System.Windows.Forms.DataGridViewTextBoxColumn colJelenlegi;
         private System.Windows.Forms.DataGridViewTextBoxColumn colLetszam;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUjNev;

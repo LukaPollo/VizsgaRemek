@@ -30,37 +30,37 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.guna2Panel1 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel1 = new System.Windows.Forms.Panel();
             this.lblschool_year = new System.Windows.Forms.Label();
             this.lblschool = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pnlSidebar = new System.Windows.Forms.Panel();
-            this.btnKilepes = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnMonogram = new DesktopApp.Vezerlok.KorGomb();
+            this.btnKilepes = new System.Windows.Forms.Button();
+            this.btnMonogram = new System.Windows.Forms.Label();
             this.lblAppNagy = new System.Windows.Forms.Label();
             this.lblAppKicsi = new System.Windows.Forms.Label();
-            this.picturelogo = new DesktopApp.Vezerlok.KerekKep();
-            this.btnAdmin = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnDiakok = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnStatisztika = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnPenzugyek = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnPenztar = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnKerelmek = new DesktopApp.Vezerlok.KerekGomb();
-            this.btniranyitopult = new DesktopApp.Vezerlok.KerekGomb();
+            this.picturelogo = new System.Windows.Forms.PictureBox();
+            this.btnAdmin = new System.Windows.Forms.Button();
+            this.btnDiakok = new System.Windows.Forms.Button();
+            this.btnStatisztika = new System.Windows.Forms.Button();
+            this.btnPenzugyek = new System.Windows.Forms.Button();
+            this.btnPenztar = new System.Windows.Forms.Button();
+            this.btnKerelmek = new System.Windows.Forms.Button();
+            this.btniranyitopult = new System.Windows.Forms.Button();
             this.lblrole = new System.Windows.Forms.Label();
             this.lblname = new System.Windows.Forms.Label();
-            this.guna2Panel2 = new DesktopApp.Vezerlok.KerekPanel();
-            this.guna2Panel4 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel2 = new System.Windows.Forms.Panel();
+            this.guna2Panel4 = new System.Windows.Forms.Panel();
             this.flpMorzsa = new System.Windows.Forms.FlowLayoutPanel();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.lblmenupont = new System.Windows.Forms.Label();
             this.flpFejlecGombok = new System.Windows.Forms.FlowLayoutPanel();
-            this.guna2Button8 = new DesktopApp.Vezerlok.KerekGomb();
-            this.guna2Button9 = new DesktopApp.Vezerlok.KerekGomb();
-            this.guna2Button1 = new DesktopApp.Vezerlok.KerekGomb();
-            this.guna2Panel3 = new DesktopApp.Vezerlok.KerekPanel();
-            this.pnlContent = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Button8 = new System.Windows.Forms.Button();
+            this.guna2Button9 = new System.Windows.Forms.Button();
+            this.guna2Button1 = new System.Windows.Forms.Button();
+            this.guna2Panel3 = new System.Windows.Forms.Panel();
+            this.pnlContent = new System.Windows.Forms.Panel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.guna2Panel1.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
@@ -72,11 +72,9 @@
             // 
             // guna2Panel1
             // 
-            this.guna2Panel1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2Panel1.BorderRadius = 8;
             this.guna2Panel1.Controls.Add(this.lblschool_year);
             this.guna2Panel1.Controls.Add(this.lblschool);
-            this.guna2Panel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(48)))), ((int)(((byte)(82)))));
+            this.guna2Panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(48)))), ((int)(((byte)(82)))));
             this.guna2Panel1.Location = new System.Drawing.Point(12, 66);
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.Size = new System.Drawing.Size(176, 48);
@@ -145,17 +143,13 @@
             // btnKilepes
             // 
             this.btnKilepes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnKilepes.BorderRadius = 6;
-            this.btnKilepes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnKilepes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnKilepes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnKilepes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnKilepes.FillColor = System.Drawing.Color.Transparent;
+            this.btnKilepes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKilepes.BackColor = System.Drawing.Color.Transparent;
+            this.btnKilepes.FlatAppearance.BorderSize = 0;
             this.btnKilepes.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnKilepes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnKilepes.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
+            this.btnKilepes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnKilepes.Image = ((System.Drawing.Image)(resources.GetObject("btnKilepes.Image")));
-            this.btnKilepes.ImageSize = new System.Drawing.Size(18, 18);
             this.btnKilepes.Location = new System.Drawing.Point(168, 989);
             this.btnKilepes.Name = "btnKilepes";
             this.btnKilepes.Size = new System.Drawing.Size(28, 28);
@@ -166,15 +160,12 @@
             // btnMonogram
             // 
             this.btnMonogram.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnMonogram.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMonogram.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMonogram.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
-            this.btnMonogram.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
-            this.btnMonogram.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
+            this.btnMonogram.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
             this.btnMonogram.Font = new System.Drawing.Font("Segoe UI", 6.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnMonogram.ForeColor = System.Drawing.Color.White;
             this.btnMonogram.Location = new System.Drawing.Point(10, 981);
             this.btnMonogram.Name = "btnMonogram";
+            this.btnMonogram.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnMonogram.Size = new System.Drawing.Size(40, 40);
             this.btnMonogram.TabIndex = 12;
             this.btnMonogram.Text = "KÉ";
@@ -206,10 +197,7 @@
             // picturelogo
             // 
             this.picturelogo.BackColor = System.Drawing.Color.Transparent;
-            this.picturelogo.BorderRadius = 8;
-            this.picturelogo.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
             this.picturelogo.Image = ((System.Drawing.Image)(resources.GetObject("picturelogo.Image")));
-            this.picturelogo.ImageRotate = 0F;
             this.picturelogo.Location = new System.Drawing.Point(12, 16);
             this.picturelogo.Name = "picturelogo";
             this.picturelogo.Size = new System.Drawing.Size(34, 34);
@@ -219,178 +207,143 @@
             // 
             // btnAdmin
             // 
-            this.btnAdmin.BorderRadius = 8;
             this.btnAdmin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAdmin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnAdmin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnAdmin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnAdmin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnAdmin.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnAdmin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdmin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnAdmin.FlatAppearance.BorderSize = 0;
             this.btnAdmin.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnAdmin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnAdmin.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnAdmin.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnAdmin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnAdmin.Image = ((System.Drawing.Image)(resources.GetObject("btnAdmin.Image")));
-            this.btnAdmin.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnAdmin.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnAdmin.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnAdmin.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAdmin.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAdmin.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnAdmin.Location = new System.Drawing.Point(12, 396);
             this.btnAdmin.Name = "btnAdmin";
             this.btnAdmin.Size = new System.Drawing.Size(176, 36);
             this.btnAdmin.TabIndex = 11;
             this.btnAdmin.Text = "Adminisztráció";
-            this.btnAdmin.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnAdmin.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnDiakok
             // 
-            this.btnDiakok.BorderRadius = 8;
             this.btnDiakok.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDiakok.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnDiakok.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnDiakok.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnDiakok.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnDiakok.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnDiakok.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDiakok.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnDiakok.FlatAppearance.BorderSize = 0;
             this.btnDiakok.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnDiakok.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnDiakok.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnDiakok.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnDiakok.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnDiakok.Image = ((System.Drawing.Image)(resources.GetObject("btnDiakok.Image")));
-            this.btnDiakok.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnDiakok.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnDiakok.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnDiakok.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDiakok.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnDiakok.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnDiakok.Location = new System.Drawing.Point(12, 356);
             this.btnDiakok.Name = "btnDiakok";
             this.btnDiakok.Size = new System.Drawing.Size(176, 36);
             this.btnDiakok.TabIndex = 10;
             this.btnDiakok.Text = "Diákok és osztályok";
-            this.btnDiakok.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnDiakok.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnDiakok.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnStatisztika
             // 
-            this.btnStatisztika.BorderRadius = 8;
             this.btnStatisztika.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnStatisztika.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnStatisztika.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnStatisztika.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnStatisztika.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnStatisztika.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnStatisztika.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStatisztika.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnStatisztika.FlatAppearance.BorderSize = 0;
             this.btnStatisztika.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnStatisztika.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnStatisztika.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnStatisztika.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnStatisztika.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnStatisztika.Image = ((System.Drawing.Image)(resources.GetObject("btnStatisztika.Image")));
-            this.btnStatisztika.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnStatisztika.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnStatisztika.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnStatisztika.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnStatisztika.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnStatisztika.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnStatisztika.Location = new System.Drawing.Point(12, 316);
             this.btnStatisztika.Name = "btnStatisztika";
             this.btnStatisztika.Size = new System.Drawing.Size(176, 36);
             this.btnStatisztika.TabIndex = 9;
             this.btnStatisztika.Text = "Statisztika";
-            this.btnStatisztika.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnStatisztika.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnStatisztika.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnPenzugyek
             // 
-            this.btnPenzugyek.BorderRadius = 8;
             this.btnPenzugyek.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPenzugyek.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnPenzugyek.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnPenzugyek.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnPenzugyek.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnPenzugyek.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnPenzugyek.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPenzugyek.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnPenzugyek.FlatAppearance.BorderSize = 0;
             this.btnPenzugyek.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnPenzugyek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnPenzugyek.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnPenzugyek.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnPenzugyek.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnPenzugyek.Image = ((System.Drawing.Image)(resources.GetObject("btnPenzugyek.Image")));
-            this.btnPenzugyek.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPenzugyek.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnPenzugyek.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnPenzugyek.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPenzugyek.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnPenzugyek.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnPenzugyek.Location = new System.Drawing.Point(12, 276);
             this.btnPenzugyek.Name = "btnPenzugyek";
             this.btnPenzugyek.Size = new System.Drawing.Size(176, 36);
             this.btnPenzugyek.TabIndex = 8;
             this.btnPenzugyek.Text = "Pénzügyek";
-            this.btnPenzugyek.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPenzugyek.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnPenzugyek.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnPenztar
             // 
-            this.btnPenztar.BorderRadius = 8;
             this.btnPenztar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPenztar.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnPenztar.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnPenztar.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnPenztar.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnPenztar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnPenztar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPenztar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnPenztar.FlatAppearance.BorderSize = 0;
             this.btnPenztar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnPenztar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnPenztar.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnPenztar.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnPenztar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnPenztar.Image = ((System.Drawing.Image)(resources.GetObject("btnPenztar.Image")));
-            this.btnPenztar.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPenztar.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnPenztar.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnPenztar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPenztar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnPenztar.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnPenztar.Location = new System.Drawing.Point(12, 236);
             this.btnPenztar.Name = "btnPenztar";
             this.btnPenztar.Size = new System.Drawing.Size(176, 36);
             this.btnPenztar.TabIndex = 7;
             this.btnPenztar.Text = "Pénztár";
-            this.btnPenztar.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnPenztar.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnPenztar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnKerelmek
             // 
-            this.btnKerelmek.BorderRadius = 8;
             this.btnKerelmek.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnKerelmek.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnKerelmek.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnKerelmek.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnKerelmek.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnKerelmek.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnKerelmek.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKerelmek.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btnKerelmek.FlatAppearance.BorderSize = 0;
             this.btnKerelmek.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnKerelmek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btnKerelmek.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btnKerelmek.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnKerelmek.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btnKerelmek.Image = ((System.Drawing.Image)(resources.GetObject("btnKerelmek.Image")));
-            this.btnKerelmek.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnKerelmek.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btnKerelmek.ImageSize = new System.Drawing.Size(18, 18);
+            this.btnKerelmek.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnKerelmek.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnKerelmek.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btnKerelmek.Location = new System.Drawing.Point(12, 196);
             this.btnKerelmek.Name = "btnKerelmek";
             this.btnKerelmek.Size = new System.Drawing.Size(176, 36);
             this.btnKerelmek.TabIndex = 6;
             this.btnKerelmek.Text = "Kérelmek";
-            this.btnKerelmek.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnKerelmek.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnKerelmek.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btniranyitopult
             // 
-            this.btniranyitopult.BorderRadius = 8;
             this.btniranyitopult.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btniranyitopult.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btniranyitopult.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btniranyitopult.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btniranyitopult.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btniranyitopult.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btniranyitopult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btniranyitopult.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(35)))), ((int)(((byte)(56)))));
+            this.btniranyitopult.FlatAppearance.BorderSize = 0;
             this.btniranyitopult.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btniranyitopult.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.btniranyitopult.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
-            this.btniranyitopult.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btniranyitopult.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(49)))), ((int)(((byte)(79)))));
             this.btniranyitopult.Image = ((System.Drawing.Image)(resources.GetObject("btniranyitopult.Image")));
-            this.btniranyitopult.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btniranyitopult.ImageOffset = new System.Drawing.Point(4, 0);
-            this.btniranyitopult.ImageSize = new System.Drawing.Size(18, 18);
+            this.btniranyitopult.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btniranyitopult.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btniranyitopult.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.btniranyitopult.Location = new System.Drawing.Point(12, 156);
             this.btniranyitopult.Name = "btniranyitopult";
             this.btniranyitopult.Size = new System.Drawing.Size(176, 36);
             this.btniranyitopult.TabIndex = 3;
             this.btniranyitopult.Text = "Irányítópult";
-            this.btniranyitopult.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btniranyitopult.TextOffset = new System.Drawing.Point(10, 0);
+            this.btniranyitopult.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btniranyitopult.Click += new System.EventHandler(this.btniranyitopult_Click);
             // 
             // lblrole
@@ -510,15 +463,12 @@
             // guna2Button8
             // 
             this.guna2Button8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Button8.BorderRadius = 6;
-            this.guna2Button8.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button8.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button8.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button8.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button8.FillColor = System.Drawing.Color.White;
+            this.guna2Button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.guna2Button8.BackColor = System.Drawing.Color.White;
+            this.guna2Button8.FlatAppearance.BorderSize = 0;
             this.guna2Button8.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2Button8.ForeColor = System.Drawing.Color.White;
-            this.guna2Button8.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            this.guna2Button8.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
             this.guna2Button8.Image = ((System.Drawing.Image)(resources.GetObject("guna2Button8.Image")));
             this.guna2Button8.Location = new System.Drawing.Point(84, 10);
             this.guna2Button8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
@@ -529,15 +479,12 @@
             // guna2Button9
             // 
             this.guna2Button9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Button9.BorderRadius = 6;
-            this.guna2Button9.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button9.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button9.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button9.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button9.FillColor = System.Drawing.Color.White;
+            this.guna2Button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.guna2Button9.BackColor = System.Drawing.Color.White;
+            this.guna2Button9.FlatAppearance.BorderSize = 0;
             this.guna2Button9.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2Button9.ForeColor = System.Drawing.Color.White;
-            this.guna2Button9.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            this.guna2Button9.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
             this.guna2Button9.Image = ((System.Drawing.Image)(resources.GetObject("guna2Button9.Image")));
             this.guna2Button9.Location = new System.Drawing.Point(44, 10);
             this.guna2Button9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
@@ -548,15 +495,12 @@
             // guna2Button1
             // 
             this.guna2Button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.guna2Button1.BorderRadius = 6;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.FillColor = System.Drawing.Color.White;
+            this.guna2Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.guna2Button1.BackColor = System.Drawing.Color.White;
+            this.guna2Button1.FlatAppearance.BorderSize = 0;
             this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            this.guna2Button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
             this.guna2Button1.Image = ((System.Drawing.Image)(resources.GetObject("guna2Button1.Image")));
             this.guna2Button1.Location = new System.Drawing.Point(4, 10);
             this.guna2Button1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
@@ -611,34 +555,34 @@
         }
 
         #endregion
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel1;
+        private System.Windows.Forms.Panel guna2Panel1;
         private System.Windows.Forms.Label lblschool_year;
         private System.Windows.Forms.Label lblschool;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel pnlSidebar;
         private System.Windows.Forms.Label lblname;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel2;
+        private System.Windows.Forms.Panel guna2Panel2;
         private System.Windows.Forms.Label lblrole;
-        private DesktopApp.Vezerlok.KerekGomb btniranyitopult;
-        private DesktopApp.Vezerlok.KerekGomb btnPenztar;
-        private DesktopApp.Vezerlok.KerekGomb btnKerelmek;
-        private DesktopApp.Vezerlok.KerekGomb btnPenzugyek;
-        private DesktopApp.Vezerlok.KerekGomb btnStatisztika;
-        private DesktopApp.Vezerlok.KerekGomb btnAdmin;
-        private DesktopApp.Vezerlok.KerekGomb btnDiakok;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel4;
+        private System.Windows.Forms.Button btniranyitopult;
+        private System.Windows.Forms.Button btnPenztar;
+        private System.Windows.Forms.Button btnKerelmek;
+        private System.Windows.Forms.Button btnPenzugyek;
+        private System.Windows.Forms.Button btnStatisztika;
+        private System.Windows.Forms.Button btnAdmin;
+        private System.Windows.Forms.Button btnDiakok;
+        private System.Windows.Forms.Panel guna2Panel4;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblmenupont;
-        private DesktopApp.Vezerlok.KerekPanel pnlContent;
-        private DesktopApp.Vezerlok.KerekKep picturelogo;
+        private System.Windows.Forms.Panel pnlContent;
+        private System.Windows.Forms.PictureBox picturelogo;
         private System.Windows.Forms.Label lblAppNagy;
         private System.Windows.Forms.Label lblAppKicsi;
-        private DesktopApp.Vezerlok.KorGomb btnMonogram;
-        private DesktopApp.Vezerlok.KerekGomb btnKilepes;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel3;
-        private DesktopApp.Vezerlok.KerekGomb guna2Button9;
-        private DesktopApp.Vezerlok.KerekGomb guna2Button8;
-        private DesktopApp.Vezerlok.KerekGomb guna2Button1;
+        private System.Windows.Forms.Label btnMonogram;
+        private System.Windows.Forms.Button btnKilepes;
+        private System.Windows.Forms.Panel guna2Panel3;
+        private System.Windows.Forms.Button guna2Button9;
+        private System.Windows.Forms.Button guna2Button8;
+        private System.Windows.Forms.Button guna2Button1;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.FlowLayoutPanel flpFejlecGombok;
         private System.Windows.Forms.FlowLayoutPanel flpMorzsa;

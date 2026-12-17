@@ -38,35 +38,35 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.pnlHataridok = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlHataridok = new System.Windows.Forms.Panel();
             this.dgvHataridok = new System.Windows.Forms.DataGridView();
             this.colKerelem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHatarido = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFizetett = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label3 = new System.Windows.Forms.Label();
-            this.pnlDiagram = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlDiagram = new System.Windows.Forms.Panel();
             this.chartBefizetesek = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.guna2Panel1 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel1 = new System.Windows.Forms.Panel();
             this.lblMaiAlso = new System.Windows.Forms.Label();
             this.lblKerelemErtek = new System.Windows.Forms.Label();
             this.lblMaiCim = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.guna2Panel2 = new DesktopApp.Vezerlok.KerekPanel();
-            this.guna2Panel3 = new DesktopApp.Vezerlok.KerekPanel();
-            this.guna2Panel4 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel2 = new System.Windows.Forms.Panel();
+            this.guna2Panel3 = new System.Windows.Forms.Panel();
+            this.guna2Panel4 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.guna2Panel5 = new DesktopApp.Vezerlok.KerekPanel();
-            this.guna2Panel7 = new DesktopApp.Vezerlok.KerekPanel();
-            this.guna2Panel6 = new DesktopApp.Vezerlok.KerekPanel();
+            this.guna2Panel5 = new System.Windows.Forms.Panel();
+            this.guna2Panel7 = new System.Windows.Forms.Panel();
+            this.guna2Panel6 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnKontextus = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnFrissites = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnKontextus = new System.Windows.Forms.Button();
+            this.btnFrissites = new System.Windows.Forms.Button();
             this.tlpAlso = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlEsemenyek = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlEsemenyek = new System.Windows.Forms.Panel();
             this.dgvEsemenyek = new System.Windows.Forms.DataGridView();
             this.colIdo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEsemeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -120,12 +120,10 @@
             // 
             // pnlHataridok
             // 
-            this.pnlHataridok.BackColor = System.Drawing.Color.White;
-            this.pnlHataridok.BorderRadius = 8;
             this.pnlHataridok.Controls.Add(this.dgvHataridok);
             this.pnlHataridok.Controls.Add(this.label3);
             this.pnlHataridok.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlHataridok.FillColor = System.Drawing.Color.White;
+            this.pnlHataridok.BackColor = System.Drawing.Color.White;
             this.pnlHataridok.Location = new System.Drawing.Point(0, 0);
             this.pnlHataridok.Margin = new System.Windows.Forms.Padding(0, 0, 0, 14);
             this.pnlHataridok.Name = "pnlHataridok";
@@ -211,11 +209,10 @@
             // 
             // pnlDiagram
             // 
-            this.pnlDiagram.BorderRadius = 8;
             this.pnlDiagram.Controls.Add(this.chartBefizetesek);
             this.pnlDiagram.Controls.Add(this.label4);
             this.pnlDiagram.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlDiagram.FillColor = System.Drawing.Color.White;
+            this.pnlDiagram.BackColor = System.Drawing.Color.White;
             this.pnlDiagram.Location = new System.Drawing.Point(0, 254);
             this.pnlDiagram.Margin = new System.Windows.Forms.Padding(0);
             this.pnlDiagram.Name = "pnlDiagram";
@@ -265,15 +262,12 @@
             // 
             // guna2Panel1
             // 
-            this.guna2Panel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.guna2Panel1.BorderRadius = 8;
-            this.guna2Panel1.BorderThickness = 1;
             this.guna2Panel1.Controls.Add(this.lblMaiAlso);
             this.guna2Panel1.Controls.Add(this.lblKerelemErtek);
             this.guna2Panel1.Controls.Add(this.lblMaiCim);
             this.guna2Panel1.Controls.Add(this.panel1);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel1.FillColor = System.Drawing.Color.White;
+            this.guna2Panel1.BackColor = System.Drawing.Color.White;
             this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel1.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel1.Name = "guna2Panel1";
@@ -350,13 +344,12 @@
             // 
             // guna2Panel2
             // 
-            this.guna2Panel2.BorderRadius = 8;
             this.guna2Panel2.Controls.Add(this.lblKerelemAlso);
             this.guna2Panel2.Controls.Add(this.guna2Panel3);
             this.guna2Panel2.Controls.Add(this.label6);
             this.guna2Panel2.Controls.Add(this.lblKerelemCim);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel2.FillColor = System.Drawing.Color.White;
+            this.guna2Panel2.BackColor = System.Drawing.Color.White;
             this.guna2Panel2.Location = new System.Drawing.Point(275, 0);
             this.guna2Panel2.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel2.Name = "guna2Panel2";
@@ -374,13 +367,12 @@
             // 
             // guna2Panel4
             // 
-            this.guna2Panel4.BorderRadius = 8;
             this.guna2Panel4.Controls.Add(this.lblHatralekAlso);
             this.guna2Panel4.Controls.Add(this.panel2);
             this.guna2Panel4.Controls.Add(this.lblHatralekErtek);
             this.guna2Panel4.Controls.Add(this.lblHatralekCim);
             this.guna2Panel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel4.FillColor = System.Drawing.Color.White;
+            this.guna2Panel4.BackColor = System.Drawing.Color.White;
             this.guna2Panel4.Location = new System.Drawing.Point(550, 0);
             this.guna2Panel4.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel4.Name = "guna2Panel4";
@@ -398,13 +390,12 @@
             // 
             // guna2Panel5
             // 
-            this.guna2Panel5.BorderRadius = 8;
             this.guna2Panel5.Controls.Add(this.lblKasszaAlso);
             this.guna2Panel5.Controls.Add(this.guna2Panel7);
             this.guna2Panel5.Controls.Add(this.lblKasszaErtek);
             this.guna2Panel5.Controls.Add(this.lblKasszaCim);
             this.guna2Panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel5.FillColor = System.Drawing.Color.White;
+            this.guna2Panel5.BackColor = System.Drawing.Color.White;
             this.guna2Panel5.Location = new System.Drawing.Point(825, 0);
             this.guna2Panel5.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel5.Name = "guna2Panel5";
@@ -422,13 +413,12 @@
             // 
             // guna2Panel6
             // 
-            this.guna2Panel6.BorderRadius = 8;
             this.guna2Panel6.Controls.Add(this.lblKiadasAlso);
             this.guna2Panel6.Controls.Add(this.panel3);
             this.guna2Panel6.Controls.Add(this.lblKiadasErtek);
             this.guna2Panel6.Controls.Add(this.lblKiadasCim);
             this.guna2Panel6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2Panel6.FillColor = System.Drawing.Color.White;
+            this.guna2Panel6.BackColor = System.Drawing.Color.White;
             this.guna2Panel6.Location = new System.Drawing.Point(1100, 0);
             this.guna2Panel6.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.guna2Panel6.Name = "guna2Panel6";
@@ -460,18 +450,14 @@
             // 
             // btnKontextus
             // 
-            this.btnKontextus.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnKontextus.BorderRadius = 14;
-            this.btnKontextus.BorderThickness = 1;
-            this.btnKontextus.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnKontextus.DisabledState.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnKontextus.DisabledState.FillColor = System.Drawing.Color.White;
-            this.btnKontextus.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
             this.btnKontextus.Enabled = false;
-            this.btnKontextus.FillColor = System.Drawing.Color.White;
+            this.btnKontextus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKontextus.BackColor = System.Drawing.Color.White;
+            this.btnKontextus.FlatAppearance.BorderSize = 1;
+            this.btnKontextus.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnKontextus.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnKontextus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
-            this.btnKontextus.HoverState.FillColor = System.Drawing.Color.White;
+            this.btnKontextus.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.btnKontextus.Location = new System.Drawing.Point(116, 3);
             this.btnKontextus.Name = "btnKontextus";
             this.btnKontextus.Size = new System.Drawing.Size(194, 34);
@@ -480,17 +466,13 @@
             // 
             // btnFrissites
             // 
-            this.btnFrissites.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
-            this.btnFrissites.BorderRadius = 6;
-            this.btnFrissites.BorderThickness = 1;
-            this.btnFrissites.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnFrissites.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFrissites.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFrissites.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnFrissites.FillColor = System.Drawing.Color.White;
+            this.btnFrissites.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFrissites.BackColor = System.Drawing.Color.White;
+            this.btnFrissites.FlatAppearance.BorderSize = 1;
+            this.btnFrissites.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
             this.btnFrissites.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnFrissites.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnFrissites.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            this.btnFrissites.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
             this.btnFrissites.Location = new System.Drawing.Point(3, 3);
             this.btnFrissites.Margin = new System.Windows.Forms.Padding(3, 3, 20, 3);
             this.btnFrissites.Name = "btnFrissites";
@@ -518,14 +500,10 @@
             // 
             // pnlEsemenyek
             // 
-            this.pnlEsemenyek.BackColor = System.Drawing.Color.Transparent;
-            this.pnlEsemenyek.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.pnlEsemenyek.BorderRadius = 8;
-            this.pnlEsemenyek.BorderThickness = 1;
             this.pnlEsemenyek.Controls.Add(this.dgvEsemenyek);
             this.pnlEsemenyek.Controls.Add(this.label2);
             this.pnlEsemenyek.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlEsemenyek.FillColor = System.Drawing.Color.White;
+            this.pnlEsemenyek.BackColor = System.Drawing.Color.White;
             this.pnlEsemenyek.Location = new System.Drawing.Point(0, 0);
             this.pnlEsemenyek.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
             this.pnlEsemenyek.Name = "pnlEsemenyek";
@@ -776,25 +754,25 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel1;
+        private System.Windows.Forms.Panel guna2Panel1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel2;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel3;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel4;
+        private System.Windows.Forms.Panel guna2Panel2;
+        private System.Windows.Forms.Panel guna2Panel3;
+        private System.Windows.Forms.Panel guna2Panel4;
         private System.Windows.Forms.Panel panel2;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel5;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel7;
-        private DesktopApp.Vezerlok.KerekPanel guna2Panel6;
+        private System.Windows.Forms.Panel guna2Panel5;
+        private System.Windows.Forms.Panel guna2Panel7;
+        private System.Windows.Forms.Panel guna2Panel6;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
-        private DesktopApp.Vezerlok.KerekGomb btnKontextus;
-        private DesktopApp.Vezerlok.KerekGomb btnFrissites;
+        private System.Windows.Forms.Button btnKontextus;
+        private System.Windows.Forms.Button btnFrissites;
         private System.Windows.Forms.TableLayoutPanel tlpAlso;
-        private DesktopApp.Vezerlok.KerekPanel pnlEsemenyek;
-        private DesktopApp.Vezerlok.KerekPanel pnlHataridok;
+        private System.Windows.Forms.Panel pnlEsemenyek;
+        private System.Windows.Forms.Panel pnlHataridok;
         private System.Windows.Forms.Label label2;
-        private DesktopApp.Vezerlok.KerekPanel pnlDiagram;
+        private System.Windows.Forms.Panel pnlDiagram;
         private System.Windows.Forms.DataGridView dgvEsemenyek;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;

@@ -20,6 +20,10 @@ namespace DesktopApp.Forms
 
         private async void LoginForm_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(cmbsearch, 20);
+            Segedek.Lekerekit(btnLogin, 10);
+            Segedek.Helyorzo(cmbsearch, "Keresés...");
+
             await IntezmenyekBetoltese();
         }
 

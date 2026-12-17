@@ -28,6 +28,10 @@ namespace DesktopApp.Forms
 
         private async void TanevvaltasForm_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(btnTovabb, 8);
+            Segedek.LetiltottSzin(btnTovabb, Color.FromArgb(176, 197, 240));
+            Segedek.LetiltottSzin(btnVissza, Color.FromArgb(243, 244, 246));
+
             colUjNev.HeaderCell.Style.ForeColor = Color.FromArgb(61, 111, 224);
             lblFigyelmeztetes.Visible = false;
             btnTovabb.Enabled = false;

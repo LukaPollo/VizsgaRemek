@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DesktopApp.Services;
+using System;
 using System.Windows.Forms;
 
 namespace DesktopApp.Forms
@@ -17,6 +18,9 @@ namespace DesktopApp.Forms
 
         private void UjJelszoForm_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtJelszo, 42);
+            Segedek.Lekerekit(btnKesz, 8);
+
             lblInfo.Text = "Add át a jelszót " + nev + " részére. Első belépéskor meg kell változtatnia.";
             txtJelszo.Text = jelszo;
         }

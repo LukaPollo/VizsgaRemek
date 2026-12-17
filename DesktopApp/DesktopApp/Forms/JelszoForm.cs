@@ -1,4 +1,5 @@
-﻿using DesktopApp.DTO;
+﻿using System.Drawing;
+using DesktopApp.DTO;
 using DesktopApp.Services;
 using System;
 using System.Linq;
@@ -14,6 +15,19 @@ namespace DesktopApp.Forms
         public JelszoForm(Intezmeny intezmeny)
         {
             InitializeComponent();
+            Segedek.Mezo(txtEmail, 45);
+            Segedek.Mezo(txtKod, 45);
+            Segedek.Mezo(txtJelszo, 45);
+            Segedek.Mezo(txtJelszo2, 45);
+            Segedek.Lekerekit(btnKodKuldes, 8);
+            Segedek.Lekerekit(btnMentes, 8);
+            Segedek.LetiltottSzin(btnKodKuldes, Color.FromArgb(203, 213, 225));
+            Segedek.LetiltottSzin(btnMentes, Color.FromArgb(203, 213, 225));
+            Segedek.Helyorzo(txtEmail, "pl. kovacs.eva@iskola.hu");
+            Segedek.Helyorzo(txtKod, "pl. 048213");
+            Segedek.Helyorzo(txtJelszo, "Legalább 8 karakter");
+            Segedek.Helyorzo(txtJelszo2, "Jelszó még egyszer");
+
             this.intezmeny = intezmeny;
             lblIntezmeny.Text = intezmeny.Name;
 

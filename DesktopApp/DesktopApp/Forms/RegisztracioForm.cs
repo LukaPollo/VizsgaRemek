@@ -17,6 +17,26 @@ namespace DesktopApp.Forms
         public RegisztracioForm()
         {
             InitializeComponent();
+            Segedek.Mezo(txtOm, 41);
+            Segedek.Mezo(txtRovidNev, 41);
+            Segedek.Mezo(txtIskolaNev, 41);
+            Segedek.Mezo(txtCim, 41);
+            Segedek.Mezo(txtHivatalosEmail, 41);
+            Segedek.Mezo(txtKapcsNev, 41);
+            Segedek.Mezo(txtBeosztas, 41);
+            Segedek.Mezo(txtKapcsEmail, 41);
+            Segedek.Mezo(txtTelefon, 41);
+            Segedek.Lekerekit(btnKuldes, 8);
+            Segedek.Helyorzo(txtOm, "pl. 203058");
+            Segedek.Helyorzo(txtRovidNev, "pl. BGSZC LKT");
+            Segedek.Helyorzo(txtIskolaNev, "pl. Budapesti Műszaki Technikum");
+            Segedek.Helyorzo(txtCim, "pl. 1139 Budapest, Fő utca 1.");
+            Segedek.Helyorzo(txtHivatalosEmail, "pl. titkarsag@iskola.hu");
+            Segedek.Helyorzo(txtKapcsNev, "pl. Kovács Éva");
+            Segedek.Helyorzo(txtBeosztas, "pl. gazdasági vezető");
+            Segedek.Helyorzo(txtKapcsEmail, "pl. kovacs.eva@iskola.hu");
+            Segedek.Helyorzo(txtTelefon, "pl. +36 30 123 4567");
+
         }
 
         private async void btnKuldes_Click(object sender, EventArgs e)

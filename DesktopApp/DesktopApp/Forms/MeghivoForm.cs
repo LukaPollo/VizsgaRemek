@@ -10,6 +10,16 @@ namespace DesktopApp.Forms
         public MeghivoForm()
         {
             InitializeComponent();
+            Segedek.Mezo(txtKod, 36);
+            Segedek.Mezo(txtOm, 36);
+            Segedek.Mezo(txtJelszo, 36);
+            Segedek.Mezo(txtJelszo2, 36);
+            Segedek.Lekerekit(btnLetrehoz, 8);
+            Segedek.Helyorzo(txtKod, "pl. 048213");
+            Segedek.Helyorzo(txtOm, "pl. 123456");
+            Segedek.Helyorzo(txtJelszo, "Legalább 8 karakter");
+            Segedek.Helyorzo(txtJelszo2, "Jelszó még egyszer");
+
         }
 
         private void chkMutat_CheckedChanged(object sender, EventArgs e)

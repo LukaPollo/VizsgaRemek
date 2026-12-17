@@ -30,8 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             this.pnlLeft = new System.Windows.Forms.Panel();
-            this.cmbsearch = new DesktopApp.Vezerlok.KerekTextBox();
-            this.cmbInstitution = new DesktopApp.Vezerlok.KerekComboBox();
+            this.cmbsearch = new System.Windows.Forms.TextBox();
+            this.cmbInstitution = new System.Windows.Forms.ComboBox();
             this.lblInstitution = new System.Windows.Forms.Label();
             this.lblVersion = new System.Windows.Forms.Label();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -42,7 +42,7 @@
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnLogin = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnLogin = new System.Windows.Forms.Button();
             this.lnkRegisztracio = new System.Windows.Forms.LinkLabel();
             this.lnkMeghivo = new System.Windows.Forms.LinkLabel();
             this.lnkJelszo = new System.Windows.Forms.LinkLabel();
@@ -67,19 +67,11 @@
             // 
             // cmbsearch
             // 
-            this.cmbsearch.BorderRadius = 5;
             this.cmbsearch.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.cmbsearch.DefaultText = "";
-            this.cmbsearch.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.cmbsearch.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.cmbsearch.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.cmbsearch.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.cmbsearch.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbsearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cmbsearch.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cmbsearch.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbsearch.Location = new System.Drawing.Point(212, 205);
             this.cmbsearch.Name = "cmbsearch";
-            this.cmbsearch.PlaceholderText = "Keresés....";
             this.cmbsearch.SelectedText = "";
             this.cmbsearch.Size = new System.Drawing.Size(158, 20);
             this.cmbsearch.TabIndex = 7;
@@ -87,13 +79,8 @@
             // 
             // cmbInstitution
             // 
-            this.cmbInstitution.BackColor = System.Drawing.Color.Transparent;
-            this.cmbInstitution.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(110)))));
-            this.cmbInstitution.BorderRadius = 8;
             this.cmbInstitution.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbInstitution.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbInstitution.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbInstitution.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbInstitution.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbInstitution.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(70)))));
             this.cmbInstitution.IntegralHeight = false;
@@ -208,13 +195,10 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.BorderRadius = 10;
             this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLogin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLogin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLogin.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(110)))), ((int)(((byte)(230)))));
+            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(110)))), ((int)(((byte)(230)))));
+            this.btnLogin.FlatAppearance.BorderSize = 0;
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnLogin.ForeColor = System.Drawing.Color.White;
             this.btnLogin.Location = new System.Drawing.Point(518, 374);
@@ -319,9 +303,9 @@
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label lblInstitution;
-        private DesktopApp.Vezerlok.KerekComboBox cmbInstitution;
-        private DesktopApp.Vezerlok.KerekGomb btnLogin;
-        private DesktopApp.Vezerlok.KerekTextBox cmbsearch;
+        private System.Windows.Forms.ComboBox cmbInstitution;
+        private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.TextBox cmbsearch;
         private System.Windows.Forms.LinkLabel lnkRegisztracio;
         private System.Windows.Forms.LinkLabel lnkMeghivo;
         private System.Windows.Forms.LinkLabel lnkJelszo;

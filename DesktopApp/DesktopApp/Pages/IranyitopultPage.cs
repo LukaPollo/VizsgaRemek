@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DesktopApp.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +23,15 @@ namespace DesktopApp
 
         private void IranyitopultPage_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(pnlHataridok, 8);
+            Segedek.Lekerekit(pnlDiagram, 8);
+            Segedek.Lekerekit(pnlEsemenyek, 8);
+            Segedek.Lekerekit(guna2Panel1, 8);
+            Segedek.Lekerekit(guna2Panel2, 8);
+            Segedek.Lekerekit(guna2Panel4, 8);
+            Segedek.Lekerekit(guna2Panel5, 8);
+            Segedek.Lekerekit(guna2Panel6, 8);
+
             KontextusBeallit("BGSZC LKT · 2026/27");
             dgvEsemenyek.Rows.Add("10:42", "9.A ofője beszedett 11 500 Ft-ot – Kiss Anna");
             dgvEsemenyek.Rows.Add("10:31", "Leadás érkezett: 9.C, 4 diák, 37 500 Ft");

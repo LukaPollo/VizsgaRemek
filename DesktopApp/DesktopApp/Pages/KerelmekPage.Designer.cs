@@ -59,14 +59,14 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle55 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnUjKerelem = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnKatalogus = new DesktopApp.Vezerlok.KerekGomb();
-            this.txtKereses = new DesktopApp.Vezerlok.KerekTextBox();
-            this.cmbAllapot = new DesktopApp.Vezerlok.KerekComboBox();
+            this.btnUjKerelem = new System.Windows.Forms.Button();
+            this.btnKatalogus = new System.Windows.Forms.Button();
+            this.txtKereses = new System.Windows.Forms.TextBox();
+            this.cmbAllapot = new System.Windows.Forms.ComboBox();
             this.tlpFo = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlLista = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlLista = new System.Windows.Forms.Panel();
             this.flpKerelmek = new System.Windows.Forms.FlowLayoutPanel();
-            this.pnlReszletek = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlReszletek = new System.Windows.Forms.Panel();
             this.pnlFulTargyak = new System.Windows.Forms.Panel();
             this.dgvTargyak = new System.Windows.Forms.DataGridView();
             this.colTOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -96,17 +96,17 @@
             this.colOfonel = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAllapot = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblDiakDarab = new System.Windows.Forms.Label();
-            this.cmbDiakAllapot = new DesktopApp.Vezerlok.KerekComboBox();
-            this.cmbOsztaly = new DesktopApp.Vezerlok.KerekComboBox();
+            this.cmbDiakAllapot = new System.Windows.Forms.ComboBox();
+            this.cmbOsztaly = new System.Windows.Forms.ComboBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.flpFulek = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnFulDiakok = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnFulRendelesek = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnFulTargyak = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnFulDiakok = new System.Windows.Forms.Button();
+            this.btnFulRendelesek = new System.Windows.Forms.Button();
+            this.btnFulTargyak = new System.Windows.Forms.Button();
             this.flpReszletGombok = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnLezaras = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnPotkor = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnSzerkesztes = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnLezaras = new System.Windows.Forms.Button();
+            this.btnPotkor = new System.Windows.Forms.Button();
+            this.btnSzerkesztes = new System.Windows.Forms.Button();
             this.lblReszletInfo = new System.Windows.Forms.Label();
             this.lblReszletCim = new System.Windows.Forms.Label();
             this.flpJobbFelso.SuspendLayout();
@@ -147,12 +147,9 @@
             // 
             // btnUjKerelem
             // 
-            this.btnUjKerelem.BorderRadius = 8;
-            this.btnUjKerelem.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnUjKerelem.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnUjKerelem.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnUjKerelem.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnUjKerelem.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnUjKerelem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUjKerelem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnUjKerelem.FlatAppearance.BorderSize = 0;
             this.btnUjKerelem.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnUjKerelem.ForeColor = System.Drawing.Color.White;
             this.btnUjKerelem.Location = new System.Drawing.Point(139, 3);
@@ -163,14 +160,10 @@
             // 
             // btnKatalogus
             // 
-            this.btnKatalogus.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnKatalogus.BorderRadius = 8;
-            this.btnKatalogus.BorderThickness = 1;
-            this.btnKatalogus.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnKatalogus.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnKatalogus.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnKatalogus.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnKatalogus.FillColor = System.Drawing.Color.White;
+            this.btnKatalogus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKatalogus.BackColor = System.Drawing.Color.White;
+            this.btnKatalogus.FlatAppearance.BorderSize = 1;
+            this.btnKatalogus.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnKatalogus.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnKatalogus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
             this.btnKatalogus.Location = new System.Drawing.Point(3, 3);
@@ -181,31 +174,18 @@
             // 
             // txtKereses
             // 
-            this.txtKereses.BorderRadius = 8;
             this.txtKereses.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtKereses.DefaultText = "";
-            this.txtKereses.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtKereses.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtKereses.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtKereses.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtKereses.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtKereses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtKereses.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtKereses.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtKereses.Location = new System.Drawing.Point(20, 70);
             this.txtKereses.Name = "txtKereses";
-            this.txtKereses.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtKereses.PlaceholderText = "Keresés: kérelem, osztály…";
             this.txtKereses.SelectedText = "";
             this.txtKereses.Size = new System.Drawing.Size(260, 36);
             this.txtKereses.TabIndex = 2;
             // 
             // cmbAllapot
             // 
-            this.cmbAllapot.BackColor = System.Drawing.Color.Transparent;
-            this.cmbAllapot.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbAllapot.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbAllapot.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbAllapot.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbAllapot.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbAllapot.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbAllapot.ItemHeight = 30;
@@ -216,7 +196,6 @@
             this.cmbAllapot.Location = new System.Drawing.Point(290, 70);
             this.cmbAllapot.Name = "cmbAllapot";
             this.cmbAllapot.Size = new System.Drawing.Size(160, 36);
-            this.cmbAllapot.StartIndex = 0;
             this.cmbAllapot.TabIndex = 3;
             // 
             // tlpFo
@@ -239,11 +218,9 @@
             // 
             // pnlLista
             // 
-            this.pnlLista.BackColor = System.Drawing.Color.Transparent;
-            this.pnlLista.BorderRadius = 10;
             this.pnlLista.Controls.Add(this.flpKerelmek);
             this.pnlLista.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlLista.FillColor = System.Drawing.Color.White;
+            this.pnlLista.BackColor = System.Drawing.Color.White;
             this.pnlLista.Location = new System.Drawing.Point(0, 0);
             this.pnlLista.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.pnlLista.Name = "pnlLista";
@@ -265,8 +242,6 @@
             // 
             // pnlReszletek
             // 
-            this.pnlReszletek.BackColor = System.Drawing.Color.Transparent;
-            this.pnlReszletek.BorderRadius = 10;
             this.pnlReszletek.Controls.Add(this.pnlFulTargyak);
             this.pnlReszletek.Controls.Add(this.pnlFulRendelesek);
             this.pnlReszletek.Controls.Add(this.pnlFulDiakok);
@@ -276,7 +251,7 @@
             this.pnlReszletek.Controls.Add(this.lblReszletInfo);
             this.pnlReszletek.Controls.Add(this.lblReszletCim);
             this.pnlReszletek.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlReszletek.FillColor = System.Drawing.Color.White;
+            this.pnlReszletek.BackColor = System.Drawing.Color.White;
             this.pnlReszletek.Location = new System.Drawing.Point(288, 0);
             this.pnlReszletek.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.pnlReszletek.Name = "pnlReszletek";
@@ -709,12 +684,7 @@
             // 
             // cmbDiakAllapot
             // 
-            this.cmbDiakAllapot.BackColor = System.Drawing.Color.Transparent;
-            this.cmbDiakAllapot.BorderRadius = 8;
-            this.cmbDiakAllapot.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbDiakAllapot.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbDiakAllapot.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbDiakAllapot.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbDiakAllapot.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbDiakAllapot.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbDiakAllapot.ItemHeight = 30;
@@ -727,17 +697,11 @@
             this.cmbDiakAllapot.Location = new System.Drawing.Point(108, 0);
             this.cmbDiakAllapot.Name = "cmbDiakAllapot";
             this.cmbDiakAllapot.Size = new System.Drawing.Size(160, 36);
-            this.cmbDiakAllapot.StartIndex = 0;
             this.cmbDiakAllapot.TabIndex = 0;
             // 
             // cmbOsztaly
             // 
-            this.cmbOsztaly.BackColor = System.Drawing.Color.Transparent;
-            this.cmbOsztaly.BorderRadius = 8;
-            this.cmbOsztaly.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbOsztaly.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbOsztaly.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbOsztaly.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbOsztaly.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbOsztaly.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbOsztaly.ItemHeight = 30;
@@ -749,7 +713,6 @@
             this.cmbOsztaly.Location = new System.Drawing.Point(0, 0);
             this.cmbOsztaly.Name = "cmbOsztaly";
             this.cmbOsztaly.Size = new System.Drawing.Size(100, 36);
-            this.cmbOsztaly.StartIndex = 0;
             this.cmbOsztaly.TabIndex = 2;
             // 
             // panel1
@@ -776,17 +739,12 @@
             // 
             // btnFulDiakok
             // 
-            this.btnFulDiakok.CustomBorderColor = System.Drawing.Color.White;
-            this.btnFulDiakok.CustomBorderThickness = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.btnFulDiakok.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulDiakok.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulDiakok.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFulDiakok.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnFulDiakok.FillColor = System.Drawing.Color.White;
+            this.btnFulDiakok.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFulDiakok.BackColor = System.Drawing.Color.White;
+            this.btnFulDiakok.FlatAppearance.BorderSize = 0;
             this.btnFulDiakok.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnFulDiakok.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
-            this.btnFulDiakok.HoverState.FillColor = System.Drawing.Color.White;
-            this.btnFulDiakok.HoverState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnFulDiakok.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.btnFulDiakok.Location = new System.Drawing.Point(0, 0);
             this.btnFulDiakok.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnFulDiakok.Name = "btnFulDiakok";
@@ -797,17 +755,12 @@
             // 
             // btnFulRendelesek
             // 
-            this.btnFulRendelesek.CustomBorderColor = System.Drawing.Color.White;
-            this.btnFulRendelesek.CustomBorderThickness = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.btnFulRendelesek.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulRendelesek.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulRendelesek.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFulRendelesek.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnFulRendelesek.FillColor = System.Drawing.Color.White;
+            this.btnFulRendelesek.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFulRendelesek.BackColor = System.Drawing.Color.White;
+            this.btnFulRendelesek.FlatAppearance.BorderSize = 0;
             this.btnFulRendelesek.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnFulRendelesek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
-            this.btnFulRendelesek.HoverState.FillColor = System.Drawing.Color.White;
-            this.btnFulRendelesek.HoverState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnFulRendelesek.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.btnFulRendelesek.Location = new System.Drawing.Point(88, 0);
             this.btnFulRendelesek.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnFulRendelesek.Name = "btnFulRendelesek";
@@ -818,17 +771,12 @@
             // 
             // btnFulTargyak
             // 
-            this.btnFulTargyak.CustomBorderColor = System.Drawing.Color.White;
-            this.btnFulTargyak.CustomBorderThickness = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.btnFulTargyak.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulTargyak.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnFulTargyak.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnFulTargyak.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnFulTargyak.FillColor = System.Drawing.Color.White;
+            this.btnFulTargyak.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFulTargyak.BackColor = System.Drawing.Color.White;
+            this.btnFulTargyak.FlatAppearance.BorderSize = 0;
             this.btnFulTargyak.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnFulTargyak.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
-            this.btnFulTargyak.HoverState.FillColor = System.Drawing.Color.White;
-            this.btnFulTargyak.HoverState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnFulTargyak.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.btnFulTargyak.Location = new System.Drawing.Point(196, 0);
             this.btnFulTargyak.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnFulTargyak.Name = "btnFulTargyak";
@@ -852,17 +800,13 @@
             // 
             // btnLezaras
             // 
-            this.btnLezaras.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnLezaras.BorderRadius = 8;
-            this.btnLezaras.BorderThickness = 1;
-            this.btnLezaras.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLezaras.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLezaras.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLezaras.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLezaras.FillColor = System.Drawing.Color.White;
+            this.btnLezaras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLezaras.BackColor = System.Drawing.Color.White;
+            this.btnLezaras.FlatAppearance.BorderSize = 1;
+            this.btnLezaras.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnLezaras.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnLezaras.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.btnLezaras.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnLezaras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnLezaras.Location = new System.Drawing.Point(260, 0);
             this.btnLezaras.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnLezaras.Name = "btnLezaras";
@@ -872,17 +816,13 @@
             // 
             // btnPotkor
             // 
-            this.btnPotkor.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnPotkor.BorderRadius = 8;
-            this.btnPotkor.BorderThickness = 1;
-            this.btnPotkor.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnPotkor.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnPotkor.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnPotkor.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnPotkor.FillColor = System.Drawing.Color.White;
+            this.btnPotkor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPotkor.BackColor = System.Drawing.Color.White;
+            this.btnPotkor.FlatAppearance.BorderSize = 1;
+            this.btnPotkor.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnPotkor.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnPotkor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnPotkor.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnPotkor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnPotkor.Location = new System.Drawing.Point(132, 0);
             this.btnPotkor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnPotkor.Name = "btnPotkor";
@@ -892,17 +832,13 @@
             // 
             // btnSzerkesztes
             // 
-            this.btnSzerkesztes.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnSzerkesztes.BorderRadius = 8;
-            this.btnSzerkesztes.BorderThickness = 1;
-            this.btnSzerkesztes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSzerkesztes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSzerkesztes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSzerkesztes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSzerkesztes.FillColor = System.Drawing.Color.White;
+            this.btnSzerkesztes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSzerkesztes.BackColor = System.Drawing.Color.White;
+            this.btnSzerkesztes.FlatAppearance.BorderSize = 1;
+            this.btnSzerkesztes.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnSzerkesztes.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnSzerkesztes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnSzerkesztes.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnSzerkesztes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnSzerkesztes.Location = new System.Drawing.Point(4, 0);
             this.btnSzerkesztes.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnSzerkesztes.Name = "btnSzerkesztes";
@@ -971,32 +907,32 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
-        private DesktopApp.Vezerlok.KerekGomb btnUjKerelem;
-        private DesktopApp.Vezerlok.KerekGomb btnKatalogus;
-        private DesktopApp.Vezerlok.KerekComboBox cmbAllapot;
-        private DesktopApp.Vezerlok.KerekTextBox txtKereses;
+        private System.Windows.Forms.Button btnUjKerelem;
+        private System.Windows.Forms.Button btnKatalogus;
+        private System.Windows.Forms.ComboBox cmbAllapot;
+        private System.Windows.Forms.TextBox txtKereses;
         private System.Windows.Forms.TableLayoutPanel tlpFo;
-        private DesktopApp.Vezerlok.KerekPanel pnlLista;
-        private DesktopApp.Vezerlok.KerekPanel pnlReszletek;
+        private System.Windows.Forms.Panel pnlLista;
+        private System.Windows.Forms.Panel pnlReszletek;
         private System.Windows.Forms.FlowLayoutPanel flpKerelmek;
         private System.Windows.Forms.Label lblReszletInfo;
         private System.Windows.Forms.Label lblReszletCim;
         private System.Windows.Forms.FlowLayoutPanel flpReszletGombok;
-        private DesktopApp.Vezerlok.KerekGomb btnLezaras;
-        private DesktopApp.Vezerlok.KerekGomb btnPotkor;
-        private DesktopApp.Vezerlok.KerekGomb btnSzerkesztes;
+        private System.Windows.Forms.Button btnLezaras;
+        private System.Windows.Forms.Button btnPotkor;
+        private System.Windows.Forms.Button btnSzerkesztes;
         private System.Windows.Forms.FlowLayoutPanel flpFulek;
-        private DesktopApp.Vezerlok.KerekGomb btnFulDiakok;
-        private DesktopApp.Vezerlok.KerekGomb btnFulRendelesek;
-        private DesktopApp.Vezerlok.KerekGomb btnFulTargyak;
+        private System.Windows.Forms.Button btnFulDiakok;
+        private System.Windows.Forms.Button btnFulRendelesek;
+        private System.Windows.Forms.Button btnFulTargyak;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel pnlFulTargyak;
         private System.Windows.Forms.Panel pnlFulRendelesek;
         private System.Windows.Forms.Panel pnlFulDiakok;
-        private DesktopApp.Vezerlok.KerekComboBox cmbOsztaly;
+        private System.Windows.Forms.ComboBox cmbOsztaly;
         private System.Windows.Forms.DataGridView dgvDiakok;
         private System.Windows.Forms.Label lblDiakDarab;
-        private DesktopApp.Vezerlok.KerekComboBox cmbDiakAllapot;
+        private System.Windows.Forms.ComboBox cmbDiakAllapot;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDiak;
         private System.Windows.Forms.DataGridViewTextBoxColumn colRendeles;
         private System.Windows.Forms.DataGridViewTextBoxColumn colFizetendo;

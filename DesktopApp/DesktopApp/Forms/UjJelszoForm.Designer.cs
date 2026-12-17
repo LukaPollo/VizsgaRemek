@@ -31,10 +31,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UjJelszoForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.lblInfo = new System.Windows.Forms.Label();
-            this.txtJelszo = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtJelszo = new System.Windows.Forms.TextBox();
             this.lblMegjegyzes = new System.Windows.Forms.Label();
-            this.btnMasolas = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnKesz = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMasolas = new System.Windows.Forms.Button();
+            this.btnKesz = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lblCim
@@ -61,18 +61,12 @@
             // txtJelszo
             // 
             this.txtJelszo.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtJelszo.DefaultText = "kH7-pQ2-xR9";
-            this.txtJelszo.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtJelszo.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtJelszo.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtJelszo.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtJelszo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtJelszo.Text = "kH7-pQ2-xR9";
             this.txtJelszo.Font = new System.Drawing.Font("Consolas", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtJelszo.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtJelszo.Location = new System.Drawing.Point(24, 92);
             this.txtJelszo.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.txtJelszo.Name = "txtJelszo";
-            this.txtJelszo.PlaceholderText = "";
             this.txtJelszo.ReadOnly = true;
             this.txtJelszo.SelectedText = "";
             this.txtJelszo.Size = new System.Drawing.Size(376, 42);
@@ -91,18 +85,14 @@
             // 
             // btnMasolas
             // 
-            this.btnMasolas.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMasolas.BorderRadius = 8;
-            this.btnMasolas.BorderThickness = 1;
             this.btnMasolas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMasolas.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMasolas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMasolas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMasolas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMasolas.FillColor = System.Drawing.Color.White;
+            this.btnMasolas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMasolas.BackColor = System.Drawing.Color.White;
+            this.btnMasolas.FlatAppearance.BorderSize = 1;
+            this.btnMasolas.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnMasolas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMasolas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnMasolas.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnMasolas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMasolas.Location = new System.Drawing.Point(98, 200);
             this.btnMasolas.Margin = new System.Windows.Forms.Padding(0);
             this.btnMasolas.Name = "btnMasolas";
@@ -113,14 +103,11 @@
             // 
             // btnKesz
             // 
-            this.btnKesz.BorderRadius = 8;
             this.btnKesz.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnKesz.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnKesz.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnKesz.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnKesz.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnKesz.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnKesz.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnKesz.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKesz.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnKesz.FlatAppearance.BorderSize = 0;
             this.btnKesz.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnKesz.ForeColor = System.Drawing.Color.White;
             this.btnKesz.Location = new System.Drawing.Point(216, 200);
@@ -161,9 +148,9 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label lblInfo;
-        private DesktopApp.Vezerlok.KerekTextBox txtJelszo;
+        private System.Windows.Forms.TextBox txtJelszo;
         private System.Windows.Forms.Label lblMegjegyzes;
-        private DesktopApp.Vezerlok.KerekGomb btnMasolas;
-        private DesktopApp.Vezerlok.KerekGomb btnKesz;
+        private System.Windows.Forms.Button btnMasolas;
+        private System.Windows.Forms.Button btnKesz;
     }
 }

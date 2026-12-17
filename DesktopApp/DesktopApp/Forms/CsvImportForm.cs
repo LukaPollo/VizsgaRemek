@@ -20,6 +20,9 @@ namespace DesktopApp.Forms
 
         private void CsvImportForm_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(btnImport, 8);
+            Segedek.LetiltottSzin(btnImport, Color.FromArgb(176, 197, 240));
+
             colSor.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colOsztaly.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             lblOsszegzes.Text = "";

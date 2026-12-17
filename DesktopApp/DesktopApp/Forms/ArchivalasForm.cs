@@ -17,6 +17,8 @@ namespace DesktopApp.Forms
 
         private void ArchivalasForm_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(btnArchivalas, 8);
+
             lblDiak.Text = diak.Nev + " · " + diak.Osztaly;
             rbVegzett.Checked = true;
 

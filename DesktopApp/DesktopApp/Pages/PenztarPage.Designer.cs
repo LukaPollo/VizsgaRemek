@@ -30,18 +30,18 @@
         {
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnNapiZaras = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnNapiForgalom = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnNapiZaras = new System.Windows.Forms.Button();
+            this.btnNapiForgalom = new System.Windows.Forms.Button();
             this.tlpFo = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlBefizetes = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlBefizetes = new System.Windows.Forms.Panel();
             this.tlpBal = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlTetelek = new DesktopApp.Vezerlok.KerekPanel();
-            this.pnlDiak = new DesktopApp.Vezerlok.KerekPanel();
+            this.pnlTetelek = new System.Windows.Forms.Panel();
+            this.pnlDiak = new System.Windows.Forms.Panel();
             this.lblDiakInfo = new System.Windows.Forms.Label();
             this.lblDiakNev = new System.Windows.Forms.Label();
-            this.btnDiakMonogram = new DesktopApp.Vezerlok.KorGomb();
-            this.btnQr = new DesktopApp.Vezerlok.KerekGomb();
-            this.txtDiakKereses = new DesktopApp.Vezerlok.KerekTextBox();
+            this.btnDiakMonogram = new System.Windows.Forms.Label();
+            this.btnQr = new System.Windows.Forms.Button();
+            this.txtDiakKereses = new System.Windows.Forms.TextBox();
             this.lstTalalatok = new System.Windows.Forms.ListBox();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
@@ -73,17 +73,13 @@
             // 
             // btnNapiZaras
             // 
-            this.btnNapiZaras.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnNapiZaras.BorderRadius = 8;
-            this.btnNapiZaras.BorderThickness = 1;
-            this.btnNapiZaras.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNapiZaras.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNapiZaras.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNapiZaras.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNapiZaras.FillColor = System.Drawing.Color.White;
+            this.btnNapiZaras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNapiZaras.BackColor = System.Drawing.Color.White;
+            this.btnNapiZaras.FlatAppearance.BorderSize = 1;
+            this.btnNapiZaras.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnNapiZaras.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnNapiZaras.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnNapiZaras.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnNapiZaras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnNapiZaras.Location = new System.Drawing.Point(142, 0);
             this.btnNapiZaras.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnNapiZaras.Name = "btnNapiZaras";
@@ -93,17 +89,13 @@
             // 
             // btnNapiForgalom
             // 
-            this.btnNapiForgalom.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnNapiForgalom.BorderRadius = 8;
-            this.btnNapiForgalom.BorderThickness = 1;
-            this.btnNapiForgalom.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnNapiForgalom.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNapiForgalom.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnNapiForgalom.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnNapiForgalom.FillColor = System.Drawing.Color.White;
+            this.btnNapiForgalom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNapiForgalom.BackColor = System.Drawing.Color.White;
+            this.btnNapiForgalom.FlatAppearance.BorderSize = 1;
+            this.btnNapiForgalom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnNapiForgalom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnNapiForgalom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnNapiForgalom.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnNapiForgalom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnNapiForgalom.Location = new System.Drawing.Point(4, 0);
             this.btnNapiForgalom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnNapiForgalom.Name = "btnNapiForgalom";
@@ -131,10 +123,8 @@
             // 
             // pnlBefizetes
             // 
-            this.pnlBefizetes.BackColor = System.Drawing.Color.Transparent;
-            this.pnlBefizetes.BorderRadius = 10;
             this.pnlBefizetes.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlBefizetes.FillColor = System.Drawing.Color.White;
+            this.pnlBefizetes.BackColor = System.Drawing.Color.White;
             this.pnlBefizetes.Location = new System.Drawing.Point(806, 0);
             this.pnlBefizetes.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.pnlBefizetes.Name = "pnlBefizetes";
@@ -159,10 +149,8 @@
             // 
             // pnlTetelek
             // 
-            this.pnlTetelek.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTetelek.BorderRadius = 10;
             this.pnlTetelek.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTetelek.FillColor = System.Drawing.Color.White;
+            this.pnlTetelek.BackColor = System.Drawing.Color.White;
             this.pnlTetelek.Location = new System.Drawing.Point(0, 158);
             this.pnlTetelek.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             this.pnlTetelek.Name = "pnlTetelek";
@@ -171,15 +159,13 @@
             // 
             // pnlDiak
             // 
-            this.pnlDiak.BackColor = System.Drawing.Color.Transparent;
-            this.pnlDiak.BorderRadius = 10;
             this.pnlDiak.Controls.Add(this.lblDiakInfo);
             this.pnlDiak.Controls.Add(this.lblDiakNev);
             this.pnlDiak.Controls.Add(this.btnDiakMonogram);
             this.pnlDiak.Controls.Add(this.btnQr);
             this.pnlDiak.Controls.Add(this.txtDiakKereses);
             this.pnlDiak.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlDiak.FillColor = System.Drawing.Color.White;
+            this.pnlDiak.BackColor = System.Drawing.Color.White;
             this.pnlDiak.Location = new System.Drawing.Point(0, 0);
             this.pnlDiak.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.pnlDiak.Name = "pnlDiak";
@@ -212,16 +198,12 @@
             // 
             // btnDiakMonogram
             // 
-            this.btnDiakMonogram.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnDiakMonogram.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnDiakMonogram.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
-            this.btnDiakMonogram.DisabledState.ForeColor = System.Drawing.Color.White;
-            this.btnDiakMonogram.Enabled = false;
-            this.btnDiakMonogram.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
+            this.btnDiakMonogram.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(149)))), ((int)(((byte)(245)))));
             this.btnDiakMonogram.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnDiakMonogram.ForeColor = System.Drawing.Color.White;
             this.btnDiakMonogram.Location = new System.Drawing.Point(15, 67);
             this.btnDiakMonogram.Name = "btnDiakMonogram";
+            this.btnDiakMonogram.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnDiakMonogram.Size = new System.Drawing.Size(56, 56);
             this.btnDiakMonogram.TabIndex = 2;
             this.btnDiakMonogram.Text = "SMM";
@@ -229,18 +211,13 @@
             // btnQr
             // 
             this.btnQr.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnQr.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.btnQr.BorderRadius = 8;
-            this.btnQr.BorderThickness = 1;
-            this.btnQr.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnQr.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnQr.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnQr.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnQr.FillColor = System.Drawing.Color.White;
+            this.btnQr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQr.BackColor = System.Drawing.Color.White;
+            this.btnQr.FlatAppearance.BorderSize = 1;
+            this.btnQr.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
             this.btnQr.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnQr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnQr.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.btnQr.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnQr.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnQr.Location = new System.Drawing.Point(666, 16);
             this.btnQr.Name = "btnQr";
             this.btnQr.Size = new System.Drawing.Size(110, 41);
@@ -251,21 +228,11 @@
             // 
             this.txtDiakKereses.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtDiakKereses.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.txtDiakKereses.BorderRadius = 8;
             this.txtDiakKereses.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtDiakKereses.DefaultText = "";
-            this.txtDiakKereses.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtDiakKereses.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtDiakKereses.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtDiakKereses.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtDiakKereses.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.txtDiakKereses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDiakKereses.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtDiakKereses.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtDiakKereses.Location = new System.Drawing.Point(16, 16);
             this.txtDiakKereses.Name = "txtDiakKereses";
-            this.txtDiakKereses.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtDiakKereses.PlaceholderText = "Keresés: diák neve vagy kódja…";
             this.txtDiakKereses.SelectedText = "";
             this.txtDiakKereses.Size = new System.Drawing.Size(640, 41);
             this.txtDiakKereses.TabIndex = 0;
@@ -314,16 +281,16 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
-        private DesktopApp.Vezerlok.KerekGomb btnNapiZaras;
-        private DesktopApp.Vezerlok.KerekGomb btnNapiForgalom;
+        private System.Windows.Forms.Button btnNapiZaras;
+        private System.Windows.Forms.Button btnNapiForgalom;
         private System.Windows.Forms.TableLayoutPanel tlpFo;
         private System.Windows.Forms.TableLayoutPanel tlpBal;
-        private DesktopApp.Vezerlok.KerekPanel pnlDiak;
-        private DesktopApp.Vezerlok.KerekPanel pnlBefizetes;
-        private DesktopApp.Vezerlok.KerekPanel pnlTetelek;
-        private DesktopApp.Vezerlok.KerekTextBox txtDiakKereses;
-        private DesktopApp.Vezerlok.KerekGomb btnQr;
-        private DesktopApp.Vezerlok.KorGomb btnDiakMonogram;
+        private System.Windows.Forms.Panel pnlDiak;
+        private System.Windows.Forms.Panel pnlBefizetes;
+        private System.Windows.Forms.Panel pnlTetelek;
+        private System.Windows.Forms.TextBox txtDiakKereses;
+        private System.Windows.Forms.Button btnQr;
+        private System.Windows.Forms.Label btnDiakMonogram;
         private System.Windows.Forms.Label lblDiakInfo;
         private System.Windows.Forms.Label lblDiakNev;
         private System.Windows.Forms.ListBox lstTalalatok;

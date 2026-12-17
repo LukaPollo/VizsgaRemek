@@ -28,6 +28,10 @@ namespace DesktopApp.Forms
 
         private void FiokGeneralasForm_Load(object sender, EventArgs e)
         {
+            Segedek.Lekerekit(btnGeneralas, 8);
+            Segedek.LetiltottSzin(btnGeneralas, Color.FromArgb(176, 197, 240));
+            Segedek.LetiltottSzin(btnNyomtatas, Color.FromArgb(243, 244, 246));
+
             lblFigyelmeztetes.Visible = false;
             btnNyomtatas.Enabled = false;
 

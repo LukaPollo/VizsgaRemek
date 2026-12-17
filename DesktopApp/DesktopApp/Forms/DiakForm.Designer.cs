@@ -31,15 +31,15 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DiakForm));
             this.lblCim = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.txtNev = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtNev = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtOm = new DesktopApp.Vezerlok.KerekTextBox();
+            this.txtOm = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.cmbOsztaly = new DesktopApp.Vezerlok.KerekComboBox();
+            this.cmbOsztaly = new System.Windows.Forms.ComboBox();
             this.lblKod = new System.Windows.Forms.Label();
             this.lblHiba = new System.Windows.Forms.Label();
-            this.btnMegse = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnMentes = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnMegse = new System.Windows.Forms.Button();
+            this.btnMentes = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lblCim
@@ -65,21 +65,12 @@
             // 
             // txtNev
             // 
-            this.txtNev.BorderRadius = 8;
             this.txtNev.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtNev.DefaultText = "";
-            this.txtNev.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtNev.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtNev.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtNev.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtNev.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtNev.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtNev.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtNev.ForeColor = System.Drawing.Color.DimGray;
-            this.txtNev.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtNev.Location = new System.Drawing.Point(24, 90);
             this.txtNev.Name = "txtNev";
-            this.txtNev.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtNev.PlaceholderText = "pl. Kiss Anna";
             this.txtNev.SelectedText = "";
             this.txtNev.Size = new System.Drawing.Size(376, 36);
             this.txtNev.TabIndex = 3;
@@ -96,22 +87,13 @@
             // 
             // txtOm
             // 
-            this.txtOm.BorderRadius = 8;
             this.txtOm.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtOm.DefaultText = "";
-            this.txtOm.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtOm.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtOm.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtOm.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtOm.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtOm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOm.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtOm.ForeColor = System.Drawing.Color.DimGray;
-            this.txtOm.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtOm.Location = new System.Drawing.Point(24, 156);
             this.txtOm.MaxLength = 11;
             this.txtOm.Name = "txtOm";
-            this.txtOm.PlaceholderForeColor = System.Drawing.Color.Gray;
-            this.txtOm.PlaceholderText = "11 számjegy";
             this.txtOm.SelectedText = "";
             this.txtOm.Size = new System.Drawing.Size(376, 36);
             this.txtOm.TabIndex = 5;
@@ -128,11 +110,7 @@
             // 
             // cmbOsztaly
             // 
-            this.cmbOsztaly.BackColor = System.Drawing.Color.Transparent;
-            this.cmbOsztaly.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbOsztaly.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbOsztaly.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbOsztaly.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cmbOsztaly.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cmbOsztaly.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbOsztaly.ItemHeight = 30;
@@ -162,19 +140,15 @@
             // 
             // btnMegse
             // 
-            this.btnMegse.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMegse.BorderRadius = 8;
-            this.btnMegse.BorderThickness = 1;
             this.btnMegse.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMegse.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnMegse.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMegse.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMegse.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMegse.FillColor = System.Drawing.Color.White;
+            this.btnMegse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMegse.BackColor = System.Drawing.Color.White;
+            this.btnMegse.FlatAppearance.BorderSize = 1;
+            this.btnMegse.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnMegse.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMegse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnMegse.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnMegse.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMegse.Location = new System.Drawing.Point(98, 340);
             this.btnMegse.Margin = new System.Windows.Forms.Padding(0);
             this.btnMegse.Name = "btnMegse";
@@ -184,13 +158,10 @@
             // 
             // btnMentes
             // 
-            this.btnMentes.BorderRadius = 8;
             this.btnMentes.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMentes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMentes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMentes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMentes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMentes.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnMentes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMentes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnMentes.FlatAppearance.BorderSize = 0;
             this.btnMentes.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnMentes.ForeColor = System.Drawing.Color.White;
             this.btnMentes.Location = new System.Drawing.Point(216, 340);
@@ -239,14 +210,14 @@
 
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.Label label1;
-        private DesktopApp.Vezerlok.KerekTextBox txtNev;
+        private System.Windows.Forms.TextBox txtNev;
         private System.Windows.Forms.Label label2;
-        private DesktopApp.Vezerlok.KerekTextBox txtOm;
+        private System.Windows.Forms.TextBox txtOm;
         private System.Windows.Forms.Label label3;
-        private DesktopApp.Vezerlok.KerekComboBox cmbOsztaly;
+        private System.Windows.Forms.ComboBox cmbOsztaly;
         private System.Windows.Forms.Label lblKod;
         private System.Windows.Forms.Label lblHiba;
-        private DesktopApp.Vezerlok.KerekGomb btnMegse;
-        private DesktopApp.Vezerlok.KerekGomb btnMentes;
+        private System.Windows.Forms.Button btnMegse;
+        private System.Windows.Forms.Button btnMentes;
     }
 }

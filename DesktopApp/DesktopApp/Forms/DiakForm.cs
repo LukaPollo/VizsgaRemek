@@ -22,6 +22,13 @@ namespace DesktopApp.Forms
 
         private void DiakForm_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtNev, 36);
+            Segedek.Mezo(txtOm, 36);
+            Segedek.Lista(cmbOsztaly);
+            Segedek.Lekerekit(btnMentes, 8);
+            Segedek.Helyorzo(txtNev, "pl. Kiss Anna");
+            Segedek.Helyorzo(txtOm, "11 számjegy");
+
             foreach (Osztaly o in osztalyok)
             {
                 cmbOsztaly.Items.Add(o);

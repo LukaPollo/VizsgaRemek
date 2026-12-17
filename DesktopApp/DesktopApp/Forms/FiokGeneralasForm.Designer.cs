@@ -39,9 +39,9 @@
             this.lblInfo = new System.Windows.Forms.Label();
             this.dgvKodok = new System.Windows.Forms.DataGridView();
             this.lblFigyelmeztetes = new System.Windows.Forms.Label();
-            this.btnGeneralas = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnNyomtatas = new DesktopApp.Vezerlok.KerekGomb();
-            this.btnBezaras = new DesktopApp.Vezerlok.KerekGomb();
+            this.btnGeneralas = new System.Windows.Forms.Button();
+            this.btnNyomtatas = new System.Windows.Forms.Button();
+            this.btnBezaras = new System.Windows.Forms.Button();
             this.pdLapok = new System.Drawing.Printing.PrintDocument();
             this.ppdElonezet = new System.Windows.Forms.PrintPreviewDialog();
             this.colNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -140,13 +140,10 @@
             // 
             // btnGeneralas
             // 
-            this.btnGeneralas.BorderRadius = 8;
             this.btnGeneralas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGeneralas.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnGeneralas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnGeneralas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(197)))), ((int)(((byte)(240)))));
-            this.btnGeneralas.DisabledState.ForeColor = System.Drawing.Color.White;
-            this.btnGeneralas.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnGeneralas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGeneralas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.btnGeneralas.FlatAppearance.BorderSize = 0;
             this.btnGeneralas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnGeneralas.ForeColor = System.Drawing.Color.White;
             this.btnGeneralas.Location = new System.Drawing.Point(24, 471);
@@ -158,19 +155,15 @@
             // 
             // btnNyomtatas
             // 
-            this.btnNyomtatas.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnNyomtatas.BorderRadius = 8;
-            this.btnNyomtatas.BorderThickness = 1;
             this.btnNyomtatas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNyomtatas.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
-            this.btnNyomtatas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnNyomtatas.DisabledState.FillColor = System.Drawing.Color.White;
-            this.btnNyomtatas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(192)))), ((int)(((byte)(204)))));
             this.btnNyomtatas.Enabled = false;
-            this.btnNyomtatas.FillColor = System.Drawing.Color.White;
+            this.btnNyomtatas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNyomtatas.BackColor = System.Drawing.Color.White;
+            this.btnNyomtatas.FlatAppearance.BorderSize = 1;
+            this.btnNyomtatas.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnNyomtatas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnNyomtatas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnNyomtatas.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnNyomtatas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnNyomtatas.Location = new System.Drawing.Point(189, 471);
             this.btnNyomtatas.Margin = new System.Windows.Forms.Padding(0);
             this.btnNyomtatas.Name = "btnNyomtatas";
@@ -181,19 +174,15 @@
             // 
             // btnBezaras
             // 
-            this.btnBezaras.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnBezaras.BorderRadius = 8;
-            this.btnBezaras.BorderThickness = 1;
             this.btnBezaras.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBezaras.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnBezaras.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnBezaras.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnBezaras.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnBezaras.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnBezaras.FillColor = System.Drawing.Color.White;
+            this.btnBezaras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBezaras.BackColor = System.Drawing.Color.White;
+            this.btnBezaras.FlatAppearance.BorderSize = 1;
+            this.btnBezaras.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
             this.btnBezaras.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnBezaras.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnBezaras.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnBezaras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnBezaras.Location = new System.Drawing.Point(799, 471);
             this.btnBezaras.Margin = new System.Windows.Forms.Padding(0);
             this.btnBezaras.Name = "btnBezaras";
@@ -292,9 +281,9 @@
         private System.Windows.Forms.Label lblInfo;
         private System.Windows.Forms.DataGridView dgvKodok;
         private System.Windows.Forms.Label lblFigyelmeztetes;
-        private DesktopApp.Vezerlok.KerekGomb btnGeneralas;
-        private DesktopApp.Vezerlok.KerekGomb btnNyomtatas;
-        private DesktopApp.Vezerlok.KerekGomb btnBezaras;
+        private System.Windows.Forms.Button btnGeneralas;
+        private System.Windows.Forms.Button btnNyomtatas;
+        private System.Windows.Forms.Button btnBezaras;
         private System.Drawing.Printing.PrintDocument pdLapok;
         private System.Windows.Forms.PrintPreviewDialog ppdElonezet;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNev;

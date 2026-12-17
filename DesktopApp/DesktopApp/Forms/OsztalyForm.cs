@@ -20,6 +20,13 @@ namespace DesktopApp.Forms
 
         private void OsztalyForm_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtNev, 36);
+            Segedek.Lista(cmbEvfolyam);
+            Segedek.Lista(cmbOfo);
+            Segedek.Lista(cmbHelyettes);
+            Segedek.Lekerekit(btnMentes, 8);
+            Segedek.Helyorzo(txtNev, "pl. 9.A, 11.BH vagy 1/9.E");
+
             Tanar nincs = new Tanar { Id = 0, Nev = "– nincs –" };
             cmbOfo.Items.Add(nincs);
             cmbHelyettes.Items.Add(nincs);

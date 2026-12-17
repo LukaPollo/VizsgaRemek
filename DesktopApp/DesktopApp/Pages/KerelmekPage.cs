@@ -1,4 +1,4 @@
-﻿using DesktopApp.Vezerlok;
+﻿using DesktopApp.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,8 +13,8 @@ namespace DesktopApp.Pages
 {
     public partial class KerelmekPage : UserControl
     {
-        private KerekPanel kijeloltKerelem;
-        private KerekGomb aktivFul;
+        private Panel kijeloltKerelem;
+        private Button aktivFul;
 
         public KerelmekPage()
         {
@@ -24,12 +24,12 @@ namespace DesktopApp.Pages
         {
             int szel = flpKerelmek.ClientSize.Width - 25;   // görgetősávnak hely
 
-            KerekPanel kartya = new KerekPanel();
+            Panel kartya = new Panel();
             kartya.Size = new Size(szel, 74);
-            kartya.BorderRadius = 8;
-            kartya.FillColor = Color.White;
+            kartya.BackColor = Color.White;
             kartya.Margin = new Padding(0, 0, 0, 6);
             kartya.Cursor = Cursors.Hand;
+            Segedek.Lekerekit(kartya, 8);
 
             Label lblNev = new Label();
             lblNev.Text = nev;
@@ -51,14 +51,15 @@ namespace DesktopApp.Pages
             lblInfo.Location = new Point(10, 30);
             lblInfo.Size = new Size(szel - 20, 18);
 
-            KerekProgressBar pb = new KerekProgressBar();
-            pb.Value = szazalek;
-            pb.Location = new Point(10, 56);
-            pb.Size = new Size(szel - 60, 8);
-            pb.BorderRadius = 4;
-            pb.FillColor = Color.FromArgb(229, 231, 235);
-            pb.ProgressColor = Color.FromArgb(61, 111, 224);
-            pb.ProgressColor2 = Color.FromArgb(61, 111, 224);
+            Panel sav = new Panel();
+            sav.BackColor = Color.FromArgb(229, 231, 235);
+            sav.Location = new Point(10, 56);
+            sav.Size = new Size(szel - 60, 8);
+
+            Panel toltes = new Panel();
+            toltes.BackColor = Color.FromArgb(61, 111, 224);
+            toltes.Size = new Size(sav.Width * szazalek / 100, 8);
+            sav.Controls.Add(toltes);
 
             Label lblSzazalek = new Label();
             lblSzazalek.Text = szazalek + "%";
@@ -70,7 +71,7 @@ namespace DesktopApp.Pages
 
             kartya.Controls.Add(lblNev);
             kartya.Controls.Add(lblInfo);
-            kartya.Controls.Add(pb);
+            kartya.Controls.Add(sav);
             kartya.Controls.Add(lblSzazalek);
 
             // kattintás a kártyára vagy bármelyik részére
@@ -80,20 +81,30 @@ namespace DesktopApp.Pages
                 c.Click += (s, e) => KerelemKivalaszt(kartya);
             }
 
+            toltes.Click += (s, e) => KerelemKivalaszt(kartya);
             flpKerelmek.Controls.Add(kartya);
         }
 
-        private void KerelemKivalaszt(KerekPanel kartya)
+        private void KerelemKivalaszt(Panel kartya)
         {
             if (kijeloltKerelem != null)
             {
-                kijeloltKerelem.FillColor = Color.White;
+                kijeloltKerelem.BackColor = Color.White;
             }
-            kartya.FillColor = Color.FromArgb(238, 242, 251);
+            kartya.BackColor = Color.FromArgb(238, 242, 251);
             kijeloltKerelem = kartya;
         }
         private void KerelmekPage_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtKereses, 36);
+            Segedek.Lista(cmbAllapot);
+            Segedek.Lista(cmbDiakAllapot);
+            Segedek.Lista(cmbOsztaly);
+            Segedek.Lekerekit(pnlLista, 10);
+            Segedek.Lekerekit(pnlReszletek, 10);
+            Segedek.Lekerekit(btnUjKerelem, 8);
+            Segedek.Helyorzo(txtKereses, "Keresés: kérelem, osztály…");
+
             KerelemHozzaad("Iskolapóló és nyakkendő", "Rendelési · 9. évf. · dec. 15.", 71);
             KerelemHozzaad("Gólyatábor 2026", "Fizetési · 9. évf. · dec. 20.", 65);
             KerelemHozzaad("Színházjegy – 10. évf.", "Fizetési · 10. évf. · jan. 10.", 10);
@@ -111,7 +122,11 @@ namespace DesktopApp.Pages
             KerelemHozzaad("Bécsi adventi kirándulás", "Fizetési · 11–12. évf. · dec. 6.", 89);
             KerelemHozzaad("Szekrénykulcs pótlás", "Kauciós · egyéni · folyamatos", 50);
             KerelemHozzaad("Szalagtűző bál – vacsora", "Piszkozat · 12. évf.", 0);
-            KerelemKivalaszt((KerekPanel)flpKerelmek.Controls[0]);
+            KerelemKivalaszt((Panel)flpKerelmek.Controls[0]);
+
+            cmbAllapot.SelectedIndex = 0;
+            cmbDiakAllapot.SelectedIndex = 0;
+            cmbOsztaly.SelectedIndex = 0;
 
             colAllapot.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colFizetendo.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -139,17 +154,15 @@ namespace DesktopApp.Pages
             FulValt(btnFulDiakok, pnlFulDiakok);
         }
 
-        private void FulValt(KerekGomb ful, Panel tartalom)
+        private void FulValt(Button ful, Panel tartalom)
         {
             if (aktivFul != null)
             {
                 aktivFul.ForeColor = Color.FromArgb(107, 114, 128);
-                aktivFul.CustomBorderColor = Color.White;
                 aktivFul.Font = new Font("Segoe UI", 9.75f, FontStyle.Regular);
             }
 
             ful.ForeColor = Color.FromArgb(61, 111, 224);
-            ful.CustomBorderColor = Color.FromArgb(61, 111, 224);
             ful.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
             aktivFul = ful;
 

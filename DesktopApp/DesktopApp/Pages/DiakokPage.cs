@@ -30,6 +30,14 @@ namespace DesktopApp.Pages
 
         private async void DiakokPage_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtKereses, 36);
+            Segedek.Lekerekit(pnlOsztalyok, 10);
+            Segedek.Lekerekit(pnlDiakok, 10);
+            Segedek.Lekerekit(btnUjDiak, 8);
+            Segedek.LetiltottSzin(btnUjDiak, Color.FromArgb(176, 197, 240));
+            Segedek.LetiltottSzin(btnFiokok, Color.FromArgb(243, 244, 246));
+            Segedek.Helyorzo(txtKereses, "Keresés: név, OM, belső kód");
+
             colFiok.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colHatralek.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
 

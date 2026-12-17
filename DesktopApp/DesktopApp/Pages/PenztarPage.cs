@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DesktopApp.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -67,6 +68,13 @@ namespace DesktopApp.Forms
 
         private void PenztarPage_Load(object sender, EventArgs e)
         {
+            Segedek.Mezo(txtDiakKereses, 41);
+            Segedek.Lekerekit(pnlBefizetes, 10);
+            Segedek.Lekerekit(pnlTetelek, 10);
+            Segedek.Lekerekit(pnlDiak, 10);
+            Segedek.Kor(btnDiakMonogram);
+            Segedek.Helyorzo(txtDiakKereses, "Keresés: diák neve vagy kódja…");
+
             NincsDiak();
 
             this.MouseDown += (s, ev) => lstTalalatok.Visible = false;   // az oldal üres része

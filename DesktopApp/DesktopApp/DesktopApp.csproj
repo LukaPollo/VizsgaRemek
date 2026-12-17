@@ -172,7 +172,6 @@
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
     <Compile Include="Services\Segedek.cs" />
-    <Compile Include="Vezerlok.cs" />
     <EmbeddedResource Include="Forms\ArchivalasForm.resx">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
     </EmbeddedResource>
