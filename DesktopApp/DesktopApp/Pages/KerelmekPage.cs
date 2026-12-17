@@ -86,9 +86,9 @@ namespace DesktopApp.Pages
                 Kivalaszt(kartya);
                 if (e.Button == MouseButtons.Right)
                 {
-                    MenuFrissitese(k);
-                    if (tsmiSzerkesztes.Visible)
+                    if (k.Allapot == "draft" || k.Allapot == "open")
                     {
+                        MenuFrissitese(k);
                         cmsKerelem.Show(Cursor.Position);
                     }
                 }
@@ -204,7 +204,6 @@ namespace DesktopApp.Pages
             TargyakBetoltese();
 
             FulValt(btnFulDiakok, pnlFulDiakok);
-            this.ActiveControl = txtKereses;
             await KerelmekBetoltese();
         }
 

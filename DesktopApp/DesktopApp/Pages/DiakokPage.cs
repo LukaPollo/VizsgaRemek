@@ -42,7 +42,6 @@ namespace DesktopApp.Pages
             colHatralek.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             lblOfo.Text = "";
-            this.ActiveControl = txtKereses;
             btnUjDiak.Enabled = false;
 
             await AdatokBetoltese();
