@@ -114,6 +114,17 @@ CREATE TABLE IF NOT EXISTS classes (
   FOREIGN KEY (school_year_id) REFERENCES school_years(id)
 );
 
+-- Osztályfőnökök és helyetteseik. Osztályonként legfeljebb egy ofő és egy helyettes.
+CREATE TABLE IF NOT EXISTS class_teachers (
+  class_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL, -- a tanár (role = 'teacher')
+  is_deputy BOOLEAN NOT NULL DEFAULT FALSE, -- FALSE: ofő, TRUE: helyettes
+
+  PRIMARY KEY (class_id, user_id),
+  FOREIGN KEY (class_id) REFERENCES classes(id),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
 -- Diákok.
 CREATE TABLE IF NOT EXISTS students (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -124,7 +135,7 @@ CREATE TABLE IF NOT EXISTS students (
   om_id CHAR(11) NULL, -- oktatási azonosító (a diák appban nem jelenik meg)
   public_code CHAR(8) NOT NULL UNIQUE, -- belső diákkód: keresés, utalási közlemény
   qr_token CHAR(32) NOT NULL UNIQUE, -- a diák QR-kódja a pénztárhoz
-  active BOOLEAN NOT NULL DEFAULT TRUE,
+  status ENUM('active','graduated','left') NOT NULL DEFAULT 'active', -- aktív / végzett / elment
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
   INDEX (name), -- gyors névkeresés a pénztárban
@@ -133,11 +144,12 @@ CREATE TABLE IF NOT EXISTS students (
   FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
--- Meghívók: az admin hívja meg a tanárokat és a diákokat (8 karakteres kód, 72 óra).
+-- Meghívók: az admin hívja meg a tanárokat és a diákokat (8 karakteres kód).
+-- Diákoknál a kódot kinyomtatva kapják meg, 14 napig érvényes.
 CREATE TABLE IF NOT EXISTS invitations (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   institution_id INT UNSIGNED NOT NULL,
-  email VARCHAR(190) NOT NULL,
+  email VARCHAR(190) NULL, -- tanárnál a meghívott címe; diáknál a beváltáskor kerül bele
   role ENUM('teacher','student') NOT NULL,
   student_id INT UNSIGNED NULL, -- diák meghívásánál: melyik diákhoz tartozik a fiók
   code_hash CHAR(64) NOT NULL, -- a meghívókód SHA-256 hash-e
@@ -148,5 +160,58 @@ CREATE TABLE IF NOT EXISTS invitations (
 
   FOREIGN KEY (institution_id) REFERENCES institutions(id),
   FOREIGN KEY (invited_by) REFERENCES users(id),
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+-- Kérelmek: fizetési, rendelési vagy kauciós. Tanévhez kötődnek.
+-- draft (piszkozat) → open (nyitott) → closed (lezárt), vagy cancelled (visszavont)
+CREATE TABLE IF NOT EXISTS requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  school_year_id INT UNSIGNED NOT NULL,
+  type ENUM('payment','order','deposit') NOT NULL DEFAULT 'payment',
+  title VARCHAR(160) NOT NULL,
+  description TEXT NULL,
+  amount INT UNSIGNED NULL, -- fizetési kérelemnél: összeg diákonként, egész forint
+  due_date DATE NULL, -- fizetési határidő
+  teacher_can_collect BOOLEAN NOT NULL DEFAULT TRUE, -- az ofő beszedheti-e készpénzben
+  state ENUM('draft','open','closed','cancelled') NOT NULL DEFAULT 'draft',
+  published_at DATETIME NULL, -- megnyitás ideje
+  closed_at DATETIME NULL,
+  created_by INT UNSIGNED NOT NULL, -- az admin
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  INDEX (school_year_id, state),
+  FOREIGN KEY (school_year_id) REFERENCES school_years(id),
+  FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+-- Mely osztályoknak szól a kérelem.
+CREATE TABLE IF NOT EXISTS request_classes (
+  request_id INT UNSIGNED NOT NULL,
+  class_id INT UNSIGNED NOT NULL,
+
+  PRIMARY KEY (request_id, class_id),
+  FOREIGN KEY (request_id) REFERENCES requests(id) ON DELETE CASCADE,
+  FOREIGN KEY (class_id) REFERENCES classes(id)
+);
+
+-- Kötelezettségek: diákonként, hogy mennyit kell fizetnie egy kérelemre.
+-- A kérelem megnyitásakor jönnek létre a célcsoport aktív diákjainak.
+CREATE TABLE IF NOT EXISTS obligations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  request_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  due_amount INT UNSIGNED NOT NULL, -- fizetendő összeg
+  discount INT UNSIGNED NOT NULL DEFAULT 0, -- kedvezmény
+  discount_reason VARCHAR(255) NULL,
+  paid_amount INT UNSIGNED NOT NULL DEFAULT 0, -- befizetve
+  with_teacher INT UNSIGNED NOT NULL DEFAULT 0, -- az ofő beszedte, még nem adta le
+  status ENUM('open','with_teacher','partial','paid','waived','cancelled') NOT NULL DEFAULT 'open',
+  due_date DATE NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (request_id, student_id), -- egy diák egy kérelemhez csak egyszer
+  INDEX (student_id, status), -- a diák hátralékának gyors számolásához
+  FOREIGN KEY (request_id) REFERENCES requests(id),
   FOREIGN KEY (student_id) REFERENCES students(id)
 );

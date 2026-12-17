@@ -253,10 +253,14 @@ namespace DesktopApp.Services
             string json = await Get("school-years/active");
             return JObject.Parse(json)["cim"].ToString();
         }
-
         public static async Task TanevValtas(List<OsztalyLeptetes> osztalyok, List<string> uj9, bool ofok)
         {
             await Post("school-years/rollover", new { osztalyok = osztalyok, uj9 = uj9, ofok = ofok });
+        }
+        public static async Task<List<Kerelem>> KerelmekLekerese()
+        {
+            string json = await Get("requests");
+            return JsonConvert.DeserializeObject<List<Kerelem>>(json);
         }
     }
 }

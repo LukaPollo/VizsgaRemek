@@ -8,31 +8,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DesktopApp.DTO;
+using System.Globalization;
 
 namespace DesktopApp.Pages
 {
     public partial class KerelmekPage : UserControl
     {
-        private Panel kijeloltKerelem;
+        private List<Kerelem> kerelmek = new List<Kerelem>();
+        private Panel kijeloltKartya;
+        private string[] allapotok = { "", "draft", "open", "closed", "cancelled" };
+        private CultureInfo magyar = new CultureInfo("hu-HU");
         private Button aktivFul;
 
         public KerelmekPage()
         {
             InitializeComponent();
         }
-        private void KerelemHozzaad(string nev, string info, int szazalek)
+
+        private void KartyaHozzaad(Kerelem k)
         {
-            int szel = flpKerelmek.ClientSize.Width - 25;   // görgetősávnak hely
+            int szel = flpKerelmek.ClientSize.Width - 25;
 
             Panel kartya = new Panel();
             kartya.Size = new Size(szel, 74);
             kartya.BackColor = Color.White;
             kartya.Margin = new Padding(0, 0, 0, 6);
             kartya.Cursor = Cursors.Hand;
+            kartya.Tag = k;
             Segedek.Lekerekit(kartya, 8);
 
             Label lblNev = new Label();
-            lblNev.Text = nev;
+            lblNev.Text = k.Cim;
             lblNev.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblNev.ForeColor = Color.FromArgb(17, 24, 39);
             lblNev.BackColor = Color.Transparent;
@@ -42,7 +49,7 @@ namespace DesktopApp.Pages
             lblNev.Size = new Size(szel - 20, 22);
 
             Label lblInfo = new Label();
-            lblInfo.Text = info;
+            lblInfo.Text = KartyaInfo(k);
             lblInfo.Font = new Font("Segoe UI", 8.5f);
             lblInfo.ForeColor = Color.FromArgb(107, 114, 128);
             lblInfo.BackColor = Color.Transparent;
@@ -58,11 +65,11 @@ namespace DesktopApp.Pages
 
             Panel toltes = new Panel();
             toltes.BackColor = Color.FromArgb(61, 111, 224);
-            toltes.Size = new Size(sav.Width * szazalek / 100, 8);
+            toltes.Size = new Size(sav.Width * k.Szazalek / 100, 8);
             sav.Controls.Add(toltes);
 
             Label lblSzazalek = new Label();
-            lblSzazalek.Text = szazalek + "%";
+            lblSzazalek.Text = k.Szazalek + "%";
             lblSzazalek.Font = new Font("Segoe UI", 8f);
             lblSzazalek.ForeColor = Color.FromArgb(107, 114, 128);
             lblSzazalek.BackColor = Color.Transparent;
@@ -74,27 +81,92 @@ namespace DesktopApp.Pages
             kartya.Controls.Add(sav);
             kartya.Controls.Add(lblSzazalek);
 
-            // kattintás a kártyára vagy bármelyik részére
-            kartya.Click += (s, e) => KerelemKivalaszt(kartya);
+            MouseEventHandler kattintas = (s, e) =>
+            {
+                Kivalaszt(kartya);
+                if (e.Button == MouseButtons.Right)
+                {
+                    MenuFrissitese(k);
+                    if (tsmiSzerkesztes.Visible)
+                    {
+                        cmsKerelem.Show(Cursor.Position);
+                    }
+                }
+            };
+            kartya.MouseDown += kattintas;
+            toltes.MouseDown += kattintas;
             foreach (Control c in kartya.Controls)
             {
-                c.Click += (s, e) => KerelemKivalaszt(kartya);
+                c.MouseDown += kattintas;
             }
 
-            toltes.Click += (s, e) => KerelemKivalaszt(kartya);
             flpKerelmek.Controls.Add(kartya);
         }
 
-        private void KerelemKivalaszt(Panel kartya)
+        private string KartyaInfo(Kerelem k)
         {
-            if (kijeloltKerelem != null)
-            {
-                kijeloltKerelem.BackColor = Color.White;
-            }
-            kartya.BackColor = Color.FromArgb(238, 242, 251);
-            kijeloltKerelem = kartya;
+            string elso = k.Allapot == "open" ? k.TipusNev : k.AllapotNev;
+            string info = elso + " · " + (k.Osztalyok ?? "nincs osztály");
+            return k.Hatarido != null ? info + " · " + k.Hatarido : info;
         }
-        private void KerelmekPage_Load(object sender, EventArgs e)
+
+        private Kerelem KijeloltKerelem()
+        {
+            return kijeloltKartya != null ? (Kerelem)kijeloltKartya.Tag : null;
+        }
+
+        private void Kivalaszt(Panel kartya)
+        {
+            if (kijeloltKartya != null)
+            {
+                kijeloltKartya.BackColor = Color.White;
+            }
+            kijeloltKartya = kartya;
+            if (kartya != null)
+            {
+                kartya.BackColor = Color.FromArgb(238, 242, 251);
+            }
+            ReszletekFrissitese();
+        }
+
+        private void ReszletekFrissitese()
+        {
+            Kerelem k = KijeloltKerelem();
+            lblNincsKijelolve.Visible = k == null;
+            if (k == null)
+            {
+                return;
+            }
+
+            string info = k.TipusNev + " · " + k.AllapotNev;
+            if (k.Osszeg > 0)
+            {
+                info += " · " + k.Osszeg.ToString("N0", magyar) + " Ft / fő";
+            }
+            if (k.Hatarido != null)
+            {
+                info += " · határidő: " + k.Hatarido;
+            }
+            info += " · " + (k.Osztalyok ?? "nincs osztály");
+
+            lblReszletCim.Text = k.Cim;
+            lblReszletInfo.Text = info;
+            btnFulRendelesek.Visible = k.Tipus != "payment";
+            btnFulTargyak.Visible = k.Tipus != "payment";
+            FulValt(btnFulDiakok, pnlFulDiakok);
+        }
+
+        private void MenuFrissitese(Kerelem k)
+        {
+            bool aktiv = k.Allapot == "draft" || k.Allapot == "open";
+            tsmiSzerkesztes.Visible = aktiv;
+            tsmiMegnyitas.Visible = k.Allapot == "draft";
+            tsmiLezaras.Visible = k.Allapot == "open";
+            tsmiVisszavonas.Visible = aktiv;
+            tssKerelem.Visible = aktiv;
+        }
+
+        private async void KerelmekPage_Load(object sender, EventArgs e)
         {
             Segedek.Mezo(txtKereses, 36);
             Segedek.Lista(cmbAllapot);
@@ -105,25 +177,6 @@ namespace DesktopApp.Pages
             Segedek.Lekerekit(btnUjKerelem, 8);
             Segedek.Helyorzo(txtKereses, "Keresés: kérelem, osztály…");
 
-            KerelemHozzaad("Iskolapóló és nyakkendő", "Rendelési · 9. évf. · dec. 15.", 71);
-            KerelemHozzaad("Gólyatábor 2026", "Fizetési · 9. évf. · dec. 20.", 65);
-            KerelemHozzaad("Színházjegy – 10. évf.", "Fizetési · 10. évf. · jan. 10.", 10);
-            KerelemHozzaad("Szekrénykulcs 2026/27", "Kauciós · minden évf. · szept. 30.", 94);
-            KerelemHozzaad("Szalagavató – 12. évf.", "Piszkozat · 12. évf.", 0);
-            KerelemHozzaad("Osztálykirándulás – Eger", "Fizetési · 10.B · márc. 5.", 48);
-            KerelemHozzaad("Tornaruha 2026", "Rendelési · 9. évf. · jan. 15.", 33);
-            KerelemHozzaad("Ballagási tarisznya", "Rendelési · 12. évf. · ápr. 10.", 22);
-            KerelemHozzaad("Erdei iskola – Mátra", "Fizetési · 9.C · máj. 2.", 57);
-            KerelemHozzaad("Laborköpeny", "Rendelési · 11. évf. · jan. 20.", 80);
-            KerelemHozzaad("Múzeumpedagógiai foglalkozás", "Fizetési · 11.A · dec. 18.", 100);
-            KerelemHozzaad("Tankönyvcsomag pótrendelés", "Rendelési · minden évf. · jan. 8.", 41);
-            KerelemHozzaad("Uszodabérlet – 2. félév", "Fizetési · 9–10. évf. · febr. 1.", 15);
-            KerelemHozzaad("Iskolai pulóver", "Rendelési · minden évf. · dec. 22.", 67);
-            KerelemHozzaad("Bécsi adventi kirándulás", "Fizetési · 11–12. évf. · dec. 6.", 89);
-            KerelemHozzaad("Szekrénykulcs pótlás", "Kauciós · egyéni · folyamatos", 50);
-            KerelemHozzaad("Szalagtűző bál – vacsora", "Piszkozat · 12. évf.", 0);
-            KerelemKivalaszt((Panel)flpKerelmek.Controls[0]);
-
             cmbAllapot.SelectedIndex = 0;
             cmbDiakAllapot.SelectedIndex = 0;
             cmbOsztaly.SelectedIndex = 0;
@@ -132,7 +185,6 @@ namespace DesktopApp.Pages
             colFizetendo.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
             colBefizetve.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
             colOfonel.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-            DiakokBetoltese();
 
             foreach (DataGridViewColumn oszlop in dgvRendelesek.Columns)
             {
@@ -152,6 +204,8 @@ namespace DesktopApp.Pages
             TargyakBetoltese();
 
             FulValt(btnFulDiakok, pnlFulDiakok);
+            this.ActiveControl = txtKereses;
+            await KerelmekBetoltese();
         }
 
         private void FulValt(Button ful, Panel tartalom)
@@ -313,6 +367,80 @@ namespace DesktopApp.Pages
         private void dgvTargyak_SelectionChanged(object sender, EventArgs e)
         {
             dgvTargyak.ClearSelection();
+        }
+
+        private bool IlliSzuresre(Kerelem k)
+        {
+            string allapot = allapotok[Math.Max(0, cmbAllapot.SelectedIndex)];
+            if (allapot != "" && k.Allapot != allapot)
+            {
+                return false;
+            }
+
+            string keres = txtKereses.Text.Trim().ToLower();
+            return keres == "" || k.Cim.ToLower().Contains(keres) || (k.Osztalyok ?? "").ToLower().Contains(keres);
+        }
+
+        private void ListaFrissitese()
+        {
+            Kerelem regi = KijeloltKerelem();
+            kijeloltKartya = null;
+
+            flpKerelmek.SuspendLayout();
+            while (flpKerelmek.Controls.Count > 0)
+            {
+                flpKerelmek.Controls[0].Dispose();
+            }
+            foreach (Kerelem k in kerelmek)
+            {
+                if (IlliSzuresre(k))
+                {
+                    KartyaHozzaad(k);
+                }
+            }
+            flpKerelmek.ResumeLayout();
+
+            lblUresLista.Text = kerelmek.Count == 0 ? "Még nincs kérelem." : "Nincs a szűrésnek megfelelő kérelem.";
+            lblUresLista.Visible = flpKerelmek.Controls.Count == 0;
+
+            foreach (Control c in flpKerelmek.Controls)
+            {
+                if (regi != null && ((Kerelem)c.Tag).Id == regi.Id)
+                {
+                    kijeloltKartya = (Panel)c;
+                    kijeloltKartya.BackColor = Color.FromArgb(238, 242, 251);
+                }
+            }
+            ReszletekFrissitese();
+        }
+
+        private async Task KerelmekBetoltese()
+        {
+            try
+            {
+                kerelmek = await ApiKliens.KerelmekLekerese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a kérelmeket", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (IsDisposed)
+            {
+                return;
+            }
+            ListaFrissitese();
+        }
+
+        private void txtKereses_TextChanged(object sender, EventArgs e)
+        {
+            ListaFrissitese();
+        }
+
+        private void cmbAllapot_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ListaFrissitese();
         }
     }
 }

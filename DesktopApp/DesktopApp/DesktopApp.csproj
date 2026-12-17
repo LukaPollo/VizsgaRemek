@@ -33,6 +33,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>lapep-desktop.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
@@ -61,6 +64,7 @@
     <Compile Include="DTO\Diak.cs" />
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
+    <Compile Include="DTO\Kerelem.cs" />
     <Compile Include="DTO\MeghivoSor.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\OsztalyLeptetes.cs" />
@@ -77,6 +81,12 @@
     </Compile>
     <Compile Include="Forms\CsvImportForm.Designer.cs">
       <DependentUpon>CsvImportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\KerelemForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\KerelemForm.Designer.cs">
+      <DependentUpon>KerelemForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\DiakForm.cs">
       <SubType>Form</SubType>
@@ -178,6 +188,9 @@
     <EmbeddedResource Include="Forms\CsvImportForm.resx">
       <DependentUpon>CsvImportForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\KerelemForm.resx">
+      <DependentUpon>KerelemForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\DiakForm.resx">
       <DependentUpon>DiakForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -243,6 +256,7 @@
     <Content Include="Assets\desktop.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="lapep-desktop.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
