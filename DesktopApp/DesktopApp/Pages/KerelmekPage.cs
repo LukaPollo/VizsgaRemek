@@ -1,15 +1,16 @@
-﻿using DesktopApp.Services;
+﻿using DesktopApp.DTO;
+using DesktopApp.Forms;
+using DesktopApp.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DesktopApp.DTO;
-using System.Globalization;
 
 namespace DesktopApp.Pages
 {
@@ -440,6 +441,33 @@ namespace DesktopApp.Pages
         private void cmbAllapot_SelectedIndexChanged(object sender, EventArgs e)
         {
             ListaFrissitese();
+        }
+        private async void btnUjKerelem_Click(object sender, EventArgs e)
+        {
+            List<Osztaly> osztalyok;
+            try
+            {
+                osztalyok = await ApiKliens.OsztalyokLekerese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni az osztályokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (osztalyok.Count == 0)
+            {
+                MessageBox.Show("Az aktív tanévben még nincs osztály. Előbb vegyél fel osztályokat a Diákok oldalon.", "Új kérelem", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (KerelemForm form = new KerelemForm(osztalyok))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await KerelmekBetoltese();
+                }
+            }
         }
     }
 }

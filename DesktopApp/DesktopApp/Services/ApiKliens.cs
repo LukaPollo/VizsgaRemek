@@ -262,5 +262,9 @@ namespace DesktopApp.Services
             string json = await Get("requests");
             return JsonConvert.DeserializeObject<List<Kerelem>>(json);
         }
+        public static async Task KerelemFelvetele(object adat)
+        {
+            await Post("requests", adat);
+        }
     }
 }

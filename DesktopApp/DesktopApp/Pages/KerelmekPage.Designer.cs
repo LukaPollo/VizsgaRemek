@@ -162,6 +162,7 @@
             this.btnUjKerelem.TabIndex = 0;
             this.btnUjKerelem.Text = "+ Új kérelem";
             this.btnUjKerelem.UseVisualStyleBackColor = false;
+            this.btnUjKerelem.Click += new System.EventHandler(this.btnUjKerelem_Click);
             // 
             // btnKatalogus
             // 

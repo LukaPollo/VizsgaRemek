@@ -29,4 +29,52 @@ router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
+    const { cim, osszeg, hatarido, osztalyIdk, ofoBeszedhet, leiras } = req.body;
+
+    if (!cim || cim.trim().length < 3) {
+        return res.status(400).json({ error: 'Add meg a kérelem nevét (legalább 3 karakter).' });
+    }
+    if (!Number.isInteger(osszeg) || osszeg < 1 || osszeg > 9999999) {
+        return res.status(400).json({ error: 'Az összeg 1 és 9 999 999 Ft közötti egész szám legyen.' });
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(hatarido || '')) {
+        return res.status(400).json({ error: 'Adj meg egy érvényes határidőt.' });
+    }
+    if (!Array.isArray(osztalyIdk) || osztalyIdk.length === 0) {
+        return res.status(400).json({ error: 'Válassz ki legalább egy osztályt.' });
+    }
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        const [tanevek] = await kapcsolat.query('SELECT id FROM school_years WHERE institution_id = ? AND is_active = TRUE', [req.user.institutionId]);
+        if (tanevek.length === 0) {
+            return res.status(400).json({ error: 'Nincs aktív tanév.' });
+        }
+        const tanevId = tanevek[0].id;
+
+        const [osztalyok] = await kapcsolat.query('SELECT id FROM classes WHERE school_year_id = ? AND id IN (?)', [tanevId, osztalyIdk]);
+        if (osztalyok.length !== osztalyIdk.length) {
+            return res.status(400).json({ error: 'A kiválasztott osztályok közül valamelyik nem található.' });
+        }
+
+        await kapcsolat.beginTransaction();
+
+        const [uj] = await kapcsolat.query(`INSERT INTO requests (school_year_id, type, title, description, amount, due_date, teacher_can_collect, created_by) VALUES (?, 'payment', ?, ?, ?, ?, ?, ?)`,
+            [tanevId, cim.trim(), leiras && leiras.trim() ? leiras.trim() : null, osszeg, hatarido, ofoBeszedhet === true, req.user.userId]);
+
+        const sorok = osztalyIdk.map(id => [uj.insertId, id]);
+        await kapcsolat.query('INSERT INTO request_classes (request_id, class_id) VALUES ?', [sorok]);
+
+        await kapcsolat.commit();
+        res.status(201).json({ id: uj.insertId, message: 'A kérelem piszkozatként elmentve.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
 export default router;

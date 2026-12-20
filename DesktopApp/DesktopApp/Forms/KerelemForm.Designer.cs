@@ -99,6 +99,7 @@
             this.txtOsszeg.Name = "txtOsszeg";
             this.txtOsszeg.Size = new System.Drawing.Size(236, 23);
             this.txtOsszeg.TabIndex = 4;
+            this.txtOsszeg.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtOsszeg_KeyPress);
             // 
             // lblHataridoCimke
             // 
@@ -140,6 +141,7 @@
             this.chkMind.TabIndex = 8;
             this.chkMind.Text = "Minden osztály";
             this.chkMind.UseVisualStyleBackColor = true;
+            this.chkMind.CheckedChanged += new System.EventHandler(this.chkMind_CheckedChanged);
             // 
             // clbOsztalyok
             // 
@@ -230,6 +232,7 @@
             this.btnMentes.TabIndex = 15;
             this.btnMentes.Text = "Mentés piszkozatként";
             this.btnMentes.UseVisualStyleBackColor = false;
+            this.btnMentes.Click += new System.EventHandler(this.btnMentes_Click);
             // 
             // KerelemForm
             // 
@@ -264,6 +267,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Új kérelem";
+            this.Load += new System.EventHandler(this.KerelemForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
