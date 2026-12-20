@@ -2,6 +2,7 @@
 using DesktopApp.Services;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace DesktopApp.Forms
@@ -9,8 +10,8 @@ namespace DesktopApp.Forms
     public partial class KerelemForm : Form
     {
         private List<Osztaly> osztalyok;
-
-        public KerelemForm(List<Osztaly> osztalyok)
+        private Kerelem kerelem;
+        public KerelemForm(List<Osztaly> osztalyok, Kerelem kerelem)
         {
             InitializeComponent();
             Segedek.Mezo(txtNev, 36);
@@ -21,6 +22,7 @@ namespace DesktopApp.Forms
             Segedek.Helyorzo(txtNev, "pl. Gólyatábor 2026");
             Segedek.Helyorzo(txtOsszeg, "pl. 25000");
             this.osztalyok = osztalyok;
+            this.kerelem = kerelem;
         }
 
         private void KerelemForm_Load(object sender, EventArgs e)
@@ -33,6 +35,40 @@ namespace DesktopApp.Forms
             dtpHatarido.MinDate = DateTime.Today;
             dtpHatarido.Value = DateTime.Today.AddDays(14);
             this.ActiveControl = txtNev;
+
+            if (kerelem == null)
+            {
+                return;
+            }
+
+            Text = "Kérelem szerkesztése";
+            lblCim.Text = "Kérelem szerkesztése";
+            btnMentes.Text = "Mentés";
+            txtNev.Text = kerelem.Cim;
+            txtOsszeg.Text = kerelem.Osszeg.ToString();
+            txtLeiras.Text = kerelem.Leiras;
+            chkOfoBeszedhet.Checked = kerelem.OfoBeszedhet;
+
+            if (kerelem.Hatarido != null)
+            {
+                DateTime hatarido = DateTime.ParseExact(kerelem.Hatarido, "yyyy. MM. dd.", CultureInfo.InvariantCulture);
+                dtpHatarido.MinDate = hatarido < DateTime.Today ? hatarido : DateTime.Today;
+                dtpHatarido.Value = hatarido;
+            }
+
+            string[] idk = (kerelem.OsztalyIdk ?? "").Split(',');
+            for (int i = 0; i < clbOsztalyok.Items.Count; i++)
+            {
+                Osztaly o = (Osztaly)clbOsztalyok.Items[i];
+                clbOsztalyok.SetItemChecked(i, Array.IndexOf(idk, o.Id.ToString()) >= 0);
+            }
+
+            if (kerelem.Allapot == "open")
+            {
+                txtOsszeg.Enabled = false;
+                chkMind.Enabled = false;
+                clbOsztalyok.Enabled = false;
+            }
         }
 
         private void chkMind_CheckedChanged(object sender, EventArgs e)
@@ -86,7 +122,7 @@ namespace DesktopApp.Forms
             btnMentes.Enabled = false;
             try
             {
-                await ApiKliens.KerelemFelvetele(new
+                object adat = new
                 {
                     cim = nev,
                     osszeg = osszeg,
@@ -94,7 +130,16 @@ namespace DesktopApp.Forms
                     osztalyIdk = osztalyIdk,
                     ofoBeszedhet = chkOfoBeszedhet.Checked,
                     leiras = txtLeiras.Text.Trim()
-                });
+                };
+
+                if (kerelem == null)
+                {
+                    await ApiKliens.KerelemFelvetele(adat);
+                }
+                else
+                {
+                    await ApiKliens.KerelemModositasa(kerelem.Id, adat);
+                }
             }
             catch (Exception ex)
             {

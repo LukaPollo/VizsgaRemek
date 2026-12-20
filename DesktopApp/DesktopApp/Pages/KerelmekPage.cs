@@ -23,6 +23,7 @@ namespace DesktopApp.Pages
         private Button aktivFul;
         private List<Kotelezettseg> kotelezettsegek = new List<Kotelezettseg>();
         private string[] diakAllapotok = { "", "open", "with_teacher", "partial", "paid", "waived" };
+        private bool betoltes;
 
         public KerelmekPage()
         {
@@ -102,6 +103,13 @@ namespace DesktopApp.Pages
             {
                 c.MouseDown += kattintas;
             }
+            EventHandler dupla = (s, e) => KerelemSzerkesztese(k);
+            kartya.DoubleClick += dupla;
+            foreach (Control c in kartya.Controls)
+            {
+                c.DoubleClick += dupla;
+            }
+            toltes.DoubleClick += dupla;
 
             flpKerelmek.Controls.Add(kartya);
         }
@@ -246,6 +254,7 @@ namespace DesktopApp.Pages
 
         private async void KotelezettsegekBetoltese(int kerelemId)
         {
+            betoltes = true;
             kotelezettsegek = new List<Kotelezettseg>();
             OsztalySzuroFeltoltese();
             DiakTablaFrissitese();
@@ -258,6 +267,7 @@ namespace DesktopApp.Pages
             }
             catch (Exception ex)
             {
+                betoltes = false;
                 lblDiakDarab.Text = "";
                 MessageBox.Show(ex.Message, "Nem sikerült betölteni a diákokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -268,6 +278,7 @@ namespace DesktopApp.Pages
                 return;
             }
 
+            betoltes = false;
             kotelezettsegek = lista;
             OsztalySzuroFeltoltese();
             DiakTablaFrissitese();
@@ -330,7 +341,7 @@ namespace DesktopApp.Pages
             {
                 lblDiakUres.Text = "Nincs a szűrésnek megfelelő diák.";
             }
-            lblDiakUres.Visible = dgvDiakok.Rows.Count == 0 && lblDiakDarab.Text != "Betöltés…";
+            lblDiakUres.Visible = dgvDiakok.Rows.Count == 0 && !betoltes;
 
             lblDiakDarab.Text = piszkozat ? "" : dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
         }
@@ -557,7 +568,7 @@ namespace DesktopApp.Pages
                 return;
             }
 
-            using (KerelemForm form = new KerelemForm(osztalyok))
+            using (KerelemForm form = new KerelemForm(osztalyok, null))
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
                 {
@@ -594,6 +605,94 @@ namespace DesktopApp.Pages
                 return;
             }
 
+            await KerelmekBetoltese();
+        }
+        private async void KerelemSzerkesztese(Kerelem k)
+        {
+            if (k.Allapot != "draft" && k.Allapot != "open")
+            {
+                return;
+            }
+
+            List<Osztaly> osztalyok;
+            try
+            {
+                osztalyok = await ApiKliens.OsztalyokLekerese();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni az osztályokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using (KerelemForm form = new KerelemForm(osztalyok, k))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await KerelmekBetoltese();
+                }
+            }
+        }
+
+        private void tsmiSzerkesztes_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k != null)
+            {
+                KerelemSzerkesztese(k);
+            }
+        }
+
+        private async void tsmiLezaras_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "A(z) „" + k.Cim + "” kérelem lezárása után új befizetés nem érkezhet rá. A meglévő tartozások megmaradnak.\n\nLezárod?",
+                "Kérelem lezárása", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.KerelemLezarasa(k.Id), "Nem sikerült lezárni");
+        }
+
+        private async void tsmiVisszavonas_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "A(z) „" + k.Cim + "” kérelem visszavonása után a diákoknak nem kell fizetniük. Akik már fizettek, azoknak vissza kell adni a pénzt.\n\nEzt nem lehet visszacsinálni. Visszavonod?",
+                "Kérelem visszavonása", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.KerelemVisszavonasa(k.Id), "Nem sikerült visszavonni");
+        }
+
+        private async Task AllapotValtas(Task<string> keres, string hibaCim)
+        {
+            try
+            {
+                string uzenet = await keres;
+                MessageBox.Show(uzenet, "Kérelmek", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, hibaCim, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             await KerelmekBetoltese();
         }
     }

@@ -5,6 +5,29 @@ import { csakAdmin } from '../middleware/adminmiddleware.js';
 
 const router = express.Router();
 
+function adatokEllenorzese(adat) {
+    if (!adat.cim || adat.cim.trim().length < 3) {
+        return 'Add meg a kérelem nevét (legalább 3 karakter).';
+    }
+    if (!Number.isInteger(adat.osszeg) || adat.osszeg < 1 || adat.osszeg > 9999999) {
+        return 'Az összeg 1 és 9 999 999 Ft közötti egész szám legyen.';
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(adat.hatarido || '')) {
+        return 'Adj meg egy érvényes határidőt.';
+    }
+    if (!Array.isArray(adat.osztalyIdk) || adat.osztalyIdk.length === 0) {
+        return 'Válassz ki legalább egy osztályt.';
+    }
+    return null;
+}
+
+async function kerelemKeresese(kapcsolat, id, intezmenyId) {
+    const [sorok] = await kapcsolat.query(`SELECT r.id, r.state, r.amount, r.school_year_id FROM requests r
+        JOIN school_years sy ON sy.id = r.school_year_id
+        WHERE r.id = ? AND sy.institution_id = ?`, [id, intezmenyId]);
+    return sorok.length > 0 ? sorok[0] : null;
+}
+
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [kerelmek] = await pool.query(`SELECT r.id, r.title AS cim, r.type AS tipus, r.state AS allapot,
@@ -13,6 +36,7 @@ router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
                 (SELECT GROUP_CONCAT(c.name ORDER BY c.grade, c.name SEPARATOR ', ')
                     FROM request_classes rc JOIN classes c ON c.id = rc.class_id
                     WHERE rc.request_id = r.id) AS osztalyok,
+                (SELECT GROUP_CONCAT(rc.class_id) FROM request_classes rc WHERE rc.request_id = r.id) AS osztalyIdk,
                 (SELECT IFNULL(SUM(o.paid_amount), 0) FROM obligations o
                     WHERE o.request_id = r.id AND o.status <> 'cancelled') AS befizetve,
                 (SELECT IFNULL(SUM(o.due_amount - o.discount), 0) FROM obligations o
@@ -52,17 +76,9 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
 router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
     const { cim, osszeg, hatarido, osztalyIdk, ofoBeszedhet, leiras } = req.body;
 
-    if (!cim || cim.trim().length < 3) {
-        return res.status(400).json({ error: 'Add meg a kérelem nevét (legalább 3 karakter).' });
-    }
-    if (!Number.isInteger(osszeg) || osszeg < 1 || osszeg > 9999999) {
-        return res.status(400).json({ error: 'Az összeg 1 és 9 999 999 Ft közötti egész szám legyen.' });
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(hatarido || '')) {
-        return res.status(400).json({ error: 'Adj meg egy érvényes határidőt.' });
-    }
-    if (!Array.isArray(osztalyIdk) || osztalyIdk.length === 0) {
-        return res.status(400).json({ error: 'Válassz ki legalább egy osztályt.' });
+    const hiba = adatokEllenorzese(req.body);
+    if (hiba) {
+        return res.status(400).json({ error: hiba });
     }
 
     const kapcsolat = await pool.getConnection();
@@ -100,13 +116,10 @@ router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
 router.post('/:id/open', bejelentkezve, csakAdmin, async (req, res) => {
     const kapcsolat = await pool.getConnection();
     try {
-        const [kerelmek] = await kapcsolat.query(`SELECT r.id, r.state, r.amount FROM requests r
-            JOIN school_years sy ON sy.id = r.school_year_id
-            WHERE r.id = ? AND sy.institution_id = ?`, [req.params.id, req.user.institutionId]);
-        if (kerelmek.length === 0) {
+        const k = await kerelemKeresese(kapcsolat, req.params.id, req.user.institutionId);
+        if (k === null) {
             return res.status(404).json({ error: 'A kérelem nem található.' });
         }
-        const k = kerelmek[0];
         if (k.state !== 'draft') {
             return res.status(400).json({ error: 'Csak piszkozatot lehet megnyitni.' });
         }
@@ -132,6 +145,101 @@ router.post('/:id/open', bejelentkezve, csakAdmin, async (req, res) => {
 
         await kapcsolat.commit();
         res.json({ message: 'A kérelem megnyitva. ' + uj.affectedRows + ' diáknál létrejött a kötelezettség.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
+router.post('/:id/close', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const k = await kerelemKeresese(pool, req.params.id, req.user.institutionId);
+        if (k === null) {
+            return res.status(404).json({ error: 'A kérelem nem található.' });
+        }
+        if (k.state !== 'open') {
+            return res.status(400).json({ error: 'Csak nyitott kérelmet lehet lezárni.' });
+        }
+
+        await pool.query(`UPDATE requests SET state = 'closed', closed_at = NOW() WHERE id = ?`, [k.id]);
+        res.json({ message: 'A kérelem lezárva.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/:id/cancel', bejelentkezve, csakAdmin, async (req, res) => {
+    const kapcsolat = await pool.getConnection();
+    try {
+        const k = await kerelemKeresese(kapcsolat, req.params.id, req.user.institutionId);
+        if (k === null) {
+            return res.status(404).json({ error: 'A kérelem nem található.' });
+        }
+        if (k.state !== 'draft' && k.state !== 'open') {
+            return res.status(400).json({ error: 'Ez a kérelem már le van zárva vagy vissza van vonva.' });
+        }
+
+        await kapcsolat.beginTransaction();
+        await kapcsolat.query(`UPDATE obligations SET status = 'cancelled' WHERE request_id = ? AND status IN ('open', 'waived')`, [k.id]);
+        await kapcsolat.query(`UPDATE requests SET state = 'cancelled', closed_at = NOW() WHERE id = ?`, [k.id]);
+        const [fizettek] = await kapcsolat.query(`SELECT COUNT(*) AS db FROM obligations WHERE request_id = ? AND (paid_amount > 0 OR with_teacher > 0)`, [k.id]);
+        await kapcsolat.commit();
+
+        const db = fizettek[0].db;
+        res.json({ message: db > 0 ? 'A kérelem visszavonva. ' + db + ' diák már fizetett vagy az ofőnek adta a pénzt, nekik vissza kell adni.' : 'A kérelem visszavonva.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
+router.put('/:id', bejelentkezve, csakAdmin, async (req, res) => {
+    const hiba = adatokEllenorzese(req.body);
+    if (hiba) {
+        return res.status(400).json({ error: hiba });
+    }
+    const { cim, osszeg, hatarido, osztalyIdk, ofoBeszedhet, leiras } = req.body;
+    const leirasErtek = leiras && leiras.trim() ? leiras.trim() : null;
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        const k = await kerelemKeresese(kapcsolat, req.params.id, req.user.institutionId);
+        if (k === null) {
+            return res.status(404).json({ error: 'A kérelem nem található.' });
+        }
+        if (k.state !== 'draft' && k.state !== 'open') {
+            return res.status(400).json({ error: 'Lezárt vagy visszavont kérelem nem módosítható.' });
+        }
+
+        if (k.state === 'draft') {
+            const [osztalyok] = await kapcsolat.query('SELECT id FROM classes WHERE school_year_id = ? AND id IN (?)', [k.school_year_id, osztalyIdk]);
+            if (osztalyok.length !== osztalyIdk.length) {
+                return res.status(400).json({ error: 'A kiválasztott osztályok közül valamelyik nem található.' });
+            }
+        }
+
+        await kapcsolat.beginTransaction();
+
+        if (k.state === 'draft') {
+            await kapcsolat.query('UPDATE requests SET title = ?, description = ?, amount = ?, due_date = ?, teacher_can_collect = ? WHERE id = ?',
+                [cim.trim(), leirasErtek, osszeg, hatarido, ofoBeszedhet === true, k.id]);
+            await kapcsolat.query('DELETE FROM request_classes WHERE request_id = ?', [k.id]);
+            await kapcsolat.query('INSERT INTO request_classes (request_id, class_id) VALUES ?', [osztalyIdk.map(id => [k.id, id])]);
+        } else {
+            await kapcsolat.query('UPDATE requests SET title = ?, description = ?, due_date = ?, teacher_can_collect = ? WHERE id = ?',
+                [cim.trim(), leirasErtek, hatarido, ofoBeszedhet === true, k.id]);
+            await kapcsolat.query(`UPDATE obligations SET due_date = ? WHERE request_id = ? AND status IN ('open', 'with_teacher', 'partial')`, [hatarido, k.id]);
+        }
+
+        await kapcsolat.commit();
+        res.json({ message: 'A kérelem módosítva.' });
     } catch (err) {
         await kapcsolat.rollback();
         console.error(err);

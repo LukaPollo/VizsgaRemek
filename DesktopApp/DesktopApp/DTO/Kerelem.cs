@@ -17,6 +17,7 @@ namespace DesktopApp.DTO
         public string Leiras { get; set; }
         public bool OfoBeszedhet { get; set; }
         public string Osztalyok { get; set; }
+        public string OsztalyIdk { get; set; }
         public int Befizetve { get; set; }
         public int Fizetendo { get; set; }
 

@@ -276,5 +276,22 @@ namespace DesktopApp.Services
             string json = await Get("requests/" + kerelemId + "/obligations");
             return JsonConvert.DeserializeObject<List<Kotelezettseg>>(json);
         }
+        public static async Task<string> KerelemModositasa(int id, object adat)
+        {
+            string json = await Put("requests/" + id, adat);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> KerelemLezarasa(int id)
+        {
+            string json = await Post("requests/" + id + "/close", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> KerelemVisszavonasa(int id)
+        {
+            string json = await Post("requests/" + id + "/cancel", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }
