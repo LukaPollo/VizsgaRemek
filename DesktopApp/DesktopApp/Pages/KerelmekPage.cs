@@ -322,8 +322,16 @@ namespace DesktopApp.Pages
 
                 string nev = osztaly == "" ? o.Nev + " (" + o.Osztaly + ")" : o.Nev;
                 string ofonel = o.Ofonel > 0 ? Ft(o.Ofonel) : "–";
-                int sor = dgvDiakok.Rows.Add(nev, "", Ft(o.Fizetendo), Ft(o.Befizetve), ofonel, o.StatuszNev);
+                string fizetendoSzoveg = o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
+                int sor = dgvDiakok.Rows.Add(nev, "", fizetendoSzoveg, Ft(o.Befizetve), ofonel, o.StatuszNev);
                 dgvDiakok.Rows[sor].Tag = o;
+
+                if (o.Indoklas != null)
+                {
+                    string sugo = o.Statusz == "waived" ? "Elengedve: " + o.Indoklas : "Kedvezmény " + Ft(o.Kedvezmeny) + ": " + o.Indoklas;
+                    dgvDiakok.Rows[sor].Cells[colFizetendo.Index].ToolTipText = sugo;
+                    dgvDiakok.Rows[sor].Cells[colAllapot.Index].ToolTipText = sugo;
+                }
 
                 fizetendo += o.Fizetendo;
                 befizetve += o.Befizetve;

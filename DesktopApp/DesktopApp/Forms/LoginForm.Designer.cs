@@ -67,13 +67,12 @@
             // 
             // cmbsearch
             // 
-            this.cmbsearch.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.cmbsearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.cmbsearch.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.cmbsearch.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cmbsearch.Location = new System.Drawing.Point(212, 205);
             this.cmbsearch.Name = "cmbsearch";
-            this.cmbsearch.SelectedText = "";
-            this.cmbsearch.Size = new System.Drawing.Size(158, 20);
+            this.cmbsearch.Size = new System.Drawing.Size(158, 23);
             this.cmbsearch.TabIndex = 7;
             this.cmbsearch.TextChanged += new System.EventHandler(this.cmbsearch_TextChanged);
             // 
@@ -195,17 +194,18 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(110)))), ((int)(((byte)(230)))));
+            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLogin.FlatAppearance.BorderSize = 0;
+            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(518, 374);
+            this.btnLogin.Location = new System.Drawing.Point(518, 360);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(200, 30);
             this.btnLogin.TabIndex = 6;
             this.btnLogin.Text = "Bejelentkezés";
+            this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click_1);
             // 
             // lnkRegisztracio

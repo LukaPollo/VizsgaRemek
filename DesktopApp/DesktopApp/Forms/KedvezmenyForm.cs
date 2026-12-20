@@ -17,6 +17,7 @@ namespace DesktopApp.Forms
             Segedek.Mezo(txtKedvezmeny, 36);
             Segedek.Lekerekit(btnMentes, 8);
             Segedek.Helyorzo(txtKedvezmeny, "pl. 5000");
+            txtKedvezmeny.Top += 4;
             this.kotelezettseg = kotelezettseg;
         }
 
@@ -82,12 +83,13 @@ namespace DesktopApp.Forms
             btnMentes.Enabled = false;
             try
             {
-                await ApiKliens.KedvezmenyMentese(kotelezettseg.Id, new
+                string uzenet = await ApiKliens.KedvezmenyMentese(kotelezettseg.Id, new
                 {
                     elengedes = rdoElengedes.Checked,
                     kedvezmeny = BeirtKedvezmeny(),
                     indoklas = txtIndoklas.Text.Trim()
                 });
+                MessageBox.Show(uzenet, "Kedvezmény", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
