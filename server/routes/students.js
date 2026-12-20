@@ -52,7 +52,7 @@ function osztalyNevEgyseges(nev) {
 
 router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     try {
-        const [diakok] = await pool.query(`SELECT s.id, s.name AS nev, IFNULL(s.class_id, 0) AS osztalyId, IFNULL(c.name, '–') AS osztaly, s.public_code AS kod, s.om_id AS omAzonosito, u.email, s.status AS statusz, IF(s.user_id IS NULL, 'nincs', IF(u.active, 'aktiv', 'letiltva')) AS fiok, IFNULL((SELECT SUM(GREATEST(CAST(o.due_amount AS SIGNED) - o.discount - o.paid_amount - o.with_teacher, 0)) FROM obligations o JOIN requests r ON r.id = o.request_id WHERE o.student_id = s.id AND o.status IN ('open', 'with_teacher', 'partial') AND r.state IN ('open', 'closed')), 0) AS hatralek FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN users u ON u.id = s.user_id WHERE s.institution_id = ? ORDER BY s.name`, [req.user.institutionId]);
+        const [diakok] = await pool.query(`SELECT s.id, s.name AS nev, IFNULL(s.class_id, 0) AS osztalyId, IFNULL(c.name, '–') AS osztaly, s.public_code AS kod, s.om_id AS omAzonosito, u.email, s.status AS statusz, IF(s.user_id IS NULL, 'nincs', IF(u.active, 'aktiv', 'letiltva')) AS fiok, IFNULL((SELECT SUM(GREATEST(CAST(o.due_amount AS SIGNED) - o.discount - o.paid_amount, 0)) FROM obligations o JOIN requests r ON r.id = o.request_id WHERE o.student_id = s.id AND o.status IN ('open', 'with_teacher', 'partial') AND r.state IN ('open', 'closed')), 0) AS hatralek FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN users u ON u.id = s.user_id WHERE s.institution_id = ? ORDER BY s.name`, [req.user.institutionId]);
         
         res.json(diakok);
     } catch (err) {

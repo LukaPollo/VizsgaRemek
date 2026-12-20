@@ -15,14 +15,14 @@ async function kotelezettsegKeresese(id, intezmenyId) {
 }
 
 function ujStatusz(o, kedvezmeny) {
+    if (o.with_teacher > 0) {
+        return 'with_teacher';
+    }
     if (o.paid_amount >= o.due_amount - kedvezmeny) {
         return 'paid';
     }
     if (o.paid_amount > 0) {
         return 'partial';
-    }
-    if (o.with_teacher > 0) {
-        return 'with_teacher';
     }
     return 'open';
 }
@@ -43,7 +43,7 @@ router.put('/:id/discount', bejelentkezve, csakAdmin, async (req, res) => {
             return res.status(400).json({ error: 'Ez a kötelezettség vissza van vonva.' });
         }
 
-        const penz = o.paid_amount + o.with_teacher;
+        const penz = o.paid_amount;
 
         if (elengedes === true) {
             if (penz > 0) {
@@ -84,7 +84,7 @@ router.post('/:id/refund', bejelentkezve, csakAdmin, async (req, res) => {
         if (o.state !== 'cancelled') {
             return res.status(400).json({ error: 'Csak visszavont kérelemnél lehet visszafizetést rögzíteni.' });
         }
-        if (o.paid_amount + o.with_teacher === 0) {
+        if (o.paid_amount === 0) {
             return res.status(400).json({ error: 'Ennél a diáknál nincs visszajáró pénz.' });
         }
         if (o.refunded_at !== null) {

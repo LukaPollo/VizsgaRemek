@@ -57,8 +57,10 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [sorok] = await pool.query(`SELECT o.id, s.name AS nev, IFNULL(c.name, '–') AS osztaly,
                 o.due_amount AS osszeg, o.discount AS kedvezmeny, o.discount_reason AS indoklas,
-                o.paid_amount AS befizetve, o.with_teacher AS ofonel, o.status AS statusz,
-                DATE_FORMAT(o.refunded_at, '%Y. %m. %d.') AS visszaadva
+                o.with_teacher AS ofonel, o.status AS statusz,
+                DATE_FORMAT(o.refunded_at, '%Y. %m. %d.') AS visszaadva,
+                (SELECT IFNULL(SUM(p.cash_amount), 0) FROM payments p WHERE p.obligation_id = o.id) AS keszpenz,
+                (SELECT IFNULL(SUM(p.transfer_amount), 0) FROM payments p WHERE p.obligation_id = o.id) AS utalas
             FROM obligations o
             JOIN requests r ON r.id = o.request_id
             JOIN school_years sy ON sy.id = r.school_year_id
@@ -205,11 +207,11 @@ router.post('/:id/cancel', bejelentkezve, csakAdmin, async (req, res) => {
         await kapcsolat.beginTransaction();
         await kapcsolat.query(`UPDATE obligations SET status = 'cancelled' WHERE request_id = ?`, [k.id]);
         await kapcsolat.query(`UPDATE requests SET state = 'cancelled', closed_at = NOW() WHERE id = ?`, [k.id]);
-        const [fizettek] = await kapcsolat.query(`SELECT COUNT(*) AS db FROM obligations WHERE request_id = ? AND (paid_amount > 0 OR with_teacher > 0)`, [k.id]);
+        const [fizettek] = await kapcsolat.query(`SELECT COUNT(*) AS db FROM obligations WHERE request_id = ? AND paid_amount > 0`, [k.id]);
         await kapcsolat.commit();
 
         const db = fizettek[0].db;
-        res.json({ message: db > 0 ? 'A kérelem visszavonva. ' + db + ' diák már fizetett vagy az ofőnek adta a pénzt, nekik vissza kell adni. A Diákok fülön rögzítve lesz, ha megkapták.' : 'A kérelem visszavonva.' });
+        res.json({ message: db > 0 ? 'A kérelem visszavonva. ' + db + ' diák már fizetett vagy az ofőnek adta a pénzt, nekik vissza kell adni. A visszaadást az osztályfőnök is rögzítheti, vagy te a Diákok fülön.' : 'A kérelem visszavonva.' });
     } catch (err) {
         await kapcsolat.rollback();
         console.error(err);

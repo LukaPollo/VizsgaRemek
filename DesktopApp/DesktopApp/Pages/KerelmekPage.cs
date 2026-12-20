@@ -197,8 +197,8 @@ namespace DesktopApp.Pages
 
             colAllapot.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colFizetendo.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colBefizetve.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colOfonel.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colKeszpenz.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colUtalas.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             foreach (DataGridViewColumn oszlop in dgvRendelesek.Columns)
             {
@@ -321,13 +321,14 @@ namespace DesktopApp.Pages
                 }
 
                 string nev = osztaly == "" ? o.Nev + " (" + o.Osztaly + ")" : o.Nev;
-                string ofonel = o.Ofonel > 0 ? Ft(o.Ofonel) : "–";
+                string keszpenz = o.Keszpenz > 0 ? Ft(o.Keszpenz) : "–";
+                string utalas = o.Utalas > 0 ? Ft(o.Utalas) : "–";
                 string fizetendoSzoveg = o.Statusz == "cancelled" ? "–" : o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
                 if (o.Indoklas != null)
                 {
                     fizetendoSzoveg += "  ⓘ";
                 }
-                int sor = dgvDiakok.Rows.Add(nev, "", fizetendoSzoveg, Ft(o.Befizetve), ofonel, o.StatuszNev);
+                int sor = dgvDiakok.Rows.Add(nev, "", fizetendoSzoveg, keszpenz, utalas, o.StatuszNev);
                 dgvDiakok.Rows[sor].Tag = o;
 
                 if (o.Indoklas != null)
@@ -335,6 +336,10 @@ namespace DesktopApp.Pages
                     string sugo = o.Statusz == "waived" ? "Elengedve: " + o.Indoklas : "Kedvezmény " + Ft(o.Kedvezmeny) + ": " + o.Indoklas;
                     dgvDiakok.Rows[sor].Cells[colFizetendo.Index].ToolTipText = sugo;
                     dgvDiakok.Rows[sor].Cells[colAllapot.Index].ToolTipText = sugo;
+                }
+                if (o.Ofonel > 0)
+                {
+                    dgvDiakok.Rows[sor].Cells[colAllapot.Index].ToolTipText = "Ebből még az ofőnél van, nem adta le: " + Ft(o.Ofonel);
                 }
 
                 fizetendo += o.Fizetendo;

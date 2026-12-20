@@ -197,21 +197,54 @@ CREATE TABLE IF NOT EXISTS request_classes (
 
 -- Kötelezettségek: diákonként, hogy mennyit kell fizetnie egy kérelemre.
 -- A kérelem megnyitásakor jönnek létre a célcsoport aktív diákjainak.
-CREATE TABLE NOT EXISTS obligations (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    request_id INT UNSIGNED NOT NULL,
-    student_id INT UNSIGNED NOT NULL,
-    due_amount INT UNSIGNED NOT NULL,
-    discount INT UNSIGNED NOT NULL DEFAULT 0,
-    discount_reason VARCHAR(255) NULL,
-    paid_amount INT UNSIGNED NOT NULL DEFAULT 0,
-    with_teacher INT UNSIGNED NOT NULL DEFAULT 0,
-    status ENUM('open','with_teacher','partial','paid','waived','cancelled') NOT NULL DEFAULT 'open',
-    due_date DATE NULL,
-    refunded_at DATETIME NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (request_id, student_id),
-    INDEX (student_id, status),
-    FOREIGN KEY (request_id) REFERENCES requests(id),
-    FOREIGN KEY (student_id) REFERENCES students(id)
+CREATE TABLE IF NOT EXISTS obligations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  request_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  due_amount INT UNSIGNED NOT NULL, -- az eredeti összeg
+  discount INT UNSIGNED NOT NULL DEFAULT 0, -- kedvezmény forintban
+  discount_reason VARCHAR(255) NULL, -- a kedvezmény vagy az elengedés indoklása
+  paid_amount INT UNSIGNED NOT NULL DEFAULT 0, -- befizetve összesen (készpénz + utalás)
+  with_teacher INT UNSIGNED NOT NULL DEFAULT 0, -- a befizetett készpénzből az ofőnél lévő, még le nem adott rész (mindig készpénz)
+  status ENUM('open','with_teacher','partial','paid','waived','cancelled') NOT NULL DEFAULT 'open',
+  due_date DATE NULL,
+  refunded_at DATETIME NULL, -- visszavont kérelemnél: mikor kapta vissza a pénzt
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (request_id, student_id), -- egy diáknak egy kérelemre egy kötelezettsége van
+  INDEX (student_id, status),
+  FOREIGN KEY (request_id) REFERENCES requests(id),
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+-- Bizonylatok: egy pénztári befizetés. Iskolánként saját számozás (pl. 2026/000419).
+CREATE TABLE IF NOT EXISTS receipts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  institution_id INT UNSIGNED NOT NULL,
+  number VARCHAR(20) NOT NULL, -- bizonylatszám
+  student_id INT UNSIGNED NOT NULL,
+  cash_amount INT UNSIGNED NOT NULL DEFAULT 0, -- készpénz (a visszajáró nélkül)
+  transfer_amount INT UNSIGNED NOT NULL DEFAULT 0, -- utalás
+  note VARCHAR(255) NULL,
+  recorded_by INT UNSIGNED NOT NULL, -- ki rögzítette
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (institution_id, number),
+  INDEX (student_id),
+  FOREIGN KEY (institution_id) REFERENCES institutions(id),
+  FOREIGN KEY (student_id) REFERENCES students(id),
+  FOREIGN KEY (recorded_by) REFERENCES users(id)
+);
+
+-- Bizonylattételek: melyik kötelezettségre mennyi ment készpénzben és utalással.
+CREATE TABLE IF NOT EXISTS payments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  receipt_id INT UNSIGNED NOT NULL,
+  obligation_id INT UNSIGNED NOT NULL,
+  cash_amount INT UNSIGNED NOT NULL DEFAULT 0,
+  transfer_amount INT UNSIGNED NOT NULL DEFAULT 0,
+
+  INDEX (obligation_id),
+  FOREIGN KEY (receipt_id) REFERENCES receipts(id),
+  FOREIGN KEY (obligation_id) REFERENCES obligations(id)
 );

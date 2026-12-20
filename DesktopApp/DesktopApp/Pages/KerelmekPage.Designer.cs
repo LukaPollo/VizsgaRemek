@@ -92,12 +92,6 @@
             this.pnlFulDiakok = new System.Windows.Forms.Panel();
             this.lblDiakUres = new System.Windows.Forms.Label();
             this.dgvDiakok = new System.Windows.Forms.DataGridView();
-            this.colDiak = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRendeles = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colFizetendo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colBefizetve = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOfonel = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAllapot = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblDiakDarab = new System.Windows.Forms.Label();
             this.cmbDiakAllapot = new System.Windows.Forms.ComboBox();
             this.cmbOsztaly = new System.Windows.Forms.ComboBox();
@@ -118,6 +112,12 @@
             this.cmsDiak = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmiKedvezmeny = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiVisszaadva = new System.Windows.Forms.ToolStripMenuItem();
+            this.colDiak = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRendeles = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFizetendo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colKeszpenz = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUtalas = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAllapot = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlLista.SuspendLayout();
@@ -646,8 +646,8 @@
             this.colDiak,
             this.colRendeles,
             this.colFizetendo,
-            this.colBefizetve,
-            this.colOfonel,
+            this.colKeszpenz,
+            this.colUtalas,
             this.colAllapot});
             dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.Window;
@@ -671,66 +671,6 @@
             this.dgvDiakok.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiakok_CellDoubleClick);
             this.dgvDiakok.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvDiakok_CellFormatting);
             this.dgvDiakok.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvDiakok_CellMouseDown);
-            // 
-            // colDiak
-            // 
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colDiak.DefaultCellStyle = dataGridViewCellStyle22;
-            this.colDiak.FillWeight = 140F;
-            this.colDiak.HeaderText = "Diák";
-            this.colDiak.Name = "colDiak";
-            this.colDiak.ReadOnly = true;
-            this.colDiak.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colRendeles
-            // 
-            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colRendeles.DefaultCellStyle = dataGridViewCellStyle23;
-            this.colRendeles.FillWeight = 140F;
-            this.colRendeles.HeaderText = "Rendelés";
-            this.colRendeles.Name = "colRendeles";
-            this.colRendeles.ReadOnly = true;
-            this.colRendeles.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colFizetendo
-            // 
-            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colFizetendo.DefaultCellStyle = dataGridViewCellStyle24;
-            this.colFizetendo.FillWeight = 90F;
-            this.colFizetendo.HeaderText = "Fizetendő";
-            this.colFizetendo.Name = "colFizetendo";
-            this.colFizetendo.ReadOnly = true;
-            this.colFizetendo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colBefizetve
-            // 
-            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colBefizetve.DefaultCellStyle = dataGridViewCellStyle25;
-            this.colBefizetve.FillWeight = 90F;
-            this.colBefizetve.HeaderText = "Befizetve";
-            this.colBefizetve.Name = "colBefizetve";
-            this.colBefizetve.ReadOnly = true;
-            this.colBefizetve.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colOfonel
-            // 
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colOfonel.DefaultCellStyle = dataGridViewCellStyle26;
-            this.colOfonel.FillWeight = 90F;
-            this.colOfonel.HeaderText = "Ofőnél";
-            this.colOfonel.Name = "colOfonel";
-            this.colOfonel.ReadOnly = true;
-            this.colOfonel.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAllapot
-            // 
-            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.colAllapot.DefaultCellStyle = dataGridViewCellStyle27;
-            this.colAllapot.FillWeight = 90F;
-            this.colAllapot.HeaderText = "Állapot";
-            this.colAllapot.Name = "colAllapot";
-            this.colAllapot.ReadOnly = true;
-            this.colAllapot.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // lblDiakDarab
             // 
@@ -952,6 +892,66 @@
             this.tsmiVisszaadva.Text = "Pénz visszaadva";
             this.tsmiVisszaadva.Click += new System.EventHandler(this.tsmiVisszaadva_Click);
             // 
+            // colDiak
+            // 
+            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colDiak.DefaultCellStyle = dataGridViewCellStyle22;
+            this.colDiak.FillWeight = 140F;
+            this.colDiak.HeaderText = "Diák";
+            this.colDiak.Name = "colDiak";
+            this.colDiak.ReadOnly = true;
+            this.colDiak.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colRendeles
+            // 
+            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colRendeles.DefaultCellStyle = dataGridViewCellStyle23;
+            this.colRendeles.FillWeight = 140F;
+            this.colRendeles.HeaderText = "Rendelés";
+            this.colRendeles.Name = "colRendeles";
+            this.colRendeles.ReadOnly = true;
+            this.colRendeles.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colFizetendo
+            // 
+            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colFizetendo.DefaultCellStyle = dataGridViewCellStyle24;
+            this.colFizetendo.FillWeight = 90F;
+            this.colFizetendo.HeaderText = "Fizetendő";
+            this.colFizetendo.Name = "colFizetendo";
+            this.colFizetendo.ReadOnly = true;
+            this.colFizetendo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colKeszpenz
+            // 
+            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colKeszpenz.DefaultCellStyle = dataGridViewCellStyle25;
+            this.colKeszpenz.FillWeight = 90F;
+            this.colKeszpenz.HeaderText = "Készpénz";
+            this.colKeszpenz.Name = "colKeszpenz";
+            this.colKeszpenz.ReadOnly = true;
+            this.colKeszpenz.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colUtalas
+            // 
+            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colUtalas.DefaultCellStyle = dataGridViewCellStyle26;
+            this.colUtalas.FillWeight = 90F;
+            this.colUtalas.HeaderText = "Utalás";
+            this.colUtalas.Name = "colUtalas";
+            this.colUtalas.ReadOnly = true;
+            this.colUtalas.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAllapot
+            // 
+            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colAllapot.DefaultCellStyle = dataGridViewCellStyle27;
+            this.colAllapot.FillWeight = 90F;
+            this.colAllapot.HeaderText = "Állapot";
+            this.colAllapot.Name = "colAllapot";
+            this.colAllapot.ReadOnly = true;
+            this.colAllapot.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
             // KerelmekPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1010,12 +1010,6 @@
         private System.Windows.Forms.DataGridView dgvDiakok;
         private System.Windows.Forms.Label lblDiakDarab;
         private System.Windows.Forms.ComboBox cmbDiakAllapot;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colDiak;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRendeles;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colFizetendo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colBefizetve;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colOfonel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAllapot;
         private System.Windows.Forms.DataGridView dgvRendelesek;
         private System.Windows.Forms.DataGridViewTextBoxColumn colROsztaly;
         private System.Windows.Forms.DataGridViewTextBoxColumn colRXXS;
@@ -1047,5 +1041,11 @@
         private System.Windows.Forms.ContextMenuStrip cmsDiak;
         private System.Windows.Forms.ToolStripMenuItem tsmiKedvezmeny;
         private System.Windows.Forms.ToolStripMenuItem tsmiVisszaadva;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDiak;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colRendeles;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFizetendo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colKeszpenz;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUtalas;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAllapot;
     }
 }
