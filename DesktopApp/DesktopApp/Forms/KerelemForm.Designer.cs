@@ -155,6 +155,7 @@
             this.clbOsztalyok.Name = "clbOsztalyok";
             this.clbOsztalyok.Size = new System.Drawing.Size(496, 128);
             this.clbOsztalyok.TabIndex = 9;
+            this.clbOsztalyok.SelectedIndexChanged += new System.EventHandler(this.clbOsztalyok_SelectedIndexChanged);
             // 
             // chkOfoBeszedhet
             // 

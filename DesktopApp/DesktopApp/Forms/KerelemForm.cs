@@ -15,6 +15,8 @@ namespace DesktopApp.Forms
             InitializeComponent();
             Segedek.Mezo(txtNev, 36);
             Segedek.Mezo(txtOsszeg, 36);
+            txtNev.Top += 4;
+            txtOsszeg.Top += 4;
             Segedek.Lekerekit(btnMentes, 8);
             Segedek.Helyorzo(txtNev, "pl. Gólyatábor 2026");
             Segedek.Helyorzo(txtOsszeg, "pl. 25000");
@@ -102,6 +104,10 @@ namespace DesktopApp.Forms
             }
 
             DialogResult = DialogResult.OK;
+        }
+        private void clbOsztalyok_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            clbOsztalyok.ClearSelected();
         }
     }
 }
