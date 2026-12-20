@@ -322,7 +322,11 @@ namespace DesktopApp.Pages
 
                 string nev = osztaly == "" ? o.Nev + " (" + o.Osztaly + ")" : o.Nev;
                 string ofonel = o.Ofonel > 0 ? Ft(o.Ofonel) : "–";
-                string fizetendoSzoveg = o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
+                string fizetendoSzoveg = o.Statusz == "cancelled" ? "–" : o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
+                if (o.Indoklas != null)
+                {
+                    fizetendoSzoveg += "  ⓘ";
+                }
                 int sor = dgvDiakok.Rows.Add(nev, "", fizetendoSzoveg, Ft(o.Befizetve), ofonel, o.StatuszNev);
                 dgvDiakok.Rows[sor].Tag = o;
 
