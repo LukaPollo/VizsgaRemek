@@ -279,12 +279,12 @@ namespace DesktopApp.Pages
             //            XXS XS   S   M   L  XL XXL XXXL Nyakk.
             int[,] db =
             {
-        { 0, 1, 12,  7,  3, 4, 0, 0,  5 },
-        { 1, 2, 18, 25, 14, 3, 0, 0, 14 },
-        { 0, 0,  5, 23, 15, 7, 0, 0, 15 },
-        { 0, 3,  8, 21, 28, 2, 2, 0, 21 },
-        { 2, 4, 30, 12,  4, 0, 0, 0, 18 }
-    };
+                { 0, 1, 12,  7,  3, 4, 0, 0,  5 },
+                { 1, 2, 18, 25, 14, 3, 0, 0, 14 },
+                { 0, 0,  5, 23, 15, 7, 0, 0, 15 },
+                { 0, 3,  8, 21, 28, 2, 2, 0, 21 },
+                { 2, 4, 30, 12,  4, 0, 0, 0, 18 }
+            };
             int oszlopDb = 9;
 
             dgvRendelesek.Rows.Clear();
@@ -468,6 +468,37 @@ namespace DesktopApp.Pages
                     await KerelmekBetoltese();
                 }
             }
+        }
+        private async void tsmiMegnyitas_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "Megnyitás után a(z) „" + k.Cim + "” kérelem a kiválasztott osztályok (" + k.Osztalyok + ") minden aktív diákjánál "
+                + k.Osszeg.ToString("N0", magyar) + " Ft-os kötelezettséget hoz létre, és megjelenik a diákoknak és az ofőknek.\n\n"
+                + "Az összeget és az osztályokat utána már nem lehet módosítani.\n\nMegnyitod?",
+                "Kérelem megnyitása", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                string uzenet = await ApiKliens.KerelemMegnyitasa(k.Id);
+                MessageBox.Show(uzenet, "Kérelem megnyitása", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült megnyitni", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            await KerelmekBetoltese();
         }
     }
 }

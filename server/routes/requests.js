@@ -77,4 +77,48 @@ router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.post('/:id/open', bejelentkezve, csakAdmin, async (req, res) => {
+    const kapcsolat = await pool.getConnection();
+    try {
+        const [kerelmek] = await kapcsolat.query(`SELECT r.id, r.state, r.amount FROM requests r
+            JOIN school_years sy ON sy.id = r.school_year_id
+            WHERE r.id = ? AND sy.institution_id = ?`, [req.params.id, req.user.institutionId]);
+        if (kerelmek.length === 0) {
+            return res.status(404).json({ error: 'A kérelem nem található.' });
+        }
+        const k = kerelmek[0];
+        if (k.state !== 'draft') {
+            return res.status(400).json({ error: 'Csak piszkozatot lehet megnyitni.' });
+        }
+        if (!k.amount) {
+            return res.status(400).json({ error: 'A kérelemhez nincs összeg megadva.' });
+        }
+
+        await kapcsolat.beginTransaction();
+
+        const [uj] = await kapcsolat.query(`INSERT INTO obligations (request_id, student_id, due_amount, due_date)
+            SELECT r.id, s.id, r.amount, r.due_date
+            FROM requests r
+            JOIN request_classes rc ON rc.request_id = r.id
+            JOIN students s ON s.class_id = rc.class_id
+            WHERE r.id = ? AND s.status = 'active'`, [k.id]);
+
+        if (uj.affectedRows === 0) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'A kiválasztott osztályokban nincs aktív diák.' });
+        }
+
+        await kapcsolat.query(`UPDATE requests SET state = 'open', published_at = NOW() WHERE id = ?`, [k.id]);
+
+        await kapcsolat.commit();
+        res.json({ message: 'A kérelem megnyitva. ' + uj.affectedRows + ' diáknál létrejött a kötelezettség.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
 export default router;

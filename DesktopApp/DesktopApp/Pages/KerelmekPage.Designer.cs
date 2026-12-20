@@ -877,6 +877,7 @@
             this.tsmiMegnyitas.Name = "tsmiMegnyitas";
             this.tsmiMegnyitas.Size = new System.Drawing.Size(152, 22);
             this.tsmiMegnyitas.Text = "Megnyitás…";
+            this.tsmiMegnyitas.Click += new System.EventHandler(this.tsmiMegnyitas_Click);
             // 
             // tsmiLezaras
             // 

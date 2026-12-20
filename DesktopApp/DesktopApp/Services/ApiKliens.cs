@@ -266,5 +266,10 @@ namespace DesktopApp.Services
         {
             await Post("requests", adat);
         }
+        public static async Task<string> KerelemMegnyitasa(int id)
+        {
+            string json = await Post("requests/" + id + "/open", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }
