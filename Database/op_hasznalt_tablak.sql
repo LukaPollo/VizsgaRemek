@@ -163,6 +163,36 @@ CREATE TABLE IF NOT EXISTS invitations (
   FOREIGN KEY (student_id) REFERENCES students(id)
 );
 
+-- Tárgyak (katalógus), iskolánként. Tárgyat nem törlünk, csak kivezetünk (active = FALSE),
+-- mert a régi kérelmek és rendelések hivatkoznak rá.
+CREATE TABLE IF NOT EXISTS products (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  institution_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL, -- pl. Iskolapóló
+  category VARCHAR(60) NULL, -- pl. Ruházat, Jegyzet, Kulcs
+  base_price INT UNSIGNED NOT NULL, -- alapár forintban
+  returnable BOOLEAN NOT NULL DEFAULT FALSE, -- vissza kell-e adni (kauciós tárgy)
+  deposit INT UNSIGNED NOT NULL DEFAULT 0, -- kaució összege
+  active BOOLEAN NOT NULL DEFAULT TRUE, -- kivezetett tárgy nem választható új kérelembe
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (institution_id, name),
+  FOREIGN KEY (institution_id) REFERENCES institutions(id)
+);
+
+-- Tárgyváltozatok (méret, szín). Ha egy tárgynak nincs változata, nincs ide sora.
+CREATE TABLE IF NOT EXISTS product_variants (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  product_id INT UNSIGNED NOT NULL,
+  name VARCHAR(40) NOT NULL, -- pl. S, M, XL
+  price_diff INT NOT NULL DEFAULT 0, -- eltérés az alapártól (lehet negatív)
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0, -- sorrend a listákban (S → XXL)
+  active BOOLEAN NOT NULL DEFAULT TRUE, -- törölt változat: a régi rendelések miatt megmarad
+
+  UNIQUE (product_id, name),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
 -- Kérelmek: fizetési, rendelési vagy kauciós. Tanévhez kötődnek.
 -- draft (piszkozat) → open (nyitott) → closed (lezárt), vagy cancelled (visszavont)
 CREATE TABLE IF NOT EXISTS requests (
@@ -171,7 +201,7 @@ CREATE TABLE IF NOT EXISTS requests (
   type ENUM('payment','order','deposit') NOT NULL DEFAULT 'payment',
   title VARCHAR(160) NOT NULL,
   description TEXT NULL,
-  amount INT UNSIGNED NULL, -- fizetési kérelemnél: összeg diákonként, egész forint
+  amount INT UNSIGNED NULL, -- fizetési kérelemnél: összeg diákonként; rendelésinél és kauciósnál NULL
   due_date DATE NULL, -- fizetési határidő
   teacher_can_collect BOOLEAN NOT NULL DEFAULT TRUE, -- az ofő beszedheti-e készpénzben
   state ENUM('draft','open','closed','cancelled') NOT NULL DEFAULT 'draft',
@@ -195,8 +225,23 @@ CREATE TABLE IF NOT EXISTS request_classes (
   FOREIGN KEY (class_id) REFERENCES classes(id)
 );
 
+-- Kérelem tételei: rendelési és kauciós kérelemnél a választható tárgyak.
+-- Az ár itt rögzül, így a katalógus későbbi árváltozása nem módosítja a kiadott kérelmet.
+CREATE TABLE IF NOT EXISTS request_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  request_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  price INT UNSIGNED NOT NULL, -- egységár ebben a kérelemben (kauciónál a kaució)
+  max_qty TINYINT UNSIGNED NOT NULL DEFAULT 1, -- diákonként legfeljebb ennyi darab
+
+  UNIQUE (request_id, product_id),
+  FOREIGN KEY (request_id) REFERENCES requests(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
 -- Kötelezettségek: diákonként, hogy mennyit kell fizetnie egy kérelemre.
 -- A kérelem megnyitásakor jönnek létre a célcsoport aktív diákjainak.
+-- Rendelési és kauciós kérelemnél a due_amount 0-ról indul, és a rendelés összege lesz.
 CREATE TABLE IF NOT EXISTS obligations (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   request_id INT UNSIGNED NOT NULL,
@@ -215,6 +260,25 @@ CREATE TABLE IF NOT EXISTS obligations (
   INDEX (student_id, status),
   FOREIGN KEY (request_id) REFERENCES requests(id),
   FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+-- Rendelési sorok: mit kért a diák (a kötelezettségéhez kötve), és hol tart a tárgy.
+-- ordered (rendelve) → received (beérkezett) → with_teacher (ofőnél) → handed_out (kiosztva)
+-- → signed (aláírva); kauciós tárgynál utána returned (visszahozva) vagy lost (elveszett).
+CREATE TABLE IF NOT EXISTS order_lines (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  obligation_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  variant_id INT UNSIGNED NULL, -- NULL, ha a tárgynak nincs változata
+  qty TINYINT UNSIGNED NOT NULL,
+  unit_price INT UNSIGNED NOT NULL, -- a rendeléskori egységár (változat árkülönbözetével)
+  item_status ENUM('ordered','received','with_teacher','handed_out','signed','returned','lost') NOT NULL DEFAULT 'ordered',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  INDEX (obligation_id),
+  FOREIGN KEY (obligation_id) REFERENCES obligations(id),
+  FOREIGN KEY (product_id) REFERENCES products(id),
+  FOREIGN KEY (variant_id) REFERENCES product_variants(id)
 );
 
 -- Bizonylatok: egy pénztári befizetés. Iskolánként saját számozás (pl. 2026/000419).
