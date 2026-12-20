@@ -2,6 +2,7 @@
 using DesktopApp.Services;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -68,6 +69,8 @@ namespace DesktopApp.Forms
                 txtOsszeg.Enabled = false;
                 chkMind.Enabled = false;
                 clbOsztalyok.Enabled = false;
+                clbOsztalyok.BackColor = SystemColors.Control;
+                chkMind.Text = "Minden osztály (megnyitott kérelemnél nem módosítható)";
             }
         }
 
