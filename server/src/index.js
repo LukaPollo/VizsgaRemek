@@ -12,6 +12,7 @@ import teachers from '../routes/teachers.js';
 import schoolYears from '../routes/schoolYears.js';
 import requests from '../routes/requests.js';
 import obligations from '../routes/obligations.js';
+import products from '../routes/products.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -34,6 +35,7 @@ app.use(API + '/teachers', teachers);
 app.use(API + '/school-years', schoolYears);
 app.use(API + '/requests', requests);
 app.use(API + '/obligations', obligations);
+app.use(API + '/products', products);
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {

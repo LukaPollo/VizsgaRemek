@@ -2,29 +2,17 @@ import express from 'express';
 import pool from '../src/db.js';
 import { bejelentkezve } from '../middleware/authmiddleware.js';
 import { csakAdmin } from '../middleware/adminmiddleware.js';
+import { ujStatusz } from '../components/allapot.js';
 
 const router = express.Router();
 
 async function kotelezettsegKeresese(id, intezmenyId) {
-    const [sorok] = await pool.query(`SELECT o.id, o.due_amount, o.paid_amount, o.with_teacher, o.status, o.refunded_at, r.state
+    const [sorok] = await pool.query(`SELECT o.id, o.due_amount, o.paid_amount, o.with_teacher, o.status, o.refunded_at, r.state, r.type
         FROM obligations o
         JOIN requests r ON r.id = o.request_id
         JOIN school_years sy ON sy.id = r.school_year_id
         WHERE o.id = ? AND sy.institution_id = ?`, [id, intezmenyId]);
     return sorok.length > 0 ? sorok[0] : null;
-}
-
-function ujStatusz(o, kedvezmeny) {
-    if (o.with_teacher > 0) {
-        return 'with_teacher';
-    }
-    if (o.paid_amount >= o.due_amount - kedvezmeny) {
-        return 'paid';
-    }
-    if (o.paid_amount > 0) {
-        return 'partial';
-    }
-    return 'open';
 }
 
 router.put('/:id/discount', bejelentkezve, csakAdmin, async (req, res) => {
@@ -41,6 +29,9 @@ router.put('/:id/discount', bejelentkezve, csakAdmin, async (req, res) => {
         }
         if (o.status === 'cancelled') {
             return res.status(400).json({ error: 'Ez a kötelezettség vissza van vonva.' });
+        }
+        if (o.due_amount === 0) {
+            return res.status(400).json({ error: 'Ennek a diáknak még nincs rendelése, így nincs mit elengedni.' });
         }
 
         const penz = o.paid_amount;
@@ -96,6 +87,45 @@ router.post('/:id/refund', bejelentkezve, csakAdmin, async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/:id/return', bejelentkezve, csakAdmin, async (req, res) => {
+    const elveszett = req.body.elveszett === true;
+    const kiadott = ['handed_out', 'signed'];
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        const o = await kotelezettsegKeresese(req.params.id, req.user.institutionId);
+        if (o === null) {
+            return res.status(404).json({ error: 'A kötelezettség nem található.' });
+        }
+        if (o.type !== 'deposit') {
+            return res.status(400).json({ error: 'Visszavételt csak kauciós kérelemnél lehet rögzíteni.' });
+        }
+
+        const [sorok] = await kapcsolat.query('SELECT COUNT(*) AS db FROM order_lines WHERE obligation_id = ? AND item_status IN (?)', [o.id, kiadott]);
+        if (sorok[0].db === 0) {
+            return res.status(400).json({ error: 'Ennél a diáknál nincs kiadott tárgy.' });
+        }
+
+        await kapcsolat.beginTransaction();
+        await kapcsolat.query('UPDATE order_lines SET item_status = ? WHERE obligation_id = ? AND item_status IN (?)', [elveszett ? 'lost' : 'returned', o.id, kiadott]);
+        if (!elveszett && o.paid_amount > 0) {
+            await kapcsolat.query('UPDATE obligations SET refunded_at = NOW() WHERE id = ?', [o.id]);
+        }
+        await kapcsolat.commit();
+
+        if (elveszett) {
+            return res.json({ message: 'A tárgy elveszettként rögzítve, a kaució az iskolánál marad.' });
+        }
+        res.json({ message: o.paid_amount > 0 ? 'A tárgy visszavéve, a kaució (' + o.paid_amount + ' Ft) visszaadása rögzítve.' : 'A tárgy visszavéve.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
     }
 });
 
