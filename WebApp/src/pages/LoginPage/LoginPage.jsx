@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import './LoginPage.css' // css file
+import './LoginPage.css' 
 import { apiGet, apiPost } from '../../api/api'
 import { saveSession } from '../../api/auth'
-import RegistrationModal from "../RegistrationModal/RegistrationModal"; // Teacher registration modal
+import RegistrationModal from "../RegistrationModal/RegistrationModal";
+import ForgotPasswordModal from "../ForgotPasswordModal/ForgotPasswordModal";
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [serverError, setServerError] = useState('')
   const [showRequestForm, setShowRequestForm] = useState(false)
+  const [showForgotPassword, setShowForgotPassword] = useState(false)
 
   useEffect(() => {
     apiGet('/institutions')
@@ -121,7 +123,7 @@ export default function LoginPage() {
                 <option value="">Válassz intézményt</option>
                 {institutions.map(inst => (
                   <option key={inst.code} value={inst.code}>
-                    {inst.name}
+                    {inst.name || inst.shortName}
                   </option>
                 ))}
               </select>
@@ -158,7 +160,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   className="link-button"
-                  onClick={() => alert('A jelszó-visszaállítás később lesz elérhető.')}
+                  onClick={() => setShowForgotPassword(true)}
                 >
                   Elfelejtetted a jelszavad?
                 </button>
@@ -230,6 +232,13 @@ export default function LoginPage() {
         <RegistrationModal
           institutionCode={form.institutionCode}
           onClose={() => setShowRequestForm(false)}
+        />
+      )}
+      {/*modal from ForgotpasswordModal.jsx*/}
+      {showForgotPassword && (
+        <ForgotPasswordModal
+          institutionCode={form.institutionCode}
+          onClose={() => setShowForgotPassword(false)}
         />
       )}
     </div>
