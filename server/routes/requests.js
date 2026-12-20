@@ -107,7 +107,13 @@ router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
 });
 
 router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
+    console.log('OBLIGATIONS VÉGPONT ELÉRVE!');
+    console.log('ID:', req.params.id);
+    console.log('Institution:', req.user?.institutionId);
     try {
+
+    console.log('SQL LEKÉRDEZÉS INDUL');
+
         const [sorok] = await pool.query(`SELECT o.id, s.name AS nev, IFNULL(c.name, '–') AS osztaly,
                 o.due_amount AS osszeg, o.discount AS kedvezmeny, o.discount_reason AS indoklas,
                 o.with_teacher AS ofonel, o.status AS statusz,
@@ -128,7 +134,7 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
             LEFT JOIN classes c ON c.id = s.class_id
             WHERE o.request_id = ? AND sy.institution_id = ?
             ORDER BY c.grade, c.name, s.name`, [req.params.id, req.user.institutionId]);
-
+        console.log('SQL SIKERES, SOROK:', sorok.length);
         res.json(sorok);
     } catch (err) {
         console.error(err);
