@@ -60,88 +60,88 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DTO\BelepesValasz.cs" />
-    <Compile Include="DTO\CsvSor.cs" />
-    <Compile Include="DTO\Diak.cs" />
-    <Compile Include="DTO\Felhasznalo.cs" />
-    <Compile Include="DTO\Intezmeny.cs" />
-    <Compile Include="DTO\Kerelem.cs" />
-    <Compile Include="DTO\KerelemTetel.cs" />
-    <Compile Include="DTO\Kotelezettseg.cs" />
-    <Compile Include="DTO\MeghivoSor.cs" />
-    <Compile Include="DTO\Osztaly.cs" />
-    <Compile Include="DTO\OsztalyLeptetes.cs" />
-    <Compile Include="DTO\RendelesOsszesito.cs" />
-    <Compile Include="DTO\RendelesSor.cs" />
-    <Compile Include="DTO\SzerverValasz.cs" />
-    <Compile Include="DTO\Tanar.cs" />
-    <Compile Include="DTO\TargyHaladas.cs" />
-    <Compile Include="DTO\Termek.cs" />
-    <Compile Include="DTO\Valtozat.cs" />
-    <Compile Include="Forms\ArchivalasForm.cs">
+    <Compile Include="DTO\Kozos\BelepesValasz.cs" />
+    <Compile Include="DTO\Diakok\CsvSor.cs" />
+    <Compile Include="DTO\Diakok\Diak.cs" />
+    <Compile Include="DTO\Kozos\Felhasznalo.cs" />
+    <Compile Include="DTO\Kozos\Intezmeny.cs" />
+    <Compile Include="DTO\Kerelmek\Kerelem.cs" />
+    <Compile Include="DTO\Kerelmek\KerelemTetel.cs" />
+    <Compile Include="DTO\Kerelmek\Kotelezettseg.cs" />
+    <Compile Include="DTO\Diakok\MeghivoSor.cs" />
+    <Compile Include="DTO\Diakok\Osztaly.cs" />
+    <Compile Include="DTO\Diakok\OsztalyLeptetes.cs" />
+    <Compile Include="DTO\Kerelmek\RendelesOsszesito.cs" />
+    <Compile Include="DTO\Kerelmek\RendelesSor.cs" />
+    <Compile Include="DTO\Kozos\SzerverValasz.cs" />
+    <Compile Include="DTO\Diakok\Tanar.cs" />
+    <Compile Include="DTO\Kerelmek\TargyHaladas.cs" />
+    <Compile Include="DTO\Kerelmek\Termek.cs" />
+    <Compile Include="DTO\Kerelmek\Valtozat.cs" />
+    <Compile Include="Forms\Diakok\ArchivalasForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\ArchivalasForm.Designer.cs">
+    <Compile Include="Forms\Diakok\ArchivalasForm.Designer.cs">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\CsvImportForm.cs">
+    <Compile Include="Forms\Diakok\CsvImportForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\CsvImportForm.Designer.cs">
+    <Compile Include="Forms\Diakok\CsvImportForm.Designer.cs">
       <DependentUpon>CsvImportForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\KatalogusForm.cs">
+    <Compile Include="Forms\Kerelmek\KatalogusForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\KatalogusForm.Designer.cs">
+    <Compile Include="Forms\Kerelmek\KatalogusForm.Designer.cs">
       <DependentUpon>KatalogusForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\RendelesForm.cs">
+    <Compile Include="Forms\Kerelmek\RendelesForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\RendelesForm.Designer.cs">
+    <Compile Include="Forms\Kerelmek\RendelesForm.Designer.cs">
       <DependentUpon>RendelesForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\TargyForm.cs">
+    <Compile Include="Forms\Kerelmek\TargyForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\TargyForm.Designer.cs">
+    <Compile Include="Forms\Kerelmek\TargyForm.Designer.cs">
       <DependentUpon>TargyForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\KedvezmenyForm.cs">
+    <Compile Include="Forms\Kerelmek\KedvezmenyForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\KedvezmenyForm.Designer.cs">
+    <Compile Include="Forms\Kerelmek\KedvezmenyForm.Designer.cs">
       <DependentUpon>KedvezmenyForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\KerelemForm.cs">
+    <Compile Include="Forms\Kerelmek\KerelemForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\KerelemForm.Designer.cs">
+    <Compile Include="Forms\Kerelmek\KerelemForm.Designer.cs">
       <DependentUpon>KerelemForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\DiakForm.cs">
+    <Compile Include="Forms\Diakok\DiakForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\DiakForm.Designer.cs">
+    <Compile Include="Forms\Diakok\DiakForm.Designer.cs">
       <DependentUpon>DiakForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\FiokGeneralasForm.cs">
+    <Compile Include="Forms\Diakok\FiokGeneralasForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\FiokGeneralasForm.Designer.cs">
+    <Compile Include="Forms\Diakok\FiokGeneralasForm.Designer.cs">
       <DependentUpon>FiokGeneralasForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\JelszoForm.cs">
+    <Compile Include="Forms\Belepes\JelszoForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\JelszoForm.Designer.cs">
+    <Compile Include="Forms\Belepes\JelszoForm.Designer.cs">
       <DependentUpon>JelszoForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\LoginForm.cs">
+    <Compile Include="Forms\Belepes\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\LoginForm.Designer.cs">
+    <Compile Include="Forms\Belepes\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\MainForm.cs">
@@ -150,28 +150,28 @@
     <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\MeghivoForm.cs">
+    <Compile Include="Forms\Belepes\MeghivoForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\MeghivoForm.Designer.cs">
+    <Compile Include="Forms\Belepes\MeghivoForm.Designer.cs">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\OsztalyForm.cs">
+    <Compile Include="Forms\Diakok\OsztalyForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\OsztalyForm.Designer.cs">
+    <Compile Include="Forms\Diakok\OsztalyForm.Designer.cs">
       <DependentUpon>OsztalyForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\TanevvaltasForm.cs">
+    <Compile Include="Forms\Diakok\TanevvaltasForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\TanevvaltasForm.Designer.cs">
+    <Compile Include="Forms\Diakok\TanevvaltasForm.Designer.cs">
       <DependentUpon>TanevvaltasForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\UjJelszoForm.cs">
+    <Compile Include="Forms\Diakok\UjJelszoForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\UjJelszoForm.Designer.cs">
+    <Compile Include="Forms\Diakok\UjJelszoForm.Designer.cs">
       <DependentUpon>UjJelszoForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\DiakokPage.cs">
@@ -200,10 +200,10 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Forms\RegisztracioForm.cs">
+    <Compile Include="Forms\Belepes\RegisztracioForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\RegisztracioForm.Designer.cs">
+    <Compile Include="Forms\Belepes\RegisztracioForm.Designer.cs">
       <DependentUpon>RegisztracioForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\Resources1.Designer.cs">
@@ -214,43 +214,43 @@
     <Compile Include="Services\ApiKliens.cs" />
     <Compile Include="Services\Munkamenet.cs" />
     <Compile Include="Services\Segedek.cs" />
-    <EmbeddedResource Include="Forms\ArchivalasForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\ArchivalasForm.resx">
       <DependentUpon>ArchivalasForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\CsvImportForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\CsvImportForm.resx">
       <DependentUpon>CsvImportForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\KerelemForm.resx">
+    <EmbeddedResource Include="Forms\Kerelmek\KerelemForm.resx">
       <DependentUpon>KerelemForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\DiakForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\DiakForm.resx">
       <DependentUpon>DiakForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FiokGeneralasForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\FiokGeneralasForm.resx">
       <DependentUpon>FiokGeneralasForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\JelszoForm.resx">
+    <EmbeddedResource Include="Forms\Belepes\JelszoForm.resx">
       <DependentUpon>JelszoForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\MeghivoForm.resx">
+    <EmbeddedResource Include="Forms\Belepes\MeghivoForm.resx">
       <DependentUpon>MeghivoForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\OsztalyForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\OsztalyForm.resx">
       <DependentUpon>OsztalyForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\RegisztracioForm.resx">
+    <EmbeddedResource Include="Forms\Belepes\RegisztracioForm.resx">
       <DependentUpon>RegisztracioForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\LoginForm.resx">
+    <EmbeddedResource Include="Forms\Belepes\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\TanevvaltasForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\TanevvaltasForm.resx">
       <DependentUpon>TanevvaltasForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\UjJelszoForm.resx">
+    <EmbeddedResource Include="Forms\Diakok\UjJelszoForm.resx">
       <DependentUpon>UjJelszoForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\DiakokPage.resx">
@@ -270,16 +270,16 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources1.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\KatalogusForm.resx">
+    <EmbeddedResource Include="Forms\Kerelmek\KatalogusForm.resx">
       <DependentUpon>KatalogusForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\RendelesForm.resx">
+    <EmbeddedResource Include="Forms\Kerelmek\RendelesForm.resx">
       <DependentUpon>RendelesForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\TargyForm.resx">
+    <EmbeddedResource Include="Forms\Kerelmek\TargyForm.resx">
       <DependentUpon>TargyForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\KedvezmenyForm.resx">
+    <EmbeddedResource Include="Forms\Kerelmek\KedvezmenyForm.resx">
       <DependentUpon>KedvezmenyForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
