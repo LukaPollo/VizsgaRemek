@@ -748,10 +748,12 @@ namespace DesktopApp.Pages
             dgvDiakok.ClearSelection();
             dgvDiakok.Rows[e.RowIndex].Selected = true;
             Kotelezettseg o = KijeloltKotelezettseg();
+            bool kedvezmeny = KedvezmenyAdhato(o);
+            bool visszaadva = o.Visszajar > 0;
 
-            tsmiKedvezmeny.Visible = KedvezmenyAdhato(o);
-            tsmiVisszaadva.Visible = o.Visszajar > 0;
-            if (tsmiKedvezmeny.Visible || tsmiVisszaadva.Visible)
+            tsmiKedvezmeny.Visible = kedvezmeny;
+            tsmiVisszaadva.Visible = visszaadva;
+            if (kedvezmeny || visszaadva)
             {
                 cmsDiak.Show(Cursor.Position);
             }
