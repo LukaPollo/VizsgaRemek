@@ -58,7 +58,7 @@ namespace DesktopApp.Forms
             }
             else
             {
-                lblUjOsszeg.Text = "Fizetendő: " + Ft(Math.Max(0, kotelezettseg.Osszeg - BeirtKedvezmeny()));
+                lblUjOsszeg.Text = "Fizetendő: " + Ft(Math.Max(0, kotelezettseg.Osszeg - BeirtKedvezmeny() - kotelezettseg.Befizetve));
             }
         }
 
