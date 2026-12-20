@@ -136,6 +136,7 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
             ORDER BY c.grade, c.name, s.name`, [req.params.id, req.user.institutionId]);
         console.log('SQL SIKERES, SOROK:', sorok.length);
         res.json(sorok);
+        console.log('JSON VÁLASZ ELKÜLDVE.');
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
