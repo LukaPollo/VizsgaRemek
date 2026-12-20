@@ -271,5 +271,10 @@ namespace DesktopApp.Services
             string json = await Post("requests/" + id + "/open", new { });
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<Kotelezettseg>> KotelezettsegekLekerese(int kerelemId)
+        {
+            string json = await Get("requests/" + kerelemId + "/obligations");
+            return JsonConvert.DeserializeObject<List<Kotelezettseg>>(json);
+        }
     }
 }

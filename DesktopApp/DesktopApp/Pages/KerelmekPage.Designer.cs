@@ -736,6 +736,7 @@
             this.cmbDiakAllapot.Name = "cmbDiakAllapot";
             this.cmbDiakAllapot.Size = new System.Drawing.Size(160, 25);
             this.cmbDiakAllapot.TabIndex = 0;
+            this.cmbDiakAllapot.SelectedIndexChanged += new System.EventHandler(this.cmbDiakAllapot_SelectedIndexChanged);
             // 
             // cmbOsztaly
             // 
@@ -749,6 +750,7 @@
             this.cmbOsztaly.Name = "cmbOsztaly";
             this.cmbOsztaly.Size = new System.Drawing.Size(140, 25);
             this.cmbOsztaly.TabIndex = 2;
+            this.cmbOsztaly.SelectedIndexChanged += new System.EventHandler(this.cmbOsztaly_SelectedIndexChanged);
             // 
             // panel1
             // 

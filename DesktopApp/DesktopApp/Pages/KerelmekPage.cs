@@ -21,6 +21,8 @@ namespace DesktopApp.Pages
         private string[] allapotok = { "", "draft", "open", "closed", "cancelled" };
         private CultureInfo magyar = new CultureInfo("hu-HU");
         private Button aktivFul;
+        private List<Kotelezettseg> kotelezettsegek = new List<Kotelezettseg>();
+        private string[] diakAllapotok = { "", "open", "with_teacher", "partial", "paid", "waived" };
 
         public KerelmekPage()
         {
@@ -155,6 +157,8 @@ namespace DesktopApp.Pages
             btnFulRendelesek.Visible = k.Tipus != "payment";
             btnFulTargyak.Visible = k.Tipus != "payment";
             FulValt(btnFulDiakok, pnlFulDiakok);
+            colRendeles.Visible = k.Tipus != "payment";
+            KotelezettsegekBetoltese(k.Id);
         }
 
         private void MenuFrissitese(Kerelem k)
@@ -240,18 +244,102 @@ namespace DesktopApp.Pages
             FulValt(btnFulTargyak, pnlFulTargyak);
         }
 
-        private void DiakokBetoltese()
+        private async void KotelezettsegekBetoltese(int kerelemId)
         {
+            kotelezettsegek = new List<Kotelezettseg>();
+            OsztalySzuroFeltoltese();
+            DiakTablaFrissitese();
+            lblDiakDarab.Text = "Betöltés…";
+
+            List<Kotelezettseg> lista;
+            try
+            {
+                lista = await ApiKliens.KotelezettsegekLekerese(kerelemId);
+            }
+            catch (Exception ex)
+            {
+                lblDiakDarab.Text = "";
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a diákokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (IsDisposed || KijeloltKerelem() == null || KijeloltKerelem().Id != kerelemId)
+            {
+                return;
+            }
+
+            kotelezettsegek = lista;
+            OsztalySzuroFeltoltese();
+            DiakTablaFrissitese();
+        }
+
+        private void OsztalySzuroFeltoltese()
+        {
+            cmbOsztaly.Items.Clear();
+            cmbOsztaly.Items.Add("Minden osztály");
+            foreach (Kotelezettseg o in kotelezettsegek)
+            {
+                if (!cmbOsztaly.Items.Contains(o.Osztaly))
+                {
+                    cmbOsztaly.Items.Add(o.Osztaly);
+                }
+            }
+            cmbOsztaly.SelectedIndex = 0;
+        }
+
+        private void DiakTablaFrissitese()
+        {
+            string osztaly = cmbOsztaly.SelectedIndex > 0 ? cmbOsztaly.SelectedItem.ToString() : "";
+            string allapot = diakAllapotok[Math.Max(0, cmbDiakAllapot.SelectedIndex)];
+            int fizetendo = 0;
+            int befizetve = 0;
+
             dgvDiakok.Rows.Clear();
-            dgvDiakok.Rows.Add("Kiss Anna", "M ×2, nyakkendő", "11 500 Ft", "0 Ft", "11 500 Ft", "Ofőnél");
-            dgvDiakok.Rows.Add("Nagy Bence", "L, nyakkendő", "7 000 Ft", "7 000 Ft", "–", "Fizetett");
-            dgvDiakok.Rows.Add("Tóth Lili", "S", "4 500 Ft", "0 Ft", "–", "Nem fizetett");
-            dgvDiakok.Rows.Add("Szabó Márk", "XL ×3", "13 500 Ft", "6 000 Ft", "–", "Részben");
-            dgvDiakok.Rows.Add("Horváth Dóra", "M, nyakkendő", "7 000 Ft", "7 000 Ft", "–", "Fizetett");
-            dgvDiakok.Rows.Add("Varga Levente", "L", "4 500 Ft", "0 Ft", "4 500 Ft", "Ofőnél");
-            dgvDiakok.Rows.Add("Kovács Zsófia", "S, nyakkendő", "7 000 Ft", "0 Ft", "–", "Nem fizetett");
-            dgvDiakok.Rows.Add("Molnár Ádám", "M ×2", "9 000 Ft", "9 000 Ft", "–", "Fizetett");
+            foreach (Kotelezettseg o in kotelezettsegek)
+            {
+                if (osztaly != "" && o.Osztaly != osztaly)
+                {
+                    continue;
+                }
+                if (allapot != "" && o.Statusz != allapot)
+                {
+                    continue;
+                }
+
+                string nev = osztaly == "" ? o.Nev + " (" + o.Osztaly + ")" : o.Nev;
+                string ofonel = o.Ofonel > 0 ? Ft(o.Ofonel) : "–";
+                int sor = dgvDiakok.Rows.Add(nev, "", Ft(o.Fizetendo), Ft(o.Befizetve), ofonel, o.StatuszNev);
+                dgvDiakok.Rows[sor].Tag = o;
+
+                fizetendo += o.Fizetendo;
+                befizetve += o.Befizetve;
+            }
             dgvDiakok.ClearSelection();
+
+            Kerelem k = KijeloltKerelem();
+            if (k != null && k.Allapot == "draft")
+            {
+                lblDiakDarab.Text = "Piszkozat: a diákok a megnyitás után jelennek meg.";
+            }
+            else
+            {
+                lblDiakDarab.Text = dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
+            }
+        }
+
+        private string Ft(int osszeg)
+        {
+            return osszeg.ToString("N0", magyar) + " Ft";
+        }
+
+        private void cmbOsztaly_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DiakTablaFrissitese();
+        }
+
+        private void cmbDiakAllapot_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DiakTablaFrissitese();
         }
 
         private void dgvDiakok_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -261,11 +349,11 @@ namespace DesktopApp.Pages
             Color szin;
             switch (e.Value.ToString())
             {
-                case "Fizetett": szin = Color.FromArgb(21, 128, 61); break; // zöld
-                case "Részben": szin = Color.FromArgb(217, 119, 6); break; // narancs
-                case "Ofőnél": szin = Color.FromArgb(124, 58, 237); break; // lila
-                case "Nem fizetett": szin = Color.FromArgb(220, 38, 38); break; // piros
-                default: szin = Color.FromArgb(55, 65, 81); break;
+                case "Fizetett": szin = Color.FromArgb(21, 128, 61); break;
+                case "Részben fizetett": szin = Color.FromArgb(217, 119, 6); break;
+                case "Ofőnél": szin = Color.FromArgb(124, 58, 237); break;
+                case "Nyitott": szin = Color.FromArgb(220, 38, 38); break;
+                default: szin = Color.FromArgb(156, 163, 175); break;
             }
 
             e.CellStyle.ForeColor = szin;

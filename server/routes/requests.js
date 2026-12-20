@@ -29,6 +29,26 @@ router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const [sorok] = await pool.query(`SELECT o.id, s.name AS nev, IFNULL(c.name, '–') AS osztaly,
+                o.due_amount AS osszeg, o.discount AS kedvezmeny, o.discount_reason AS indoklas,
+                o.paid_amount AS befizetve, o.with_teacher AS ofonel, o.status AS statusz
+            FROM obligations o
+            JOIN requests r ON r.id = o.request_id
+            JOIN school_years sy ON sy.id = r.school_year_id
+            JOIN students s ON s.id = o.student_id
+            LEFT JOIN classes c ON c.id = s.class_id
+            WHERE o.request_id = ? AND sy.institution_id = ?
+            ORDER BY c.grade, c.name, s.name`, [req.params.id, req.user.institutionId]);
+
+        res.json(sorok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
     const { cim, osszeg, hatarido, osztalyIdk, ofoBeszedhet, leiras } = req.body;
 
