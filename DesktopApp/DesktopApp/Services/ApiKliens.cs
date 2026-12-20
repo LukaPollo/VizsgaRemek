@@ -112,7 +112,7 @@ namespace DesktopApp.Services
             {
                 return szoveg;
             }
-            string uzenet = "Ismeretlen hiba történt.";
+            string uzenet = "Ismeretlen hiba történt. (" + (int)valasz.StatusCode + ")\n" + (szoveg.Length > 500 ? szoveg.Substring(0, 500) : szoveg);
             try
             {
                 SzerverValasz hiba = JsonConvert.DeserializeObject<SzerverValasz>(szoveg);
@@ -123,7 +123,6 @@ namespace DesktopApp.Services
             }
             catch (Exception)
             {
-                // a valasz nem JSON volt: marad az altalanos uzenet
             }
             throw new Exception(uzenet);
         }
@@ -306,6 +305,78 @@ namespace DesktopApp.Services
         public static async Task<string> VisszafizetesRogzitese(int id)
         {
             string json = await Post("obligations/" + id + "/refund", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> Visszavetel(int kotelezettsegId, bool elveszett)
+        {
+            string json = await Post("obligations/" + kotelezettsegId + "/return", new { elveszett = elveszett });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<List<Termek>> TermekekLekerese()
+        {
+            string json = await Get("products");
+            return JsonConvert.DeserializeObject<List<Termek>>(json);
+        }
+
+        public static async Task<string> TermekFelvetele(object adat)
+        {
+            string json = await Post("products", adat);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> TermekModositasa(int id, object adat)
+        {
+            string json = await Put("products/" + id, adat);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> TermekAktivalasa(int id, bool aktiv)
+        {
+            string json = await Put("products/" + id + "/active", new { aktiv = aktiv });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<List<KerelemTetel>> KerelemTetelei(int kerelemId)
+        {
+            string json = await Get("requests/" + kerelemId + "/items");
+            return JsonConvert.DeserializeObject<List<KerelemTetel>>(json);
+        }
+
+        public static async Task<List<RendelesSor>> RendelesLekerese(int kerelemId, int kotelezettsegId)
+        {
+            string json = await Get("requests/" + kerelemId + "/orders/" + kotelezettsegId);
+            return JsonConvert.DeserializeObject<List<RendelesSor>>(json);
+        }
+
+        public static async Task<string> RendelesMentese(int kerelemId, int kotelezettsegId, List<RendelesSor> sorok)
+        {
+            string json = await Put("requests/" + kerelemId + "/orders/" + kotelezettsegId, new { sorok = sorok });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<List<RendelesOsszesito>> RendelesOsszesitoLekerese(int kerelemId)
+        {
+            string json = await Get("requests/" + kerelemId + "/order-summary");
+            return JsonConvert.DeserializeObject<List<RendelesOsszesito>>(json);
+        }
+
+        public static async Task<List<TargyHaladas>> TargyHaladasLekerese(int kerelemId)
+        {
+            string json = await Get("requests/" + kerelemId + "/item-progress");
+            return JsonConvert.DeserializeObject<List<TargyHaladas>>(json);
+        }
+
+        public static async Task<string> TargyakBeerkeztek(int kerelemId)
+        {
+            string json = await Post("requests/" + kerelemId + "/items-received", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+
+        public static async Task<string> AtadasOfonek(int kerelemId, int osztalyId)
+        {
+            string json = await Post("requests/" + kerelemId + "/classes/" + osztalyId + "/handover", new { });
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
     }

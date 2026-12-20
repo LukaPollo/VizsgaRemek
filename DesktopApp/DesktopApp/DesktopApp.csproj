@@ -66,12 +66,18 @@
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\Kerelem.cs" />
+    <Compile Include="DTO\KerelemTetel.cs" />
     <Compile Include="DTO\Kotelezettseg.cs" />
     <Compile Include="DTO\MeghivoSor.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\OsztalyLeptetes.cs" />
+    <Compile Include="DTO\RendelesOsszesito.cs" />
+    <Compile Include="DTO\RendelesSor.cs" />
     <Compile Include="DTO\SzerverValasz.cs" />
     <Compile Include="DTO\Tanar.cs" />
+    <Compile Include="DTO\TargyHaladas.cs" />
+    <Compile Include="DTO\Termek.cs" />
+    <Compile Include="DTO\Valtozat.cs" />
     <Compile Include="Forms\ArchivalasForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -83,6 +89,24 @@
     </Compile>
     <Compile Include="Forms\CsvImportForm.Designer.cs">
       <DependentUpon>CsvImportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\KatalogusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\KatalogusForm.Designer.cs">
+      <DependentUpon>KatalogusForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\RendelesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RendelesForm.Designer.cs">
+      <DependentUpon>RendelesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TargyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TargyForm.Designer.cs">
+      <DependentUpon>TargyForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\KedvezmenyForm.cs">
       <SubType>Form</SubType>
@@ -245,6 +269,15 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
       <LastGenOutput>Resources1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\KatalogusForm.resx">
+      <DependentUpon>KatalogusForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RendelesForm.resx">
+      <DependentUpon>RendelesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\TargyForm.resx">
+      <DependentUpon>TargyForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\KedvezmenyForm.resx">
       <DependentUpon>KedvezmenyForm.cs</DependentUpon>

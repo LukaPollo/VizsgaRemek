@@ -40,15 +40,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -58,6 +49,12 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
+            this.lblRendelesInfo = new System.Windows.Forms.Label();
+            this.btnBeerkezett = new System.Windows.Forms.Button();
+            this.lblTargyInfo = new System.Windows.Forms.Label();
+            this.tsmiRendeles = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiVisszavetel = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiElveszett = new System.Windows.Forms.ToolStripMenuItem();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnUjKerelem = new System.Windows.Forms.Button();
             this.btnKatalogus = new System.Windows.Forms.Button();
@@ -80,15 +77,6 @@
             this.pnlFulRendelesek = new System.Windows.Forms.Panel();
             this.dgvRendelesek = new System.Windows.Forms.DataGridView();
             this.colROsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRXXS = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRXS = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRS = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRM = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRXL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRXXL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRXXXL = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRNyakkendo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlFulDiakok = new System.Windows.Forms.Panel();
             this.lblDiakUres = new System.Windows.Forms.Label();
             this.dgvDiakok = new System.Windows.Forms.DataGridView();
@@ -183,6 +171,7 @@
             this.btnKatalogus.TabIndex = 1;
             this.btnKatalogus.Text = "Tárgykatalógus";
             this.btnKatalogus.UseVisualStyleBackColor = false;
+            this.btnKatalogus.Click += new System.EventHandler(this.btnKatalogus_Click);
             // 
             // txtKereses
             // 
@@ -308,6 +297,8 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlFulTargyak.BackColor = System.Drawing.Color.White;
             this.pnlFulTargyak.Controls.Add(this.dgvTargyak);
+            this.pnlFulTargyak.Controls.Add(this.lblTargyInfo);
+            this.pnlFulTargyak.Controls.Add(this.btnBeerkezett);
             this.pnlFulTargyak.Location = new System.Drawing.Point(20, 132);
             this.pnlFulTargyak.Name = "pnlFulTargyak";
             this.pnlFulTargyak.Size = new System.Drawing.Size(1045, 477);
@@ -354,13 +345,13 @@
             this.dgvTargyak.DefaultCellStyle = dataGridViewCellStyle8;
             this.dgvTargyak.EnableHeadersVisualStyles = false;
             this.dgvTargyak.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
-            this.dgvTargyak.Location = new System.Drawing.Point(0, 0);
+            this.dgvTargyak.Location = new System.Drawing.Point(0, 48);
             this.dgvTargyak.Name = "dgvTargyak";
             this.dgvTargyak.ReadOnly = true;
             this.dgvTargyak.RowHeadersVisible = false;
             this.dgvTargyak.RowTemplate.Height = 34;
             this.dgvTargyak.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTargyak.Size = new System.Drawing.Size(1042, 474);
+            this.dgvTargyak.Size = new System.Drawing.Size(1042, 426);
             this.dgvTargyak.TabIndex = 1;
             this.dgvTargyak.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTargyak_CellContentClick);
             this.dgvTargyak.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvTargyak_CellFormatting);
@@ -389,7 +380,7 @@
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             this.colTAtadva.DefaultCellStyle = dataGridViewCellStyle4;
             this.colTAtadva.FillWeight = 140F;
-            this.colTAtadva.HeaderText = "\tÁtadva ofőnek";
+            this.colTAtadva.HeaderText = "Átadva ofőnek";
             this.colTAtadva.Name = "colTAtadva";
             this.colTAtadva.ReadOnly = true;
             // 
@@ -398,7 +389,7 @@
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             this.colTKiosztva.DefaultCellStyle = dataGridViewCellStyle5;
             this.colTKiosztva.FillWeight = 80F;
-            this.colTKiosztva.HeaderText = "\tKiosztva";
+            this.colTKiosztva.HeaderText = "Kiosztva";
             this.colTKiosztva.Name = "colTKiosztva";
             this.colTKiosztva.ReadOnly = true;
             // 
@@ -431,6 +422,43 @@
             this.colTMuvelet.TrackVisitedState = false;
             this.colTMuvelet.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
             // 
+            // lblRendelesInfo
+            // 
+            this.lblRendelesInfo.AutoSize = true;
+            this.lblRendelesInfo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblRendelesInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
+            this.lblRendelesInfo.Location = new System.Drawing.Point(0, 9);
+            this.lblRendelesInfo.Name = "lblRendelesInfo";
+            this.lblRendelesInfo.TabIndex = 3;
+            this.lblRendelesInfo.Text = "–";
+            // 
+            // btnBeerkezett
+            // 
+            this.btnBeerkezett.BackColor = System.Drawing.Color.White;
+            this.btnBeerkezett.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBeerkezett.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
+            this.btnBeerkezett.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            this.btnBeerkezett.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBeerkezett.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBeerkezett.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.btnBeerkezett.Location = new System.Drawing.Point(0, 0);
+            this.btnBeerkezett.Name = "btnBeerkezett";
+            this.btnBeerkezett.Size = new System.Drawing.Size(220, 34);
+            this.btnBeerkezett.TabIndex = 2;
+            this.btnBeerkezett.Text = "Minden tárgy beérkezett";
+            this.btnBeerkezett.UseVisualStyleBackColor = false;
+            this.btnBeerkezett.Click += new System.EventHandler(this.btnBeerkezett_Click);
+            // 
+            // lblTargyInfo
+            // 
+            this.lblTargyInfo.AutoSize = true;
+            this.lblTargyInfo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblTargyInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
+            this.lblTargyInfo.Location = new System.Drawing.Point(232, 9);
+            this.lblTargyInfo.Name = "lblTargyInfo";
+            this.lblTargyInfo.TabIndex = 3;
+            this.lblTargyInfo.Text = "–";
+            // 
             // pnlFulRendelesek
             // 
             this.pnlFulRendelesek.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -438,6 +466,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlFulRendelesek.BackColor = System.Drawing.Color.White;
             this.pnlFulRendelesek.Controls.Add(this.dgvRendelesek);
+            this.pnlFulRendelesek.Controls.Add(this.lblRendelesInfo);
             this.pnlFulRendelesek.Location = new System.Drawing.Point(20, 132);
             this.pnlFulRendelesek.Name = "pnlFulRendelesek";
             this.pnlFulRendelesek.Size = new System.Drawing.Size(1045, 477);
@@ -467,16 +496,7 @@
             this.dgvRendelesek.ColumnHeadersHeight = 36;
             this.dgvRendelesek.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvRendelesek.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colROsztaly,
-            this.colRXXS,
-            this.colRXS,
-            this.colRS,
-            this.colRM,
-            this.colRL,
-            this.colRXL,
-            this.colRXXL,
-            this.colRXXXL,
-            this.colRNyakkendo});
+            this.colROsztaly});
             dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle20.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle20.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
@@ -488,13 +508,13 @@
             this.dgvRendelesek.DefaultCellStyle = dataGridViewCellStyle20;
             this.dgvRendelesek.EnableHeadersVisualStyles = false;
             this.dgvRendelesek.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
-            this.dgvRendelesek.Location = new System.Drawing.Point(0, 0);
+            this.dgvRendelesek.Location = new System.Drawing.Point(0, 48);
             this.dgvRendelesek.Name = "dgvRendelesek";
             this.dgvRendelesek.ReadOnly = true;
             this.dgvRendelesek.RowHeadersVisible = false;
             this.dgvRendelesek.RowTemplate.Height = 34;
             this.dgvRendelesek.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRendelesek.Size = new System.Drawing.Size(1042, 474);
+            this.dgvRendelesek.Size = new System.Drawing.Size(1042, 426);
             this.dgvRendelesek.TabIndex = 2;
             this.dgvRendelesek.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvRendelesek_CellFormatting);
             // 
@@ -506,87 +526,6 @@
             this.colROsztaly.HeaderText = "Osztály";
             this.colROsztaly.Name = "colROsztaly";
             this.colROsztaly.ReadOnly = true;
-            // 
-            // colRXXS
-            // 
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRXXS.DefaultCellStyle = dataGridViewCellStyle11;
-            this.colRXXS.FillWeight = 60F;
-            this.colRXXS.HeaderText = "XXS";
-            this.colRXXS.Name = "colRXXS";
-            this.colRXXS.ReadOnly = true;
-            // 
-            // colRXS
-            // 
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRXS.DefaultCellStyle = dataGridViewCellStyle12;
-            this.colRXS.FillWeight = 60F;
-            this.colRXS.HeaderText = "XS";
-            this.colRXS.Name = "colRXS";
-            this.colRXS.ReadOnly = true;
-            // 
-            // colRS
-            // 
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRS.DefaultCellStyle = dataGridViewCellStyle13;
-            this.colRS.FillWeight = 60F;
-            this.colRS.HeaderText = "S";
-            this.colRS.Name = "colRS";
-            this.colRS.ReadOnly = true;
-            // 
-            // colRM
-            // 
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRM.DefaultCellStyle = dataGridViewCellStyle14;
-            this.colRM.FillWeight = 60F;
-            this.colRM.HeaderText = "M";
-            this.colRM.Name = "colRM";
-            this.colRM.ReadOnly = true;
-            // 
-            // colRL
-            // 
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRL.DefaultCellStyle = dataGridViewCellStyle15;
-            this.colRL.FillWeight = 60F;
-            this.colRL.HeaderText = "L";
-            this.colRL.Name = "colRL";
-            this.colRL.ReadOnly = true;
-            // 
-            // colRXL
-            // 
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRXL.DefaultCellStyle = dataGridViewCellStyle16;
-            this.colRXL.FillWeight = 60F;
-            this.colRXL.HeaderText = "XL";
-            this.colRXL.Name = "colRXL";
-            this.colRXL.ReadOnly = true;
-            // 
-            // colRXXL
-            // 
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRXXL.DefaultCellStyle = dataGridViewCellStyle17;
-            this.colRXXL.FillWeight = 60F;
-            this.colRXXL.HeaderText = "XXL";
-            this.colRXXL.Name = "colRXXL";
-            this.colRXXL.ReadOnly = true;
-            // 
-            // colRXXXL
-            // 
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRXXXL.DefaultCellStyle = dataGridViewCellStyle18;
-            this.colRXXXL.FillWeight = 60F;
-            this.colRXXXL.HeaderText = "XXXL";
-            this.colRXXXL.Name = "colRXXXL";
-            this.colRXXXL.ReadOnly = true;
-            // 
-            // colRNyakkendo
-            // 
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colRNyakkendo.DefaultCellStyle = dataGridViewCellStyle19;
-            this.colRNyakkendo.FillWeight = 60F;
-            this.colRNyakkendo.HeaderText = "Nyakkendő";
-            this.colRNyakkendo.Name = "colRNyakkendo";
-            this.colRNyakkendo.ReadOnly = true;
             // 
             // pnlFulDiakok
             // 
@@ -785,7 +724,7 @@
             this.btnFulTargyak.Name = "btnFulTargyak";
             this.btnFulTargyak.Size = new System.Drawing.Size(110, 36);
             this.btnFulTargyak.TabIndex = 2;
-            this.btnFulTargyak.Text = "\tTárgyak útja";
+            this.btnFulTargyak.Text = "Tárgyak útja";
             this.btnFulTargyak.UseVisualStyleBackColor = false;
             this.btnFulTargyak.Click += new System.EventHandler(this.btnFulTargyak_Click);
             // 
@@ -872,25 +811,50 @@
             // cmsDiak
             // 
             this.cmsDiak.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiRendeles,
             this.tsmiKedvezmeny,
-            this.tsmiVisszaadva});
+            this.tsmiVisszaadva,
+            this.tsmiVisszavetel,
+            this.tsmiElveszett});
             this.cmsDiak.Name = "cmsDiak";
-            this.cmsDiak.Size = new System.Drawing.Size(221, 48);
+            this.cmsDiak.Size = new System.Drawing.Size(261, 114);
             // 
             // tsmiKedvezmeny
             // 
             this.tsmiKedvezmeny.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.tsmiKedvezmeny.Name = "tsmiKedvezmeny";
-            this.tsmiKedvezmeny.Size = new System.Drawing.Size(220, 22);
+            this.tsmiKedvezmeny.Size = new System.Drawing.Size(260, 22);
             this.tsmiKedvezmeny.Text = "Kedvezmény, elengedés…";
             this.tsmiKedvezmeny.Click += new System.EventHandler(this.tsmiKedvezmeny_Click);
             // 
             // tsmiVisszaadva
             // 
             this.tsmiVisszaadva.Name = "tsmiVisszaadva";
-            this.tsmiVisszaadva.Size = new System.Drawing.Size(220, 22);
+            this.tsmiVisszaadva.Size = new System.Drawing.Size(260, 22);
             this.tsmiVisszaadva.Text = "Pénz visszaadva";
             this.tsmiVisszaadva.Click += new System.EventHandler(this.tsmiVisszaadva_Click);
+            // 
+            // tsmiRendeles
+            // 
+            this.tsmiRendeles.Name = "tsmiRendeles";
+            this.tsmiRendeles.Size = new System.Drawing.Size(260, 22);
+            this.tsmiRendeles.Text = "Rendelés rögzítése…";
+            this.tsmiRendeles.Click += new System.EventHandler(this.tsmiRendeles_Click);
+            // 
+            // tsmiVisszavetel
+            // 
+            this.tsmiVisszavetel.Name = "tsmiVisszavetel";
+            this.tsmiVisszavetel.Size = new System.Drawing.Size(260, 22);
+            this.tsmiVisszavetel.Text = "Visszavétel, kaució visszaadva…";
+            this.tsmiVisszavetel.Click += new System.EventHandler(this.tsmiVisszavetel_Click);
+            // 
+            // tsmiElveszett
+            // 
+            this.tsmiElveszett.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.tsmiElveszett.Name = "tsmiElveszett";
+            this.tsmiElveszett.Size = new System.Drawing.Size(260, 22);
+            this.tsmiElveszett.Text = "Elveszett, a kaució marad…";
+            this.tsmiElveszett.Click += new System.EventHandler(this.tsmiElveszett_Click);
             // 
             // colDiak
             // 
@@ -970,8 +934,10 @@
             this.pnlReszletek.ResumeLayout(false);
             this.pnlReszletek.PerformLayout();
             this.pnlFulTargyak.ResumeLayout(false);
+            this.pnlFulTargyak.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTargyak)).EndInit();
             this.pnlFulRendelesek.ResumeLayout(false);
+            this.pnlFulRendelesek.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRendelesek)).EndInit();
             this.pnlFulDiakok.ResumeLayout(false);
             this.pnlFulDiakok.PerformLayout();
@@ -1012,15 +978,6 @@
         private System.Windows.Forms.ComboBox cmbDiakAllapot;
         private System.Windows.Forms.DataGridView dgvRendelesek;
         private System.Windows.Forms.DataGridViewTextBoxColumn colROsztaly;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRXXS;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRXS;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRS;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRM;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRL;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRXL;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRXXL;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRXXXL;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRNyakkendo;
         private System.Windows.Forms.DataGridView dgvTargyak;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTOsztaly;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTBeerkezett;
@@ -1047,5 +1004,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colKeszpenz;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUtalas;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAllapot;
+        private System.Windows.Forms.Label lblRendelesInfo;
+        private System.Windows.Forms.Button btnBeerkezett;
+        private System.Windows.Forms.Label lblTargyInfo;
+        private System.Windows.Forms.ToolStripMenuItem tsmiRendeles;
+        private System.Windows.Forms.ToolStripMenuItem tsmiVisszavetel;
+        private System.Windows.Forms.ToolStripMenuItem tsmiElveszett;
     }
 }

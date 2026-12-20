@@ -19,6 +19,8 @@ namespace DesktopApp.DTO
         public int Ofonel { get; set; }
         public string Statusz { get; set; }
         public string Visszaadva { get; set; }
+        public string Rendeles { get; set; }
+        public string TargyAllapot { get; set; }
 
         public int Befizetve => Keszpenz + Utalas;
         public int Fizetendo => Statusz == "waived" || Statusz == "cancelled" ? 0 : Osszeg - Kedvezmeny;

@@ -128,6 +128,10 @@ namespace DesktopApp.Pages
 
         private void Kivalaszt(Panel kartya)
         {
+            if (kartya != null && kartya == kijeloltKartya)
+            {
+                return;
+            }
             if (kijeloltKartya != null)
             {
                 kijeloltKartya.BackColor = Color.White;
@@ -140,7 +144,7 @@ namespace DesktopApp.Pages
             ReszletekFrissitese();
         }
 
-        private void ReszletekFrissitese()
+        private async void ReszletekFrissitese()
         {
             Kerelem k = KijeloltKerelem();
             lblNincsKijelolve.Visible = k == null;
@@ -158,6 +162,10 @@ namespace DesktopApp.Pages
             {
                 info += " · határidő: " + k.Hatarido;
             }
+            if (k.Tetelek != null)
+            {
+                info += " · " + k.Tetelek;
+            }
             info += " · " + (k.Osztalyok ?? "nincs osztály");
 
             lblReszletCim.Text = k.Cim;
@@ -166,7 +174,12 @@ namespace DesktopApp.Pages
             btnFulTargyak.Visible = k.Tipus != "payment";
             FulValt(btnFulDiakok, pnlFulDiakok);
             colRendeles.Visible = k.Tipus != "payment";
-            KotelezettsegekBetoltese(k.Id);
+            await KotelezettsegekBetoltese(k.Id);
+            if (k.Tipus != "payment")
+            {
+                await RendelesekBetoltese(k);
+                await TargyakBetoltese(k);
+            }
         }
 
         private void MenuFrissitese(Kerelem k)
@@ -208,14 +221,12 @@ namespace DesktopApp.Pages
                     oszlop.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
                 }
             }
-            RendelesekBetoltese();
 
             foreach (DataGridViewColumn oszlop in dgvTargyak.Columns)
             {
                 oszlop.SortMode = DataGridViewColumnSortMode.NotSortable;
             }
             colTMuvelet.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            TargyakBetoltese();
 
             FulValt(btnFulDiakok, pnlFulDiakok);
             await KerelmekBetoltese();
@@ -253,7 +264,7 @@ namespace DesktopApp.Pages
             FulValt(btnFulTargyak, pnlFulTargyak);
         }
 
-        private async void KotelezettsegekBetoltese(int kerelemId)
+        private async Task KotelezettsegekBetoltese(int kerelemId)
         {
             betoltes = true;
             kotelezettsegek = new List<Kotelezettseg>();
@@ -323,12 +334,12 @@ namespace DesktopApp.Pages
                 string nev = osztaly == "" ? o.Nev + " (" + o.Osztaly + ")" : o.Nev;
                 string keszpenz = o.Keszpenz > 0 ? Ft(o.Keszpenz) : "–";
                 string utalas = o.Utalas > 0 ? Ft(o.Utalas) : "–";
-                string fizetendoSzoveg = o.Statusz == "cancelled" ? "–" : o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
+                string fizetendoSzoveg = o.Statusz == "cancelled" || o.Osszeg == 0 ? "–" : o.Kedvezmeny > 0 ? Ft(o.Fizetendo) + " (−" + Ft(o.Kedvezmeny) + ")" : Ft(o.Fizetendo);
                 if (o.Indoklas != null)
                 {
                     fizetendoSzoveg += "  ⓘ";
                 }
-                int sor = dgvDiakok.Rows.Add(nev, "", fizetendoSzoveg, keszpenz, utalas, o.StatuszNev);
+                int sor = dgvDiakok.Rows.Add(nev, o.Rendeles ?? "–", fizetendoSzoveg, keszpenz, utalas, DiakAllapotNev(o));
                 dgvDiakok.Rows[sor].Tag = o;
 
                 if (o.Indoklas != null)
@@ -410,6 +421,8 @@ namespace DesktopApp.Pages
                 case "Nyitott": szin = Color.FromArgb(220, 38, 38); break;
                 case "Visszajár": szin = Color.FromArgb(217, 119, 6); break;
                 case "Visszaadva": szin = Color.FromArgb(21, 128, 61); break;
+                case "Visszahozva": szin = Color.FromArgb(21, 128, 61); break;
+                case "Elveszett": szin = Color.FromArgb(220, 38, 38); break;
                 default: szin = Color.FromArgb(156, 163, 175); break;
             }
 
@@ -418,48 +431,109 @@ namespace DesktopApp.Pages
             e.CellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
         }
 
-        private void RendelesekBetoltese()
+        private void OszlopHozzaad(string cim)
         {
-            string[] osztalyok = { "1/9.E", "9.A", "9.B", "9.C", "9.D" };
-            int[,] db =
-            {
-                { 0, 1, 12,  7,  3, 4, 0, 0,  5 },
-                { 1, 2, 18, 25, 14, 3, 0, 0, 14 },
-                { 0, 0,  5, 23, 15, 7, 0, 0, 15 },
-                { 0, 3,  8, 21, 28, 2, 2, 0, 21 },
-                { 2, 4, 30, 12,  4, 0, 0, 0, 18 }
-            };
-            int oszlopDb = 9;
+            DataGridViewTextBoxColumn oszlop = new DataGridViewTextBoxColumn();
+            oszlop.HeaderText = cim;
+            oszlop.SortMode = DataGridViewColumnSortMode.NotSortable;
+            oszlop.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            oszlop.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dgvRendelesek.Columns.Add(oszlop);
+        }
 
+        private async Task RendelesekBetoltese(Kerelem k)
+        {
             dgvRendelesek.Rows.Clear();
-            int[] osszes = new int[oszlopDb];
+            lblRendelesInfo.Text = "Betöltés…";
 
-            for (int i = 0; i < osztalyok.Length; i++)
+            List<KerelemTetel> tetelek;
+            List<RendelesOsszesito> sorok;
+            try
             {
-                object[] sor = new object[oszlopDb + 1];
-                sor[0] = osztalyok[i];
-                for (int j = 0; j < oszlopDb; j++)
+                tetelek = await ApiKliens.KerelemTetelei(k.Id);
+                sorok = await ApiKliens.RendelesOsszesitoLekerese(k.Id);
+            }
+            catch (Exception ex)
+            {
+                lblRendelesInfo.Text = ex.Message;
+                return;
+            }
+
+            if (IsDisposed || KijeloltKerelem() == null || KijeloltKerelem().Id != k.Id)
+            {
+                return;
+            }
+
+            while (dgvRendelesek.Columns.Count > 1)
+            {
+                dgvRendelesek.Columns.RemoveAt(1);
+            }
+
+            List<string> kulcsok = new List<string>();
+            foreach (KerelemTetel t in tetelek)
+            {
+                if (t.Valtozatok.Count == 0)
                 {
-                    sor[j + 1] = db[i, j];
-                    osszes[j] += db[i, j];
+                    OszlopHozzaad(t.Nev);
+                    kulcsok.Add(t.TermekId + "-0");
+                }
+                foreach (Valtozat v in t.Valtozatok)
+                {
+                    OszlopHozzaad(t.Nev + " " + v.Nev);
+                    kulcsok.Add(t.TermekId + "-" + v.Id);
+                }
+            }
+
+            List<string> osztalyok = new List<string>();
+            foreach (RendelesOsszesito s in sorok)
+            {
+                if (!osztalyok.Contains(s.Osztaly))
+                {
+                    osztalyok.Add(s.Osztaly);
+                }
+            }
+
+            int[] osszes = new int[kulcsok.Count];
+            int mindosszesen = 0;
+            foreach (string osztaly in osztalyok)
+            {
+                object[] sor = new object[kulcsok.Count + 1];
+                sor[0] = osztaly;
+                for (int j = 0; j < kulcsok.Count; j++)
+                {
+                    int db = 0;
+                    foreach (RendelesOsszesito s in sorok)
+                    {
+                        if (s.Osztaly == osztaly && s.Kulcs == kulcsok[j])
+                        {
+                            db += s.Db;
+                        }
+                    }
+                    sor[j + 1] = db;
+                    osszes[j] += db;
+                    mindosszesen += db;
                 }
                 dgvRendelesek.Rows.Add(sor);
             }
 
-            object[] osszSor = new object[oszlopDb + 1];
-            osszSor[0] = "Összesen";
-            for (int j = 0; j < oszlopDb; j++)
+            if (osztalyok.Count > 0)
             {
-                osszSor[j + 1] = osszes[j];
+                object[] osszSor = new object[kulcsok.Count + 1];
+                osszSor[0] = "Összesen";
+                for (int j = 0; j < kulcsok.Count; j++)
+                {
+                    osszSor[j + 1] = osszes[j];
+                }
+                int index = dgvRendelesek.Rows.Add(osszSor);
+
+                DataGridViewRow r = dgvRendelesek.Rows[index];
+                r.DefaultCellStyle.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                r.DefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
+                r.DefaultCellStyle.SelectionBackColor = Color.FromArgb(249, 250, 251);
             }
-            int index = dgvRendelesek.Rows.Add(osszSor);
-
-            DataGridViewRow r = dgvRendelesek.Rows[index];
-            r.DefaultCellStyle.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
-            r.DefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
-            r.DefaultCellStyle.SelectionBackColor = Color.FromArgb(249, 250, 251);
-
             dgvRendelesek.ClearSelection();
+
+            lblRendelesInfo.Text = osztalyok.Count == 0 ? "Még senki nem rendelt." : "Összesen " + mindosszesen + " darab rendelés " + osztalyok.Count + " osztályból.";
         }
 
         private void dgvRendelesek_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -472,39 +546,114 @@ namespace DesktopApp.Pages
             }
         }
 
-        private void TargyakBetoltese()
+        private async Task TargyakBetoltese(Kerelem k)
         {
             dgvTargyak.Rows.Clear();
-            dgvTargyak.Rows.Add("9.A", "59 / 59", "igen, megerősítve", "31 / 31", "29 / 31", "Részletek");
-            dgvTargyak.Rows.Add("9.B", "50 / 52", "hiány: 2 L póló", "20 / 30", "18 / 30", "Részletek");
-            dgvTargyak.Rows.Add("9.C", "61 / 61", "nem", "–", "–", "Átadás ofőnek");
+            lblTargyInfo.Text = "Betöltés…";
+            btnBeerkezett.Enabled = false;
+
+            List<TargyHaladas> lista;
+            try
+            {
+                lista = await ApiKliens.TargyHaladasLekerese(k.Id);
+            }
+            catch (Exception ex)
+            {
+                lblTargyInfo.Text = ex.Message;
+                return;
+            }
+
+            if (IsDisposed || KijeloltKerelem() == null || KijeloltKerelem().Id != k.Id)
+            {
+                return;
+            }
+
+            int rendelve = 0;
+            int beerkezett = 0;
+            foreach (TargyHaladas t in lista)
+            {
+                string muvelet = t.Atadhato > 0 ? "Átadás ofőnek" : "";
+                int sor = dgvTargyak.Rows.Add(t.Osztaly, t.Beerkezett + " / " + t.Rendelve, t.Atadva + " / " + t.Rendelve,
+                    t.Kiosztva + " / " + t.Rendelve, t.Alairva + " / " + t.Rendelve, muvelet);
+                dgvTargyak.Rows[sor].Tag = t;
+                rendelve += t.Rendelve;
+                beerkezett += t.Beerkezett;
+            }
             dgvTargyak.ClearSelection();
+
+            btnBeerkezett.Enabled = (k.Allapot == "open" || k.Allapot == "closed") && beerkezett < rendelve;
+            lblTargyInfo.Text = rendelve == 0 ? "Még nincs rendelt tárgy." : "Beérkezett: " + beerkezett + " / " + rendelve + " darab. A kiosztást és az aláírást az osztályfőnök és a diák rögzíti.";
         }
 
         private void dgvTargyak_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (e.ColumnIndex != colTAtadva.Index || e.Value == null) { return; }
-
-            string szoveg = e.Value.ToString();
-            if (szoveg.StartsWith("hiány"))
+            if (e.Value == null || e.ColumnIndex == colTOsztaly.Index || e.ColumnIndex == colTMuvelet.Index)
             {
-                e.CellStyle.ForeColor = Color.FromArgb(217, 119, 6);
-                e.CellStyle.SelectionForeColor = Color.FromArgb(217, 119, 6);
+                return;
             }
-            else if (szoveg == "nem")
+
+            string[] reszek = e.Value.ToString().Split('/');
+            if (reszek.Length != 2)
+            {
+                return;
+            }
+
+            string kesz = reszek[0].Trim();
+            string osszes = reszek[1].Trim();
+            if (kesz == osszes && kesz != "0")
+            {
+                e.CellStyle.ForeColor = Color.FromArgb(21, 128, 61);
+                e.CellStyle.SelectionForeColor = Color.FromArgb(21, 128, 61);
+            }
+            else if (kesz == "0")
             {
                 e.CellStyle.ForeColor = Color.FromArgb(156, 163, 175);
                 e.CellStyle.SelectionForeColor = Color.FromArgb(156, 163, 175);
             }
         }
 
-        private void dgvTargyak_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private async void dgvTargyak_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colTMuvelet.Index) { return; }
+            if (e.RowIndex < 0 || e.ColumnIndex != colTMuvelet.Index)
+            {
+                return;
+            }
 
-            string osztaly = dgvTargyak.Rows[e.RowIndex].Cells[colTOsztaly.Index].Value.ToString();
-            string muvelet = dgvTargyak.Rows[e.RowIndex].Cells[colTMuvelet.Index].Value.ToString();
-            MessageBox.Show(osztaly + ": " + muvelet);
+            Kerelem k = KijeloltKerelem();
+            TargyHaladas t = (TargyHaladas)dgvTargyak.Rows[e.RowIndex].Tag;
+            if (k == null || t.Atadhato == 0)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "A(z) " + t.Osztaly + " osztály beérkezett tárgyai (" + t.Atadhato + " db) átkerülnek az osztályfőnökhöz, aki kiosztja őket.\n\nÁtadod?",
+                "Átadás ofőnek", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.AtadasOfonek(k.Id, t.OsztalyId), "Nem sikerült az átadás");
+        }
+
+        private async void btnBeerkezett_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "Minden eddig rendelt, még be nem érkezett tárgy beérkezettként lesz rögzítve. Ezután ezeknek a diákoknak a rendelése már nem módosítható.\n\nRögzíted?",
+                "Tárgyak beérkezése", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.TargyakBeerkeztek(k.Id), "Nem sikerült rögzíteni");
         }
 
         private void dgvTargyak_SelectionChanged(object sender, EventArgs e)
@@ -622,10 +771,14 @@ namespace DesktopApp.Pages
                 return;
             }
 
-            DialogResult valasz = MessageBox.Show(
-                "Megnyitás után a(z) „" + k.Cim + "” kérelem a kiválasztott osztályok (" + k.Osztalyok + ") minden aktív diákjánál "
-                + k.Osszeg.ToString("N0", magyar) + " Ft-os kötelezettséget hoz létre, és megjelenik a diákoknak és az ofőknek.\n\n"
-                + "Az összeget és az osztályokat utána már nem lehet módosítani.\n\nMegnyitod?",
+            string szoveg = k.Tipus == "payment"
+                ? "Megnyitás után a(z) „" + k.Cim + "” kérelem a kiválasztott osztályok (" + k.Osztalyok + ") minden aktív diákjánál "
+                    + k.Osszeg.ToString("N0", magyar) + " Ft-os kötelezettséget hoz létre, és megjelenik a diákoknak és az ofőknek.\n\n"
+                    + "Az összeget és az osztályokat utána már nem lehet módosítani.\n\nMegnyitod?"
+                : "Megnyitás után a(z) „" + k.Cim + "” kérelem a kiválasztott osztályok (" + k.Osztalyok + ") minden aktív diákjánál megjelenik, "
+                    + "és rendelhetnek belőle. A fizetendő összeg a rendelésükből számolódik.\n\n"
+                    + "A tárgyakat és az osztályokat utána már nem lehet módosítani.\n\nMegnyitod?";
+            DialogResult valasz = MessageBox.Show(szoveg,
                 "Kérelem megnyitása", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (valasz != DialogResult.Yes)
             {
@@ -690,8 +843,10 @@ namespace DesktopApp.Pages
                 return;
             }
 
-            DialogResult valasz = MessageBox.Show(
-                "A(z) „" + k.Cim + "” kérelem lezárása után új befizetés nem érkezhet rá. A meglévő tartozások megmaradnak.\n\nLezárod?",
+            string szoveg = k.Tipus == "payment"
+                ? "A(z) „" + k.Cim + "” kérelem lezárása után új befizetés nem érkezhet rá. A meglévő tartozások megmaradnak.\n\nLezárod?"
+                : "A(z) „" + k.Cim + "” kérelem lezárása után új rendelést nem lehet leadni. A meglévő rendelések és tartozások megmaradnak, a tárgyak útja folytatható.\n\nLezárod?";
+            DialogResult valasz = MessageBox.Show(szoveg,
                 "Kérelem lezárása", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (valasz != DialogResult.Yes)
             {
@@ -752,7 +907,7 @@ namespace DesktopApp.Pages
         private bool KedvezmenyAdhato(Kotelezettseg o)
         {
             Kerelem k = KijeloltKerelem();
-            return k != null && (k.Allapot == "open" || k.Allapot == "closed") && o.Statusz != "cancelled";
+            return k != null && (k.Allapot == "open" || k.Allapot == "closed") && o.Statusz != "cancelled" && o.Osszeg > 0;
         }
 
         private void dgvDiakok_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
@@ -765,12 +920,17 @@ namespace DesktopApp.Pages
             dgvDiakok.ClearSelection();
             dgvDiakok.Rows[e.RowIndex].Selected = true;
             Kotelezettseg o = KijeloltKotelezettseg();
+            bool rendeles = RendelesRogzitheto(o);
             bool kedvezmeny = KedvezmenyAdhato(o);
             bool visszaadva = o.Visszajar > 0;
+            bool visszavetel = Visszaveheto(o);
 
+            tsmiRendeles.Visible = rendeles;
             tsmiKedvezmeny.Visible = kedvezmeny;
             tsmiVisszaadva.Visible = visszaadva;
-            if (kedvezmeny || visszaadva)
+            tsmiVisszavetel.Visible = visszavetel;
+            tsmiElveszett.Visible = visszavetel;
+            if (rendeles || kedvezmeny || visszaadva || visszavetel)
             {
                 cmsDiak.Show(Cursor.Position);
             }
@@ -778,7 +938,16 @@ namespace DesktopApp.Pages
 
         private void dgvDiakok_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            if (RendelesRogzitheto(KijeloltKotelezettseg()))
+            {
+                RendelesMegnyitasa();
+            }
+            else
             {
                 KedvezmenyMegnyitasa();
             }
@@ -823,6 +992,103 @@ namespace DesktopApp.Pages
             }
 
             await AllapotValtas(ApiKliens.VisszafizetesRogzitese(o.Id), "Nem sikerült rögzíteni");
+        }
+
+        private string DiakAllapotNev(Kotelezettseg o)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k != null && k.Tipus != "payment" && o.Rendeles == null && o.Statusz == "open")
+            {
+                return k.Tipus == "deposit" ? "Nem igényelt" : "Nem rendelt";
+            }
+            if (o.TargyAllapot != null && o.TargyAllapot.Contains("lost"))
+            {
+                return "Elveszett";
+            }
+            if (o.TargyAllapot != null && o.TargyAllapot.Contains("returned"))
+            {
+                return "Visszahozva";
+            }
+            return o.StatuszNev;
+        }
+
+        private bool RendelesRogzitheto(Kotelezettseg o)
+        {
+            Kerelem k = KijeloltKerelem();
+            bool haladt = o.TargyAllapot != null && o.TargyAllapot != "ordered";
+            return k != null && k.Tipus != "payment" && k.Allapot == "open" && o.Statusz != "waived" && o.Statusz != "cancelled" && !haladt;
+        }
+
+        private bool Visszaveheto(Kotelezettseg o)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null || k.Tipus != "deposit" || o.TargyAllapot == null)
+            {
+                return false;
+            }
+            return o.TargyAllapot.Contains("handed_out") || o.TargyAllapot.Contains("signed");
+        }
+
+        private void btnKatalogus_Click(object sender, EventArgs e)
+        {
+            using (KatalogusForm form = new KatalogusForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+        private void tsmiRendeles_Click(object sender, EventArgs e)
+        {
+            RendelesMegnyitasa();
+        }
+
+        private async void RendelesMegnyitasa()
+        {
+            Kerelem k = KijeloltKerelem();
+            Kotelezettseg o = KijeloltKotelezettseg();
+            if (k == null || o == null || !RendelesRogzitheto(o))
+            {
+                return;
+            }
+
+            using (RendelesForm form = new RendelesForm(k, o))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await KerelmekBetoltese();
+                }
+            }
+        }
+
+        private async void Visszavetel(bool elveszett)
+        {
+            Kotelezettseg o = KijeloltKotelezettseg();
+            if (o == null)
+            {
+                return;
+            }
+
+            string kerdes = elveszett
+                ? o.Nev + " elvesztette a tárgyat? A kaució (" + Ft(o.Befizetve) + ") az iskolánál marad."
+                : o.Nev + " visszahozta a tárgyat, és visszakapta a kauciót (" + Ft(o.Befizetve) + ")?";
+            DialogResult valasz = MessageBox.Show(kerdes, elveszett ? "Elveszett tárgy" : "Visszavétel",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.Visszavetel(o.Id, elveszett), "Nem sikerült rögzíteni");
+        }
+
+        private void tsmiVisszavetel_Click(object sender, EventArgs e)
+        {
+            Visszavetel(false);
+        }
+
+        private void tsmiElveszett_Click(object sender, EventArgs e)
+        {
+            Visszavetel(true);
         }
     }
 }
