@@ -197,21 +197,21 @@ CREATE TABLE IF NOT EXISTS request_classes (
 
 -- Kötelezettségek: diákonként, hogy mennyit kell fizetnie egy kérelemre.
 -- A kérelem megnyitásakor jönnek létre a célcsoport aktív diákjainak.
-CREATE TABLE IF NOT EXISTS obligations (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  request_id INT UNSIGNED NOT NULL,
-  student_id INT UNSIGNED NOT NULL,
-  due_amount INT UNSIGNED NOT NULL, -- fizetendő összeg
-  discount INT UNSIGNED NOT NULL DEFAULT 0, -- kedvezmény
-  discount_reason VARCHAR(255) NULL,
-  paid_amount INT UNSIGNED NOT NULL DEFAULT 0, -- befizetve
-  with_teacher INT UNSIGNED NOT NULL DEFAULT 0, -- az ofő beszedte, még nem adta le
-  status ENUM('open','with_teacher','partial','paid','waived','cancelled') NOT NULL DEFAULT 'open',
-  due_date DATE NULL,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-  UNIQUE (request_id, student_id), -- egy diák egy kérelemhez csak egyszer
-  INDEX (student_id, status), -- a diák hátralékának gyors számolásához
-  FOREIGN KEY (request_id) REFERENCES requests(id),
-  FOREIGN KEY (student_id) REFERENCES students(id)
+CREATE TABLE NOT EXISTS obligations (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    request_id INT UNSIGNED NOT NULL,
+    student_id INT UNSIGNED NOT NULL,
+    due_amount INT UNSIGNED NOT NULL,
+    discount INT UNSIGNED NOT NULL DEFAULT 0,
+    discount_reason VARCHAR(255) NULL,
+    paid_amount INT UNSIGNED NOT NULL DEFAULT 0,
+    with_teacher INT UNSIGNED NOT NULL DEFAULT 0,
+    status ENUM('open','with_teacher','partial','paid','waived','cancelled') NOT NULL DEFAULT 'open',
+    due_date DATE NULL,
+    refunded_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (request_id, student_id),
+    INDEX (student_id, status),
+    FOREIGN KEY (request_id) REFERENCES requests(id),
+    FOREIGN KEY (student_id) REFERENCES students(id)
 );
