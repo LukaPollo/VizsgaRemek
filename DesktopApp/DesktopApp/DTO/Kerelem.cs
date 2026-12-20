@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,6 +26,7 @@ namespace DesktopApp.DTO
         public int Szazalek => Fizetendo > 0 ? Befizetve * 100 / Fizetendo : 0;
         public string TipusNev => Tipus == "payment" ? "Fizetési" : Tipus == "order" ? "Rendelési" : "Kauciós";
         public string AllapotNev => Allapot == "draft" ? "Piszkozat" : Allapot == "open" ? "Nyitott" : Allapot == "closed" ? "Lezárt" : "Visszavont";
+        public bool Lejart => Hatarido != null && (Allapot == "open" || Allapot == "closed") && DateTime.ParseExact(Hatarido, "yyyy. MM. dd.", CultureInfo.InvariantCulture) < DateTime.Today;
     }
 
 }

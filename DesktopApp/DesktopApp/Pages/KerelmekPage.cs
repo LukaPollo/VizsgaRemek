@@ -22,7 +22,7 @@ namespace DesktopApp.Pages
         private CultureInfo magyar = new CultureInfo("hu-HU");
         private Button aktivFul;
         private List<Kotelezettseg> kotelezettsegek = new List<Kotelezettseg>();
-        private string[] diakAllapotok = { "", "open", "with_teacher", "partial", "paid", "waived" };
+        private string[] diakAllapotok = { "", "open", "with_teacher", "partial", "paid", "waived", "late" };
         private bool betoltes;
 
         public KerelmekPage()
@@ -55,7 +55,7 @@ namespace DesktopApp.Pages
             Label lblInfo = new Label();
             lblInfo.Text = KartyaInfo(k);
             lblInfo.Font = new Font("Segoe UI", 8.5f);
-            lblInfo.ForeColor = Color.FromArgb(107, 114, 128);
+            lblInfo.ForeColor = k.Lejart ? Color.FromArgb(220, 38, 38) : Color.FromArgb(107, 114, 128);
             lblInfo.BackColor = Color.Transparent;
             lblInfo.AutoSize = false;
             lblInfo.AutoEllipsis = true;
@@ -160,7 +160,7 @@ namespace DesktopApp.Pages
             }
             if (k.Hatarido != null)
             {
-                info += " · határidő: " + k.Hatarido;
+                info += " · határidő: " + k.Hatarido + (k.Lejart ? " (lejárt)" : "");
             }
             if (k.Tetelek != null)
             {
@@ -318,6 +318,7 @@ namespace DesktopApp.Pages
             int befizetve = 0;
             int visszajarDb = 0;
             int visszajar = 0;
+            int kesesben = 0;
 
             dgvDiakok.Rows.Clear();
             foreach (Kotelezettseg o in kotelezettsegek)
@@ -326,7 +327,7 @@ namespace DesktopApp.Pages
                 {
                     continue;
                 }
-                if (allapot != "" && o.Statusz != allapot)
+                if (allapot == "late" ? DiakAllapotNev(o) != "Késésben" : allapot != "" && o.Statusz != allapot)
                 {
                     continue;
                 }
@@ -360,6 +361,10 @@ namespace DesktopApp.Pages
                     visszajarDb++;
                     visszajar += o.Visszajar;
                 }
+                if (DiakAllapotNev(o) == "Késésben")
+                {
+                    kesesben++;
+                }
             }
             dgvDiakok.ClearSelection();
 
@@ -390,6 +395,10 @@ namespace DesktopApp.Pages
             else
             {
                 lblDiakDarab.Text = dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
+                if (kesesben > 0)
+                {
+                    lblDiakDarab.Text += " · késésben: " + kesesben + " diák";
+                }
             }
         }
 
@@ -423,6 +432,7 @@ namespace DesktopApp.Pages
                 case "Visszaadva": szin = Color.FromArgb(21, 128, 61); break;
                 case "Visszahozva": szin = Color.FromArgb(21, 128, 61); break;
                 case "Elveszett": szin = Color.FromArgb(220, 38, 38); break;
+                case "Késésben": szin = Color.FromArgb(185, 28, 28); break;
                 default: szin = Color.FromArgb(156, 163, 175); break;
             }
 
@@ -1008,6 +1018,10 @@ namespace DesktopApp.Pages
             if (o.TargyAllapot != null && o.TargyAllapot.Contains("returned"))
             {
                 return "Visszahozva";
+            }
+            if (k != null && k.Lejart && (o.Statusz == "open" || o.Statusz == "partial"))
+            {
+                return "Késésben";
             }
             return o.StatuszNev;
         }
