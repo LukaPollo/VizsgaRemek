@@ -66,6 +66,7 @@
     <Compile Include="DTO\Felhasznalo.cs" />
     <Compile Include="DTO\Intezmeny.cs" />
     <Compile Include="DTO\Kerelem.cs" />
+    <Compile Include="DTO\Kotelezettseg.cs" />
     <Compile Include="DTO\MeghivoSor.cs" />
     <Compile Include="DTO\Osztaly.cs" />
     <Compile Include="DTO\OsztalyLeptetes.cs" />

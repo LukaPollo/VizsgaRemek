@@ -317,14 +317,22 @@ namespace DesktopApp.Pages
             dgvDiakok.ClearSelection();
 
             Kerelem k = KijeloltKerelem();
-            if (k != null && k.Allapot == "draft")
+            bool piszkozat = k != null && k.Allapot == "draft";
+
+            cmbOsztaly.Enabled = !piszkozat;
+            cmbDiakAllapot.Enabled = !piszkozat;
+
+            if (piszkozat)
             {
-                lblDiakDarab.Text = "Piszkozat: a diákok a megnyitás után jelennek meg.";
+                lblDiakUres.Text = "Ez a kérelem még piszkozat.\nA diákok a megnyitás után jelennek meg.";
             }
             else
             {
-                lblDiakDarab.Text = dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
+                lblDiakUres.Text = "Nincs a szűrésnek megfelelő diák.";
             }
+            lblDiakUres.Visible = dgvDiakok.Rows.Count == 0 && lblDiakDarab.Text != "Betöltés…";
+
+            lblDiakDarab.Text = piszkozat ? "" : dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
         }
 
         private string Ft(int osszeg)
