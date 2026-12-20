@@ -137,8 +137,6 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
         console.log('SQL SIKERES, SOROK:', sorok.length);
         res.status(200).type('application/json').send(sorok);
         console.log('JSON VÁLASZ ELKÜLDVE.');
-        console.log('JSON HOSSZA:', json.length);
-        console.log('JSON ELSŐ 500 KARAKTER:', json.substring(0, 500));
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
