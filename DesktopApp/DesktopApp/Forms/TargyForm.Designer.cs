@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TargyForm));
-            System.Windows.Forms.DataGridViewCellStyle dgvValtozatokFejlec = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dgvValtozatokCella = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle colVNevStilus = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle colVArStilus = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.lblNevCimke = new System.Windows.Forms.Label();
             this.txtNev = new System.Windows.Forms.TextBox();
@@ -46,14 +46,14 @@
             this.lblValtozatokCimke = new System.Windows.Forms.Label();
             this.btnMeretsor = new System.Windows.Forms.Button();
             this.dgvValtozatok = new System.Windows.Forms.DataGridView();
+            this.colVNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVAr = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnFel = new System.Windows.Forms.Button();
             this.btnLe = new System.Windows.Forms.Button();
             this.btnSorTorles = new System.Windows.Forms.Button();
             this.lblHiba = new System.Windows.Forms.Label();
             this.btnMegse = new System.Windows.Forms.Button();
             this.btnMentes = new System.Windows.Forms.Button();
-            this.colVNev = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colVAr = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvValtozatok)).BeginInit();
             this.SuspendLayout();
             // 
@@ -64,6 +64,7 @@
             this.lblCim.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
             this.lblCim.Location = new System.Drawing.Point(24, 20);
             this.lblCim.Name = "lblCim";
+            this.lblCim.Size = new System.Drawing.Size(83, 25);
             this.lblCim.TabIndex = 0;
             this.lblCim.Text = "Új tárgy";
             // 
@@ -73,6 +74,7 @@
             this.lblNevCimke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
             this.lblNevCimke.Location = new System.Drawing.Point(24, 70);
             this.lblNevCimke.Name = "lblNevCimke";
+            this.lblNevCimke.Size = new System.Drawing.Size(64, 15);
             this.lblNevCimke.TabIndex = 1;
             this.lblNevCimke.Text = "Tárgy neve";
             // 
@@ -84,7 +86,7 @@
             this.txtNev.Location = new System.Drawing.Point(24, 90);
             this.txtNev.MaxLength = 120;
             this.txtNev.Name = "txtNev";
-            this.txtNev.Size = new System.Drawing.Size(412, 36);
+            this.txtNev.Size = new System.Drawing.Size(412, 23);
             this.txtNev.TabIndex = 2;
             // 
             // lblKategoriaCimke
@@ -93,6 +95,7 @@
             this.lblKategoriaCimke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
             this.lblKategoriaCimke.Location = new System.Drawing.Point(24, 138);
             this.lblKategoriaCimke.Name = "lblKategoriaCimke";
+            this.lblKategoriaCimke.Size = new System.Drawing.Size(139, 15);
             this.lblKategoriaCimke.TabIndex = 3;
             this.lblKategoriaCimke.Text = "Kategória (nem kötelező)";
             // 
@@ -104,7 +107,7 @@
             this.txtKategoria.Location = new System.Drawing.Point(24, 158);
             this.txtKategoria.MaxLength = 60;
             this.txtKategoria.Name = "txtKategoria";
-            this.txtKategoria.Size = new System.Drawing.Size(200, 36);
+            this.txtKategoria.Size = new System.Drawing.Size(200, 23);
             this.txtKategoria.TabIndex = 4;
             // 
             // lblAlaparCimke
@@ -113,6 +116,7 @@
             this.lblAlaparCimke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
             this.lblAlaparCimke.Location = new System.Drawing.Point(236, 138);
             this.lblAlaparCimke.Name = "lblAlaparCimke";
+            this.lblAlaparCimke.Size = new System.Drawing.Size(62, 15);
             this.lblAlaparCimke.TabIndex = 5;
             this.lblAlaparCimke.Text = "Alapár (Ft)";
             // 
@@ -124,7 +128,7 @@
             this.txtAlapar.Location = new System.Drawing.Point(236, 158);
             this.txtAlapar.MaxLength = 7;
             this.txtAlapar.Name = "txtAlapar";
-            this.txtAlapar.Size = new System.Drawing.Size(200, 36);
+            this.txtAlapar.Size = new System.Drawing.Size(200, 23);
             this.txtAlapar.TabIndex = 6;
             this.txtAlapar.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Szamjegy_KeyPress);
             // 
@@ -134,6 +138,7 @@
             this.chkVisszaadando.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
             this.chkVisszaadando.Location = new System.Drawing.Point(24, 208);
             this.chkVisszaadando.Name = "chkVisszaadando";
+            this.chkVisszaadando.Size = new System.Drawing.Size(279, 19);
             this.chkVisszaadando.TabIndex = 7;
             this.chkVisszaadando.Text = "Vissza kell adni (kauciós tárgy, pl. szekrénykulcs)";
             this.chkVisszaadando.UseVisualStyleBackColor = true;
@@ -145,6 +150,7 @@
             this.lblKaucioCimke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
             this.lblKaucioCimke.Location = new System.Drawing.Point(24, 236);
             this.lblKaucioCimke.Name = "lblKaucioCimke";
+            this.lblKaucioCimke.Size = new System.Drawing.Size(64, 15);
             this.lblKaucioCimke.TabIndex = 8;
             this.lblKaucioCimke.Text = "Kaució (Ft)";
             // 
@@ -156,7 +162,7 @@
             this.txtKaucio.Location = new System.Drawing.Point(24, 256);
             this.txtKaucio.MaxLength = 7;
             this.txtKaucio.Name = "txtKaucio";
-            this.txtKaucio.Size = new System.Drawing.Size(200, 36);
+            this.txtKaucio.Size = new System.Drawing.Size(200, 23);
             this.txtKaucio.TabIndex = 9;
             this.txtKaucio.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Szamjegy_KeyPress);
             // 
@@ -166,6 +172,7 @@
             this.lblValtozatokCimke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(114)))), ((int)(((byte)(128)))));
             this.lblValtozatokCimke.Location = new System.Drawing.Point(24, 306);
             this.lblValtozatokCimke.Name = "lblValtozatokCimke";
+            this.lblValtozatokCimke.Size = new System.Drawing.Size(263, 15);
             this.lblValtozatokCimke.TabIndex = 10;
             this.lblValtozatokCimke.Text = "Változatok (pl. méretek). Ha nincs, hagyd üresen.";
             // 
@@ -174,7 +181,6 @@
             this.btnMeretsor.BackColor = System.Drawing.Color.White;
             this.btnMeretsor.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMeretsor.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMeretsor.FlatAppearance.BorderSize = 1;
             this.btnMeretsor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMeretsor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMeretsor.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -183,13 +189,12 @@
             this.btnMeretsor.Name = "btnMeretsor";
             this.btnMeretsor.Size = new System.Drawing.Size(120, 28);
             this.btnMeretsor.TabIndex = 11;
-            this.btnMeretsor.Text = "S–XXL méretsor";
+            this.btnMeretsor.Text = "XXS–6XL méretsor";
             this.btnMeretsor.UseVisualStyleBackColor = false;
             this.btnMeretsor.Click += new System.EventHandler(this.btnMeretsor_Click);
             // 
             // dgvValtozatok
             // 
-            this.dgvValtozatok.AllowUserToAddRows = true;
             this.dgvValtozatok.AllowUserToDeleteRows = false;
             this.dgvValtozatok.AllowUserToResizeRows = false;
             this.dgvValtozatok.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -197,46 +202,63 @@
             this.dgvValtozatok.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvValtozatok.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvValtozatok.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dgvValtozatokFejlec.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dgvValtozatokFejlec.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dgvValtozatokFejlec.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dgvValtozatokFejlec.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            dgvValtozatokFejlec.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dgvValtozatokFejlec.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            dgvValtozatokFejlec.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dgvValtozatokFejlec.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvValtozatok.ColumnHeadersDefaultCellStyle = dgvValtozatokFejlec;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
+            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvValtozatok.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvValtozatok.ColumnHeadersHeight = 34;
             this.dgvValtozatok.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvValtozatok.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colVNev,
             this.colVAr});
-            dgvValtozatokCella.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dgvValtozatokCella.BackColor = System.Drawing.SystemColors.Window;
-            dgvValtozatokCella.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dgvValtozatokCella.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            dgvValtozatokCella.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            dgvValtozatokCella.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
-            dgvValtozatokCella.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            dgvValtozatokCella.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvValtozatok.DefaultCellStyle = dgvValtozatokCella;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(242)))), ((int)(((byte)(251)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvValtozatok.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvValtozatok.EnableHeadersVisualStyles = false;
             this.dgvValtozatok.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.dgvValtozatok.Location = new System.Drawing.Point(24, 336);
             this.dgvValtozatok.MultiSelect = false;
             this.dgvValtozatok.Name = "dgvValtozatok";
-            this.dgvValtozatok.ReadOnly = false;
             this.dgvValtozatok.RowHeadersVisible = false;
             this.dgvValtozatok.RowTemplate.Height = 30;
             this.dgvValtozatok.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.dgvValtozatok.Size = new System.Drawing.Size(412, 170);
+            this.dgvValtozatok.TabIndex = 19;
+            // 
+            // colVNev
+            // 
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colVNev.DefaultCellStyle = dataGridViewCellStyle2;
+            this.colVNev.FillWeight = 60F;
+            this.colVNev.HeaderText = "Név";
+            this.colVNev.Name = "colVNev";
+            this.colVNev.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colVAr
+            // 
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colVAr.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colVAr.FillWeight = 40F;
+            this.colVAr.HeaderText = "Árkülönbözet (Ft)";
+            this.colVAr.Name = "colVAr";
+            this.colVAr.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // btnFel
             // 
             this.btnFel.BackColor = System.Drawing.Color.White;
             this.btnFel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnFel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnFel.FlatAppearance.BorderSize = 1;
             this.btnFel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnFel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFel.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -254,7 +276,6 @@
             this.btnLe.BackColor = System.Drawing.Color.White;
             this.btnLe.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLe.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnLe.FlatAppearance.BorderSize = 1;
             this.btnLe.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnLe.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLe.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -272,7 +293,6 @@
             this.btnSorTorles.BackColor = System.Drawing.Color.White;
             this.btnSorTorles.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSorTorles.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnSorTorles.FlatAppearance.BorderSize = 1;
             this.btnSorTorles.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnSorTorles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSorTorles.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -292,7 +312,6 @@
             this.lblHiba.Name = "lblHiba";
             this.lblHiba.Size = new System.Drawing.Size(412, 36);
             this.lblHiba.TabIndex = 16;
-            this.lblHiba.Text = "";
             this.lblHiba.Visible = false;
             // 
             // btnMegse
@@ -301,7 +320,6 @@
             this.btnMegse.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnMegse.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnMegse.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnMegse.FlatAppearance.BorderSize = 1;
             this.btnMegse.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
             this.btnMegse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMegse.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -328,27 +346,6 @@
             this.btnMentes.Text = "Mentés";
             this.btnMentes.UseVisualStyleBackColor = false;
             this.btnMentes.Click += new System.EventHandler(this.btnMentes_Click);
-            // 
-            // colVNev
-            // 
-            colVNevStilus.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colVNev.DefaultCellStyle = colVNevStilus;
-            this.colVNev.FillWeight = 60F;
-            this.colVNev.HeaderText = "Név";
-            this.colVNev.Name = "colVNev";
-            this.colVNev.ReadOnly = false;
-            this.colVNev.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colVAr
-            // 
-            colVArStilus.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colVAr.DefaultCellStyle = colVArStilus;
-            this.colVAr.FillWeight = 40F;
-            this.colVAr.HeaderText = "Árkülönbözet (Ft)";
-            this.colVAr.Name = "colVAr";
-            this.colVAr.ReadOnly = false;
-            this.colVAr.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.colVAr.HeaderCell.Style.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
             // 
             // TargyForm
             // 

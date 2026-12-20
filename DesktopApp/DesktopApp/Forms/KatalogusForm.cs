@@ -18,6 +18,7 @@ namespace DesktopApp.Forms
         {
             InitializeComponent();
             Segedek.Mezo(txtKereses, 36);
+            chkKivezetettek.Top = txtKereses.Parent.Top + (txtKereses.Parent.Height - chkKivezetettek.Height) / 2;
             txtKereses.Top += 4;
             Segedek.Lekerekit(btnUjTargy, 8);
             Segedek.Helyorzo(txtKereses, "Keresés: név, kategória…");
