@@ -135,7 +135,7 @@ router.get('/:id/obligations', bejelentkezve, csakAdmin, async (req, res) => {
             WHERE o.request_id = ? AND sy.institution_id = ?
             ORDER BY c.grade, c.name, s.name`, [req.params.id, req.user.institutionId]);
         console.log('SQL SIKERES, SOROK:', sorok.length);
-        res.json(sorok);
+        res.status(200).type('application/json').send(json);
         console.log('JSON VÁLASZ ELKÜLDVE.');
         console.log('JSON HOSSZA:', json.length);
         console.log('JSON ELSŐ 500 KARAKTER:', json.substring(0, 500));
