@@ -293,5 +293,20 @@ namespace DesktopApp.Services
             string json = await Post("requests/" + id + "/cancel", new { });
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<string> KerelemUjranyitasa(int id)
+        {
+            string json = await Post("requests/" + id + "/reopen", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> KedvezmenyMentese(int id, object adat)
+        {
+            string json = await Put("obligations/" + id + "/discount", adat);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> VisszafizetesRogzitese(int id)
+        {
+            string json = await Post("obligations/" + id + "/refund", new { });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

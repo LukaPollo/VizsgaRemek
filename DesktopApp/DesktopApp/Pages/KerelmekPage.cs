@@ -90,7 +90,7 @@ namespace DesktopApp.Pages
                 Kivalaszt(kartya);
                 if (e.Button == MouseButtons.Right)
                 {
-                    if (k.Allapot == "draft" || k.Allapot == "open")
+                    if (k.Allapot != "cancelled")
                     {
                         MenuFrissitese(k);
                         cmsKerelem.Show(Cursor.Position);
@@ -177,6 +177,7 @@ namespace DesktopApp.Pages
             tsmiLezaras.Visible = k.Allapot == "open";
             tsmiVisszavonas.Visible = aktiv;
             tssKerelem.Visible = aktiv;
+            tsmiUjranyitas.Visible = k.Allapot == "closed";
         }
 
         private async void KerelmekPage_Load(object sender, EventArgs e)
@@ -304,6 +305,8 @@ namespace DesktopApp.Pages
             string allapot = diakAllapotok[Math.Max(0, cmbDiakAllapot.SelectedIndex)];
             int fizetendo = 0;
             int befizetve = 0;
+            int visszajarDb = 0;
+            int visszajar = 0;
 
             dgvDiakok.Rows.Clear();
             foreach (Kotelezettseg o in kotelezettsegek)
@@ -324,6 +327,11 @@ namespace DesktopApp.Pages
 
                 fizetendo += o.Fizetendo;
                 befizetve += o.Befizetve;
+                if (o.Visszajar > 0)
+                {
+                    visszajarDb++;
+                    visszajar += o.Visszajar;
+                }
             }
             dgvDiakok.ClearSelection();
 
@@ -343,7 +351,18 @@ namespace DesktopApp.Pages
             }
             lblDiakUres.Visible = dgvDiakok.Rows.Count == 0 && !betoltes;
 
-            lblDiakDarab.Text = piszkozat ? "" : dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
+            if (piszkozat)
+            {
+                lblDiakDarab.Text = "";
+            }
+            else if (k != null && k.Allapot == "cancelled")
+            {
+                lblDiakDarab.Text = dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · visszajár: " + visszajarDb + " diák, " + Ft(visszajar);
+            }
+            else
+            {
+                lblDiakDarab.Text = dgvDiakok.Rows.Count + " / " + kotelezettsegek.Count + " diák · befizetve " + Ft(befizetve) + " / " + Ft(fizetendo);
+            }
         }
 
         private string Ft(int osszeg)
@@ -372,6 +391,8 @@ namespace DesktopApp.Pages
                 case "Részben fizetett": szin = Color.FromArgb(217, 119, 6); break;
                 case "Ofőnél": szin = Color.FromArgb(124, 58, 237); break;
                 case "Nyitott": szin = Color.FromArgb(220, 38, 38); break;
+                case "Visszajár": szin = Color.FromArgb(217, 119, 6); break;
+                case "Visszaadva": szin = Color.FromArgb(21, 128, 61); break;
                 default: szin = Color.FromArgb(156, 163, 175); break;
             }
 
@@ -383,7 +404,6 @@ namespace DesktopApp.Pages
         private void RendelesekBetoltese()
         {
             string[] osztalyok = { "1/9.E", "9.A", "9.B", "9.C", "9.D" };
-            //            XXS XS   S   M   L  XL XXL XXXL Nyakk.
             int[,] db =
             {
                 { 0, 1, 12,  7,  3, 4, 0, 0,  5 },
@@ -451,19 +471,18 @@ namespace DesktopApp.Pages
             string szoveg = e.Value.ToString();
             if (szoveg.StartsWith("hiány"))
             {
-                e.CellStyle.ForeColor = Color.FromArgb(217, 119, 6);      // narancs
+                e.CellStyle.ForeColor = Color.FromArgb(217, 119, 6);
                 e.CellStyle.SelectionForeColor = Color.FromArgb(217, 119, 6);
             }
             else if (szoveg == "nem")
             {
-                e.CellStyle.ForeColor = Color.FromArgb(156, 163, 175);    // szürke
+                e.CellStyle.ForeColor = Color.FromArgb(156, 163, 175);
                 e.CellStyle.SelectionForeColor = Color.FromArgb(156, 163, 175);
             }
         }
 
         private void dgvTargyak_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            // csak a gomb oszlopra, és nem a fejlécre
             if (e.RowIndex < 0 || e.ColumnIndex != colTMuvelet.Index) { return; }
 
             string osztaly = dgvTargyak.Rows[e.RowIndex].Cells[colTOsztaly.Index].Value.ToString();
@@ -549,6 +568,7 @@ namespace DesktopApp.Pages
         {
             ListaFrissitese();
         }
+
         private async void btnUjKerelem_Click(object sender, EventArgs e)
         {
             List<Osztaly> osztalyok;
@@ -576,6 +596,7 @@ namespace DesktopApp.Pages
                 }
             }
         }
+
         private async void tsmiMegnyitas_Click(object sender, EventArgs e)
         {
             Kerelem k = KijeloltKerelem();
@@ -607,6 +628,7 @@ namespace DesktopApp.Pages
 
             await KerelmekBetoltese();
         }
+
         private async void KerelemSzerkesztese(Kerelem k)
         {
             if (k.Allapot != "draft" && k.Allapot != "open")
@@ -681,6 +703,15 @@ namespace DesktopApp.Pages
             await AllapotValtas(ApiKliens.KerelemVisszavonasa(k.Id), "Nem sikerült visszavonni");
         }
 
+        private async void tsmiUjranyitas_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k != null)
+            {
+                await AllapotValtas(ApiKliens.KerelemUjranyitasa(k.Id), "Nem sikerült újranyitni");
+            }
+        }
+
         private async Task AllapotValtas(Task<string> keres, string hibaCim)
         {
             try
@@ -694,6 +725,85 @@ namespace DesktopApp.Pages
                 return;
             }
             await KerelmekBetoltese();
+        }
+
+        private Kotelezettseg KijeloltKotelezettseg()
+        {
+            return dgvDiakok.SelectedRows.Count > 0 ? (Kotelezettseg)dgvDiakok.SelectedRows[0].Tag : null;
+        }
+
+        private bool KedvezmenyAdhato(Kotelezettseg o)
+        {
+            Kerelem k = KijeloltKerelem();
+            return k != null && (k.Allapot == "open" || k.Allapot == "closed") && o.Statusz != "cancelled";
+        }
+
+        private void dgvDiakok_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Button != MouseButtons.Right)
+            {
+                return;
+            }
+
+            dgvDiakok.ClearSelection();
+            dgvDiakok.Rows[e.RowIndex].Selected = true;
+            Kotelezettseg o = KijeloltKotelezettseg();
+
+            tsmiKedvezmeny.Visible = KedvezmenyAdhato(o);
+            tsmiVisszaadva.Visible = o.Visszajar > 0;
+            if (tsmiKedvezmeny.Visible || tsmiVisszaadva.Visible)
+            {
+                cmsDiak.Show(Cursor.Position);
+            }
+        }
+
+        private void dgvDiakok_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                KedvezmenyMegnyitasa();
+            }
+        }
+
+        private void tsmiKedvezmeny_Click(object sender, EventArgs e)
+        {
+            KedvezmenyMegnyitasa();
+        }
+
+        private async void KedvezmenyMegnyitasa()
+        {
+            Kotelezettseg o = KijeloltKotelezettseg();
+            if (o == null || !KedvezmenyAdhato(o))
+            {
+                return;
+            }
+
+            using (KedvezmenyForm form = new KedvezmenyForm(o))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    await KerelmekBetoltese();
+                }
+            }
+        }
+
+        private async void tsmiVisszaadva_Click(object sender, EventArgs e)
+        {
+            Kotelezettseg o = KijeloltKotelezettseg();
+            if (o == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                o.Nev + " visszakapta a(z) " + Ft(o.Visszajar) + "-ot?",
+                "Pénz visszaadva", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.VisszafizetesRogzitese(o.Id), "Nem sikerült rögzíteni");
         }
     }
 }
