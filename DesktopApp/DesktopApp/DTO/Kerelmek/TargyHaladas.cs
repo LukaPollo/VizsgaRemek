@@ -14,6 +14,7 @@ namespace DesktopApp.DTO
         public int Beerkezett { get; set; }
         public int Atadhato { get; set; }
         public int Atadva { get; set; }
+        public int Atveve { get; set; }
         public int Kiosztva { get; set; }
         public int Alairva { get; set; }
     }

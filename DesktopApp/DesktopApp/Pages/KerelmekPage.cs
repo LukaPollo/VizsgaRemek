@@ -583,8 +583,7 @@ namespace DesktopApp.Pages
             foreach (TargyHaladas t in lista)
             {
                 string muvelet = t.Atadhato > 0 ? "Átadás ofőnek" : "";
-                int sor = dgvTargyak.Rows.Add(t.Osztaly, t.Beerkezett + " / " + t.Rendelve, t.Atadva + " / " + t.Rendelve,
-                    t.Kiosztva + " / " + t.Rendelve, t.Alairva + " / " + t.Rendelve, muvelet);
+                int sor = dgvTargyak.Rows.Add(t.Osztaly, t.Beerkezett + " / " + t.Rendelve, t.Atadva + " / " + t.Rendelve, t.Atveve + " / " + t.Rendelve, t.Kiosztva + " / " + t.Rendelve, t.Alairva + " / " + t.Rendelve, muvelet);
                 dgvTargyak.Rows[sor].Tag = t;
                 rendelve += t.Rendelve;
                 beerkezett += t.Beerkezett;
@@ -637,7 +636,7 @@ namespace DesktopApp.Pages
             }
 
             DialogResult valasz = MessageBox.Show(
-                "A(z) " + t.Osztaly + " osztály beérkezett tárgyai (" + t.Atadhato + " db) átkerülnek az osztályfőnökhöz, aki kiosztja őket.\n\nÁtadod?",
+                "A(z) " + t.Osztaly + " osztály beérkezett tárgyait (" + t.Atadhato + " db) átadod az osztályfőnöknek. Akkor kerülnek hozzá, ha a webes felületén megerősíti az átvételt.\n\nÁtadod?",
                 "Átadás ofőnek", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (valasz != DialogResult.Yes)
             {

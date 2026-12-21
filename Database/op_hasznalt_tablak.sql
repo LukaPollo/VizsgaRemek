@@ -272,7 +272,7 @@ CREATE TABLE IF NOT EXISTS order_lines (
   variant_id INT UNSIGNED NULL, -- NULL, ha a tárgynak nincs változata
   qty TINYINT UNSIGNED NOT NULL,
   unit_price INT UNSIGNED NOT NULL, -- a rendeléskori egységár (változat árkülönbözetével)
-  item_status ENUM('ordered','received','with_teacher','handed_out','signed','returned','lost') NOT NULL DEFAULT 'ordered',
+  item_status ENUM('ordered','received','sent','with_teacher','handed_out','signed','returned','lost') NOT NULL DEFAULT 'ordered',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
   INDEX (obligation_id),

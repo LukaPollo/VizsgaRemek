@@ -31,12 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -48,6 +42,12 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblCim = new System.Windows.Forms.Label();
             this.lblRendelesInfo = new System.Windows.Forms.Label();
             this.btnBeerkezett = new System.Windows.Forms.Button();
@@ -68,12 +68,6 @@
             this.lblNincsKijelolve = new System.Windows.Forms.Label();
             this.pnlFulTargyak = new System.Windows.Forms.Panel();
             this.dgvTargyak = new System.Windows.Forms.DataGridView();
-            this.colTOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTBeerkezett = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTAtadva = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTKiosztva = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTAlairva = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTMuvelet = new System.Windows.Forms.DataGridViewLinkColumn();
             this.pnlFulRendelesek = new System.Windows.Forms.Panel();
             this.dgvRendelesek = new System.Windows.Forms.DataGridView();
             this.colROsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -106,6 +100,13 @@
             this.cmsDiak = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmiKedvezmeny = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiVisszaadva = new System.Windows.Forms.ToolStripMenuItem();
+            this.colTOsztaly = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTBeerkezett = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTAtadva = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTAtveve = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTKiosztva = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTAlairva = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTMuvelet = new System.Windows.Forms.DataGridViewLinkColumn();
             this.flpJobbFelso.SuspendLayout();
             this.tlpFo.SuspendLayout();
             this.pnlLista.SuspendLayout();
@@ -392,6 +393,7 @@
             this.colTOsztaly,
             this.colTBeerkezett,
             this.colTAtadva,
+            this.colTAtveve,
             this.colTKiosztva,
             this.colTAlairva,
             this.colTMuvelet});
@@ -417,71 +419,6 @@
             this.dgvTargyak.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTargyak_CellContentClick);
             this.dgvTargyak.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvTargyak_CellFormatting);
             this.dgvTargyak.SelectionChanged += new System.EventHandler(this.dgvTargyak_SelectionChanged);
-            // 
-            // colTOsztaly
-            // 
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colTOsztaly.DefaultCellStyle = dataGridViewCellStyle2;
-            this.colTOsztaly.FillWeight = 70F;
-            this.colTOsztaly.HeaderText = "Osztály";
-            this.colTOsztaly.Name = "colTOsztaly";
-            this.colTOsztaly.ReadOnly = true;
-            // 
-            // colTBeerkezett
-            // 
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colTBeerkezett.DefaultCellStyle = dataGridViewCellStyle3;
-            this.colTBeerkezett.FillWeight = 90F;
-            this.colTBeerkezett.HeaderText = "Beérkezett";
-            this.colTBeerkezett.Name = "colTBeerkezett";
-            this.colTBeerkezett.ReadOnly = true;
-            // 
-            // colTAtadva
-            // 
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colTAtadva.DefaultCellStyle = dataGridViewCellStyle4;
-            this.colTAtadva.FillWeight = 140F;
-            this.colTAtadva.HeaderText = "Átadva ofőnek";
-            this.colTAtadva.Name = "colTAtadva";
-            this.colTAtadva.ReadOnly = true;
-            // 
-            // colTKiosztva
-            // 
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colTKiosztva.DefaultCellStyle = dataGridViewCellStyle5;
-            this.colTKiosztva.FillWeight = 80F;
-            this.colTKiosztva.HeaderText = "Kiosztva";
-            this.colTKiosztva.Name = "colTKiosztva";
-            this.colTKiosztva.ReadOnly = true;
-            // 
-            // colTAlairva
-            // 
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.colTAlairva.DefaultCellStyle = dataGridViewCellStyle6;
-            this.colTAlairva.FillWeight = 80F;
-            this.colTAlairva.HeaderText = "Aláírva";
-            this.colTAlairva.Name = "colTAlairva";
-            this.colTAlairva.ReadOnly = true;
-            // 
-            // colTMuvelet
-            // 
-            this.colTMuvelet.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.colTMuvelet.DefaultCellStyle = dataGridViewCellStyle7;
-            this.colTMuvelet.FillWeight = 110F;
-            this.colTMuvelet.HeaderText = "";
-            this.colTMuvelet.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
-            this.colTMuvelet.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
-            this.colTMuvelet.Name = "colTMuvelet";
-            this.colTMuvelet.ReadOnly = true;
-            this.colTMuvelet.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.colTMuvelet.TrackVisitedState = false;
-            this.colTMuvelet.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
             // 
             // pnlFulRendelesek
             // 
@@ -919,6 +856,78 @@
             this.tsmiVisszaadva.Text = "Pénz visszaadva";
             this.tsmiVisszaadva.Click += new System.EventHandler(this.tsmiVisszaadva_Click);
             // 
+            // colTOsztaly
+            // 
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colTOsztaly.DefaultCellStyle = dataGridViewCellStyle2;
+            this.colTOsztaly.FillWeight = 70F;
+            this.colTOsztaly.HeaderText = "Osztály";
+            this.colTOsztaly.Name = "colTOsztaly";
+            this.colTOsztaly.ReadOnly = true;
+            // 
+            // colTBeerkezett
+            // 
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colTBeerkezett.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colTBeerkezett.FillWeight = 90F;
+            this.colTBeerkezett.HeaderText = "Beérkezett";
+            this.colTBeerkezett.Name = "colTBeerkezett";
+            this.colTBeerkezett.ReadOnly = true;
+            // 
+            // colTAtadva
+            // 
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colTAtadva.DefaultCellStyle = dataGridViewCellStyle4;
+            this.colTAtadva.FillWeight = 140F;
+            this.colTAtadva.HeaderText = "Átadva ofőnek";
+            this.colTAtadva.Name = "colTAtadva";
+            this.colTAtadva.ReadOnly = true;
+            // 
+            // colTAtveve
+            // 
+            this.colTAtveve.FillWeight = 80F;
+            this.colTAtveve.HeaderText = "Ofő átvette";
+            this.colTAtveve.Name = "colTAtveve";
+            this.colTAtveve.ReadOnly = true;
+            // 
+            // colTKiosztva
+            // 
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colTKiosztva.DefaultCellStyle = dataGridViewCellStyle5;
+            this.colTKiosztva.FillWeight = 80F;
+            this.colTKiosztva.HeaderText = "Kiosztva";
+            this.colTKiosztva.Name = "colTKiosztva";
+            this.colTKiosztva.ReadOnly = true;
+            // 
+            // colTAlairva
+            // 
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.colTAlairva.DefaultCellStyle = dataGridViewCellStyle6;
+            this.colTAlairva.FillWeight = 80F;
+            this.colTAlairva.HeaderText = "Aláírva";
+            this.colTAlairva.Name = "colTAlairva";
+            this.colTAlairva.ReadOnly = true;
+            // 
+            // colTMuvelet
+            // 
+            this.colTMuvelet.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.colTMuvelet.DefaultCellStyle = dataGridViewCellStyle7;
+            this.colTMuvelet.FillWeight = 110F;
+            this.colTMuvelet.HeaderText = "";
+            this.colTMuvelet.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.colTMuvelet.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            this.colTMuvelet.Name = "colTMuvelet";
+            this.colTMuvelet.ReadOnly = true;
+            this.colTMuvelet.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.colTMuvelet.TrackVisitedState = false;
+            this.colTMuvelet.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(111)))), ((int)(((byte)(224)))));
+            // 
             // KerelmekPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -982,12 +991,6 @@
         private System.Windows.Forms.DataGridView dgvRendelesek;
         private System.Windows.Forms.DataGridViewTextBoxColumn colROsztaly;
         private System.Windows.Forms.DataGridView dgvTargyak;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTOsztaly;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTBeerkezett;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTAtadva;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTKiosztva;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTAlairva;
-        private System.Windows.Forms.DataGridViewLinkColumn colTMuvelet;
         private System.Windows.Forms.Label lblNincsKijelolve;
         private System.Windows.Forms.Label lblUresLista;
         private System.Windows.Forms.ContextMenuStrip cmsKerelem;
@@ -1013,5 +1016,12 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiRendeles;
         private System.Windows.Forms.ToolStripMenuItem tsmiVisszavetel;
         private System.Windows.Forms.ToolStripMenuItem tsmiElveszett;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTOsztaly;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTBeerkezett;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTAtadva;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTAtveve;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTKiosztva;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTAlairva;
+        private System.Windows.Forms.DataGridViewLinkColumn colTMuvelet;
     }
 }

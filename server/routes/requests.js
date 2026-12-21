@@ -320,7 +320,8 @@ router.get('/:id/item-progress', bejelentkezve, csakAdmin, async (req, res) => {
                 SUM(ol.qty) AS rendelve,
                 SUM(IF(ol.item_status <> 'ordered', ol.qty, 0)) AS beerkezett,
                 SUM(IF(ol.item_status = 'received', ol.qty, 0)) AS atadhato,
-                SUM(IF(ol.item_status IN ('with_teacher', 'handed_out', 'signed', 'returned', 'lost'), ol.qty, 0)) AS atadva,
+                SUM(IF(ol.item_status IN ('sent', 'with_teacher', 'handed_out', 'signed', 'returned', 'lost'), ol.qty, 0)) AS atadva,
+                SUM(IF(ol.item_status IN ('with_teacher', 'handed_out', 'signed', 'returned', 'lost'), ol.qty, 0)) AS atveve,
                 SUM(IF(ol.item_status IN ('handed_out', 'signed', 'returned', 'lost'), ol.qty, 0)) AS kiosztva,
                 SUM(IF(ol.item_status IN ('signed', 'returned', 'lost'), ol.qty, 0)) AS alairva
             FROM order_lines ol
@@ -372,13 +373,14 @@ router.post('/:id/classes/:classId/handover', bejelentkezve, csakAdmin, async (r
         const [eredmeny] = await pool.query(`UPDATE order_lines ol
             JOIN obligations o ON o.id = ol.obligation_id
             JOIN students s ON s.id = o.student_id
-            SET ol.item_status = 'with_teacher'
+            SET ol.item_status = 'sent'
             WHERE o.request_id = ? AND s.class_id = ? AND o.status <> 'cancelled' AND ol.item_status = 'received'`, [k.id, req.params.classId]);
 
         if (eredmeny.affectedRows === 0) {
             return res.status(400).json({ error: 'Ennek az osztálynak nincs átadható tárgya.' });
         }
-        res.json({ message: 'Az osztály tárgyai átadva az osztályfőnöknek (' + eredmeny.affectedRows + ' rendelési sor).' });
+
+        res.json({ message: 'Az osztály tárgyai átadva (' + eredmeny.affectedRows + ' rendelési sor). Az osztályfőnök a webes felületén erősíti meg az átvételt.' });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });

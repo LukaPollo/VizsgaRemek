@@ -6,6 +6,10 @@ Ez a dokumentum a „LAPÉP 2.0 – Funkcionális specifikáció (BÉTA)” mell
 
 ---
 
+Pénz leadása az ofőtől: két lépésben. Az ofő a weben létrehozza a leadást (melyik diáktól mennyit ad le), a pénzügyes a desktop Pénztár oldalán megszámolja és átveszi; egyezéskor minden diákra befizetés és bizonylat készül, eltérésnél indoklás kell (a spec szerint).
+Tárgycsomag átadása: a desktop „Átadás ofőnek” után a tárgyak „úton” állapotba kerülnek; az ofő a weben megerősíti az átvételt vagy hiányt jelez, és csak ezután lesznek „ofőnél”.
+Rendelés jóváhagyása: eltérés a spectől (W-09): nincs ofői jóváhagyás, a rendelés rögzítéskor azonnal érvényes, mert ez egyszerűbb, és a gyakorlatban ritkán van rá szükség.
+
 ## 1. Architektúra és technológia
 
 | Terület | Specifikáció | Megvalósítás | Indok |
