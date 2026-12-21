@@ -9,7 +9,7 @@ namespace DesktopApp.Forms
     public partial class TargyForm : Form
     {
         private Termek termek;
-        private string[] meretsor = { "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL", "6XL" };
+        private string[] meretsor = { "XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "6XL" };
 
         public TargyForm(Termek termek)
         {
