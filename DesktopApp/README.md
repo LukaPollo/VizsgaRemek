@@ -124,7 +124,7 @@ Megmutatja, hogy osztályonként hány darab tart hol:
 ### Tárgykatalógus
 **Tárgykatalógus** gomb: a rendelhető tárgyak listája.
 - **+ Új tárgy**: név, kategória, alapár, és ha vissza kell hozni, a kaució összege.
-- **Változatok** (például méretek): név és felár (például XXL +500 Ft), sorrend a ▲ ▼ gombokkal. Az **XS–XXL méretsor** gomb egy kattintással kitölti a szokásos méreteket.
+- **Változatok** (például méretek): név és felár (például XXL +500 Ft), sorrend a ▲ ▼ gombokkal. Az **XXS-6XL méretsor** gomb egy kattintással kitölti a szokásos méreteket.
 - Tárgyat nem lehet törölni, csak **kivezetni** (jobb klikk). A kivezetett tárgy új kérelemben nem választható, de a régi rendelésekben megmarad. A **Kivezetett tárgyak is** pipával látszik, és **Visszaállítás**-sal újra aktív.
 - A katalógus árának módosítása a már kiadott kérelmeket nem érinti.
 
