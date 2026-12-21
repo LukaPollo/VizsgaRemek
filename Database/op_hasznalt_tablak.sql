@@ -263,8 +263,9 @@ CREATE TABLE IF NOT EXISTS obligations (
 );
 
 -- Rendelési sorok: mit kért a diák (a kötelezettségéhez kötve), és hol tart a tárgy.
--- ordered (rendelve) → received (beérkezett) → with_teacher (ofőnél) → handed_out (kiosztva)
--- → signed (aláírva); kauciós tárgynál utána returned (visszahozva) vagy lost (elveszett).
+-- ordered (rendelve) → received (beérkezett) → sent (átadva az ofőnek, megerősítésre vár)
+-- → with_teacher (ofőnél) → handed_out (kiosztva) → signed (aláírva);
+-- kauciós tárgynál utána returned (visszahozva) vagy lost (elveszett).
 CREATE TABLE IF NOT EXISTS order_lines (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   obligation_id INT UNSIGNED NOT NULL,
@@ -281,7 +282,29 @@ CREATE TABLE IF NOT EXISTS order_lines (
   FOREIGN KEY (variant_id) REFERENCES product_variants(id)
 );
 
--- Bizonylatok: egy pénztári befizetés. Iskolánként saját számozás (pl. 2026/000419).
+-- Ofői leadások: az ofő a webes felületen leadja a beszedett készpénzt, a pénztáros megszámolja és átveszi.
+CREATE TABLE IF NOT EXISTS cash_handovers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  institution_id INT UNSIGNED NOT NULL,
+  teacher_id INT UNSIGNED NOT NULL,
+  class_id INT UNSIGNED NOT NULL,
+  expected_amount INT UNSIGNED NOT NULL, -- a beszedések összege
+  counted_amount INT UNSIGNED NULL, -- amit a pénztáros megszámolt
+  status ENUM('submitted','accepted','accepted_with_difference','rejected') NOT NULL DEFAULT 'submitted',
+  note VARCHAR(255) NULL,
+  difference_reason VARCHAR(255) NULL,
+  submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  received_by INT UNSIGNED NULL,
+  received_at DATETIME NULL,
+
+  INDEX (institution_id, status),
+  FOREIGN KEY (institution_id) REFERENCES institutions(id),
+  FOREIGN KEY (teacher_id) REFERENCES users(id),
+  FOREIGN KEY (class_id) REFERENCES classes(id),
+  FOREIGN KEY (received_by) REFERENCES users(id)
+);
+
+-- Bizonylatok: egy befizetés (pénztárban vagy ofői leadás átvételekor). Iskolánként saját számozás (pl. 2026/000419).
 CREATE TABLE IF NOT EXISTS receipts (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   institution_id INT UNSIGNED NOT NULL,
@@ -290,14 +313,21 @@ CREATE TABLE IF NOT EXISTS receipts (
   cash_amount INT UNSIGNED NOT NULL DEFAULT 0, -- készpénz (a visszajáró nélkül)
   transfer_amount INT UNSIGNED NOT NULL DEFAULT 0, -- utalás
   note VARCHAR(255) NULL,
+  source ENUM('desk','handover') NOT NULL DEFAULT 'desk', -- pénztár vagy ofői leadás
+  handover_id INT UNSIGNED NULL,
   recorded_by INT UNSIGNED NOT NULL, -- ki rögzítette
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  cancelled_at DATETIME NULL, -- sztornó: a bizonylat nem törlődik
+  cancelled_by INT UNSIGNED NULL,
+  cancel_reason VARCHAR(255) NULL,
 
   UNIQUE (institution_id, number),
   INDEX (student_id),
   FOREIGN KEY (institution_id) REFERENCES institutions(id),
   FOREIGN KEY (student_id) REFERENCES students(id),
-  FOREIGN KEY (recorded_by) REFERENCES users(id)
+  FOREIGN KEY (handover_id) REFERENCES cash_handovers(id),
+  FOREIGN KEY (recorded_by) REFERENCES users(id),
+  FOREIGN KEY (cancelled_by) REFERENCES users(id)
 );
 
 -- Bizonylattételek: melyik kötelezettségre mennyi ment készpénzben és utalással.
@@ -311,4 +341,37 @@ CREATE TABLE IF NOT EXISTS payments (
   INDEX (obligation_id),
   FOREIGN KEY (receipt_id) REFERENCES receipts(id),
   FOREIGN KEY (obligation_id) REFERENCES obligations(id)
+);
+
+-- Ofői beszedések: az ofő a diáktól átvett készpénzt rögzíti, a leadáskor kapnak handover_id-t.
+CREATE TABLE IF NOT EXISTS collections (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  obligation_id INT UNSIGNED NOT NULL,
+  teacher_id INT UNSIGNED NOT NULL,
+  amount INT UNSIGNED NOT NULL,
+  collected_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  handover_id INT UNSIGNED NULL, -- NULL, amíg nincs leadva
+  cancelled_at DATETIME NULL, -- visszavonás: a sor nem törlődik
+  cancel_reason VARCHAR(255) NULL,
+
+  INDEX (teacher_id, handover_id),
+  FOREIGN KEY (obligation_id) REFERENCES obligations(id),
+  FOREIGN KEY (teacher_id) REFERENCES users(id),
+  FOREIGN KEY (handover_id) REFERENCES cash_handovers(id)
+);
+
+-- Napi pénztárzárás: a várt és a megszámolt készpénz naponta egyszer.
+CREATE TABLE IF NOT EXISTS cash_closings (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  institution_id INT UNSIGNED NOT NULL,
+  day DATE NOT NULL,
+  expected_cash INT NOT NULL,
+  counted_cash INT NOT NULL,
+  note VARCHAR(255) NULL,
+  closed_by INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (institution_id, day),
+  FOREIGN KEY (institution_id) REFERENCES institutions(id),
+  FOREIGN KEY (closed_by) REFERENCES users(id)
 );
