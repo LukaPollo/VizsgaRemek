@@ -102,9 +102,7 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
         }
 
         const szam = await kovetkezoSzam(kapcsolat, req.user.institutionId);
-        const [bizonylat] = await kapcsolat.query(`INSERT INTO receipts (institution_id, number, student_id, cash_amount, transfer_amount, note, source, recorded_by)
-            VALUES (?, ?, ?, ?, ?, ?, 'desk', ?)`,
-            [req.user.institutionId, szam, diakId, keszpenz, utalas, megjegyzesErtek || null, req.user.id]);
+        const [bizonylat] = await kapcsolat.query(`INSERT INTO receipts (institution_id, number, student_id, cash_amount, transfer_amount, note, source, recorded_by) VALUES (?, ?, ?, ?, ?, ?, 'desk', ?)`, [req.user.institutionId, szam, diakId, keszpenz, utalas, megjegyzesErtek || null, req.user.userId]);
 
         let maradekKeszpenz = keszpenz;
         for (const t of tetelek) {
