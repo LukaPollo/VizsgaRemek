@@ -233,6 +233,7 @@
             this.btnRogzites.TabIndex = 5;
             this.btnRogzites.Text = "Befizetés rögzítése és bizonylat";
             this.btnRogzites.UseVisualStyleBackColor = false;
+            this.btnRogzites.Click += new System.EventHandler(this.btnRogzites_Click);
             //
             // flpMezok
             //
@@ -265,6 +266,7 @@
             this.txtUtalas.Size = new System.Drawing.Size(530, 27);
             this.txtUtalas.TabIndex = 1;
             this.txtUtalas.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtUtalas.TextChanged += new System.EventHandler(this.Penzmezo_TextChanged);
             //
             // lblUtalasCim
             //
@@ -319,6 +321,7 @@
             this.txtKapott.Size = new System.Drawing.Size(530, 27);
             this.txtKapott.TabIndex = 1;
             this.txtKapott.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtKapott.TextChanged += new System.EventHandler(this.Penzmezo_TextChanged);
             //
             // lblKapottCim
             //
@@ -388,6 +391,7 @@
             this.btnKeszpenz.TabIndex = 0;
             this.btnKeszpenz.Text = "Készpénz";
             this.btnKeszpenz.UseVisualStyleBackColor = false;
+            this.btnKeszpenz.Click += new System.EventHandler(this.btnKeszpenz_Click);
             //
             // btnUtalas
             //
@@ -404,6 +408,7 @@
             this.btnUtalas.TabIndex = 1;
             this.btnUtalas.Text = "Utalás";
             this.btnUtalas.UseVisualStyleBackColor = false;
+            this.btnUtalas.Click += new System.EventHandler(this.btnUtalas_Click);
             //
             // btnVegyes
             //
@@ -420,6 +425,7 @@
             this.btnVegyes.TabIndex = 2;
             this.btnVegyes.Text = "Vegyes";
             this.btnVegyes.UseVisualStyleBackColor = false;
+            this.btnVegyes.Click += new System.EventHandler(this.btnVegyes_Click);
             //
             // lblModCim
             //

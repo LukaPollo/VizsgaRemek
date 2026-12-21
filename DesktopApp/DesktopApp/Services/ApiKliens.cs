@@ -384,5 +384,10 @@ namespace DesktopApp.Services
             string json = await Get("cashdesk/students/" + diakId + "/open-items");
             return JsonConvert.DeserializeObject<List<NyitottTetel>>(json);
         }
+        public static async Task<RogzitettBizonylat> BefizetesRogzitese(object adatok)
+        {
+            string json = await Post("cashdesk/receipts", adatok);
+            return JsonConvert.DeserializeObject<RogzitettBizonylat>(json);
+        }
     }
 }

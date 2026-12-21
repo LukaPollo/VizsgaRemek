@@ -21,6 +21,8 @@ namespace DesktopApp.Forms
 
         private Diak kivalasztottDiak;
         private bool betoltes = false;
+        private string mod = "cash";
+        private int fizetendo = 0;
 
         public PenztarPage()
         {
@@ -121,7 +123,9 @@ namespace DesktopApp.Forms
                 }
             }
 
+            fizetendo = osszeg;
             lblFizetendo.Text = Ft(osszeg);
+            Szamolas();
 
             int sorok = dgvTetelek.Rows.Count;
             lnkOsszes.Visible = sorok > 0;
@@ -139,6 +143,68 @@ namespace DesktopApp.Forms
             {
                 lblTetelekInfo.Text = db + " tétel kijelölve · a „Most fizet” átírható, ha csak egy részét fizeti ki";
             }
+        }
+
+        private int Beolvas(TextBox txt)
+        {
+            int osszeg;
+            return int.TryParse(Szam(txt.Text), out osszeg) && osszeg > 0 ? osszeg : 0;
+        }
+
+        private int Utalas()
+        {
+            return mod == "transfer" ? fizetendo : mod == "mixed" ? Beolvas(txtUtalas) : 0;
+        }
+
+        private void ModGomb(Button gomb, bool kivalasztva)
+        {
+            gomb.BackColor = kivalasztva ? Color.FromArgb(61, 111, 224) : Color.White;
+            gomb.ForeColor = kivalasztva ? Color.White : Color.FromArgb(31, 41, 55);
+            gomb.FlatAppearance.BorderColor = kivalasztva ? Color.FromArgb(61, 111, 224) : Color.FromArgb(209, 213, 219);
+        }
+
+        private void ModValtas(string uj)
+        {
+            mod = uj;
+            ModGomb(btnKeszpenz, mod == "cash");
+            ModGomb(btnUtalas, mod == "transfer");
+            ModGomb(btnVegyes, mod == "mixed");
+
+            pnlUtalasSor.Visible = mod == "mixed";
+            pnlKeszpenzSor.Visible = mod != "transfer";
+            Szamolas();
+        }
+
+        private void Szamolas()
+        {
+            int keszpenz = fizetendo - Utalas();
+            int kapott = Beolvas(txtKapott);
+
+            lblKapottCim.Text = "Kapott készpénz (Ft) – ebből fizetendő: " + Ft(Math.Max(keszpenz, 0));
+
+            if (kapott == 0)
+            {
+                lblVisszajaro.Text = Ft(0);
+                lblVisszajaro.ForeColor = Color.FromArgb(107, 114, 128);
+            }
+            else if (kapott < keszpenz)
+            {
+                lblVisszajaro.Text = "Még " + Ft(keszpenz - kapott) + " hiányzik";
+                lblVisszajaro.ForeColor = Color.FromArgb(185, 28, 28);
+            }
+            else
+            {
+                lblVisszajaro.Text = Ft(kapott - keszpenz);
+                lblVisszajaro.ForeColor = Color.FromArgb(15, 110, 86);
+            }
+        }
+
+        private void UrlapTorlese()
+        {
+            txtKapott.Text = "";
+            txtUtalas.Text = "";
+            txtMegjegyzes.Text = "";
+            ModValtas("cash");
         }
 
         private async void DiakBetoltese(Diak d)
@@ -173,7 +239,6 @@ namespace DesktopApp.Forms
 
             dgvTetelek.Rows.Clear();
             Osszesites();
-            lblVisszajaro.Text = Ft(0);
         }
 
         private void ListaElhelyezese()
@@ -202,6 +267,7 @@ namespace DesktopApp.Forms
             colTHatarido.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
 
             NincsDiak();
+            ModValtas("cash");
 
             this.MouseDown += (s, ev) => lstTalalatok.Visible = false;
             KattintasFigyelese(this);
@@ -361,6 +427,115 @@ namespace DesktopApp.Forms
             sor.Cells[colTJelol.Index].Value = osszeg > 0;
             betoltes = false;
             Osszesites();
+        }
+
+        private void btnKeszpenz_Click(object sender, EventArgs e)
+        {
+            ModValtas("cash");
+        }
+
+        private void btnUtalas_Click(object sender, EventArgs e)
+        {
+            ModValtas("transfer");
+        }
+
+        private void btnVegyes_Click(object sender, EventArgs e)
+        {
+            ModValtas("mixed");
+            txtUtalas.Focus();
+        }
+
+        private void Penzmezo_TextChanged(object sender, EventArgs e)
+        {
+            Szamolas();
+        }
+
+        private async void btnRogzites_Click(object sender, EventArgs e)
+        {
+            if (kivalasztottDiak == null)
+            {
+                MessageBox.Show("Előbb válassz diákot.", "Befizetés", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (dgvTetelek.IsCurrentCellInEditMode && !dgvTetelek.EndEdit())
+            {
+                return;
+            }
+            if (fizetendo == 0)
+            {
+                MessageBox.Show("Jelölj ki legalább egy tételt.", "Befizetés", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int utalas = Utalas();
+            int keszpenz = fizetendo - utalas;
+            int kapott = Beolvas(txtKapott);
+
+            if (mod == "mixed" && (utalas == 0 || utalas >= fizetendo))
+            {
+                MessageBox.Show("Vegyes fizetésnél az utalás 1 Ft és " + Ft(fizetendo - 1) + " között lehet.", "Befizetés", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUtalas.Focus();
+                return;
+            }
+            if (keszpenz > 0 && kapott > 0 && kapott < keszpenz)
+            {
+                MessageBox.Show("A kapott készpénz kevesebb, mint a fizetendő (" + Ft(keszpenz) + ").", "Befizetés", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtKapott.Focus();
+                return;
+            }
+
+            string modNev = mod == "cash" ? "készpénz" : mod == "transfer" ? "utalás" : "vegyes (" + Ft(keszpenz) + " készpénz, " + Ft(utalas) + " utalás)";
+            string kerdes = kivalasztottDiak.Nev + " (" + kivalasztottDiak.Osztaly + ")" + Environment.NewLine
+                + "Összeg: " + Ft(fizetendo) + Environment.NewLine
+                + "Fizetési mód: " + modNev + Environment.NewLine + Environment.NewLine
+                + "Rögzíted a befizetést?";
+            if (MessageBox.Show(kerdes, "Befizetés rögzítése", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            var tetelek = dgvTetelek.Rows.Cast<DataGridViewRow>()
+                .Where(s => Jelolt(s) && MostFizet(s) > 0)
+                .Select(s => new { kotelezettsegId = ((NyitottTetel)s.Tag).Id, osszeg = MostFizet(s) })
+                .ToList();
+
+            Diak d = kivalasztottDiak;
+            int visszajaro = kapott > keszpenz ? kapott - keszpenz : 0;
+            btnRogzites.Enabled = false;
+            btnRogzites.Text = "Rögzítés…";
+
+            try
+            {
+                RogzitettBizonylat b = await ApiKliens.BefizetesRogzitese(new
+                {
+                    diakId = d.Id,
+                    tetelek = tetelek,
+                    keszpenz = keszpenz,
+                    utalas = utalas,
+                    megjegyzes = txtMegjegyzes.Text.Trim()
+                });
+
+                lblKovetkezo.Text = "Utolsó bizonylat: " + b.Szam + " · " + d.Nev + " · " + Ft(b.Osszeg);
+                string uzenet = "Bizonylatszám: " + b.Szam + Environment.NewLine + "Összeg: " + Ft(b.Osszeg);
+                if (visszajaro > 0)
+                {
+                    uzenet += Environment.NewLine + "Visszajáró: " + Ft(visszajaro);
+                }
+                MessageBox.Show(uzenet, "Befizetés rögzítve", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                d.Hatralek = Math.Max(d.Hatralek - b.Osszeg, 0);
+                UrlapTorlese();
+                DiakBetoltese(d);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült rögzíteni a befizetést", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnRogzites.Enabled = true;
+                btnRogzites.Text = "Befizetés rögzítése és bizonylat";
+            }
         }
 
         private void lnkOsszes_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
