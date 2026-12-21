@@ -379,5 +379,10 @@ namespace DesktopApp.Services
             string json = await Post("requests/" + kerelemId + "/classes/" + osztalyId + "/handover", new { });
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<NyitottTetel>> NyitottTetelekLekerese(int diakId)
+        {
+            string json = await Get("cashdesk/students/" + diakId + "/open-items");
+            return JsonConvert.DeserializeObject<List<NyitottTetel>>(json);
+        }
     }
 }

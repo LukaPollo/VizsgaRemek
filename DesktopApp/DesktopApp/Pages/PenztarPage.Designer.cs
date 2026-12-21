@@ -569,6 +569,10 @@
             this.dgvTetelek.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.dgvTetelek.Size = new System.Drawing.Size(758, 430);
             this.dgvTetelek.TabIndex = 2;
+            this.dgvTetelek.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTetelek_CellEndEdit);
+            this.dgvTetelek.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dgvTetelek_CellValidating);
+            this.dgvTetelek.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTetelek_CellValueChanged);
+            this.dgvTetelek.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvTetelek_CurrentCellDirtyStateChanged);
             //
             // colTJelol
             //
@@ -631,6 +635,7 @@
             this.lnkOsszes.TabStop = true;
             this.lnkOsszes.Text = "Összes kijelölése";
             this.lnkOsszes.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lnkOsszes.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkOsszes_LinkClicked);
             //
             // lblTetelekCim
             //

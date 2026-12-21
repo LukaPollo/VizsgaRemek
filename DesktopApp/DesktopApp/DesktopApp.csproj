@@ -78,6 +78,7 @@
     <Compile Include="DTO\Kerelmek\TargyHaladas.cs" />
     <Compile Include="DTO\Kerelmek\Termek.cs" />
     <Compile Include="DTO\Kerelmek\Valtozat.cs" />
+    <Compile Include="DTO\Penztar\NyitottTetel.cs" />
     <Compile Include="Forms\Diakok\ArchivalasForm.cs">
       <SubType>Form</SubType>
     </Compile>

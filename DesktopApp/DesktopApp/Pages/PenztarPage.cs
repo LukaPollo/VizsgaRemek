@@ -20,6 +20,7 @@ namespace DesktopApp.Forms
         private CultureInfo magyar = new CultureInfo("hu-HU");
 
         private Diak kivalasztottDiak;
+        private bool betoltes = false;
 
         public PenztarPage()
         {
@@ -51,7 +52,96 @@ namespace DesktopApp.Forms
             }
         }
 
-        private void DiakBetoltese(Diak d)
+        private string Szam(string szoveg)
+        {
+            return szoveg.Replace(" ", "").Replace("\u00A0", "").Replace("\u202F", "").Replace("Ft", "");
+        }
+
+        private bool Jelolt(DataGridViewRow sor)
+        {
+            return Equals(sor.Cells[colTJelol.Index].Value, true);
+        }
+
+        private int MostFizet(DataGridViewRow sor)
+        {
+            object ertek = sor.Cells[colTMostFizet.Index].Value;
+            int osszeg;
+            return ertek != null && int.TryParse(Szam(ertek.ToString()), out osszeg) ? osszeg : 0;
+        }
+
+        private async Task TetelekBetoltese(Diak d)
+        {
+            dgvTetelek.Rows.Clear();
+            Osszesites();
+            lblTetelekInfo.Text = "Tételek betöltése…";
+
+            try
+            {
+                List<NyitottTetel> lista = await ApiKliens.NyitottTetelekLekerese(d.Id);
+                if (kivalasztottDiak != d) { return; }
+
+                betoltes = true;
+                foreach (NyitottTetel t in lista)
+                {
+                    string reszlet = t.TipusNev;
+                    if (t.Befizetve > 0) { reszlet += " · " + Ft(t.Befizetve) + " befizetve"; }
+                    if (t.Ofonel > 0) { reszlet += " · ebből ofőnél " + Ft(t.Ofonel); }
+
+                    string hatarido = t.Hatarido == null ? "–" : t.Lejart ? t.Hatarido + Environment.NewLine + "lejárt" : t.Hatarido;
+
+                    int i = dgvTetelek.Rows.Add(true, t.Cim + Environment.NewLine + reszlet, hatarido, Ft(t.Hatralek), t.Hatralek.ToString("N0", magyar));
+                    dgvTetelek.Rows[i].Tag = t;
+                    if (t.Lejart)
+                    {
+                        dgvTetelek.Rows[i].Cells[colTHatarido.Index].Style.ForeColor = Color.FromArgb(185, 28, 28);
+                    }
+                }
+                betoltes = false;
+            }
+            catch (Exception ex)
+            {
+                betoltes = false;
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a tételeket", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            dgvTetelek.ClearSelection();
+            Osszesites();
+        }
+
+        private void Osszesites()
+        {
+            int db = 0;
+            int osszeg = 0;
+            foreach (DataGridViewRow sor in dgvTetelek.Rows)
+            {
+                if (Jelolt(sor))
+                {
+                    db++;
+                    osszeg += MostFizet(sor);
+                }
+            }
+
+            lblFizetendo.Text = Ft(osszeg);
+
+            int sorok = dgvTetelek.Rows.Count;
+            lnkOsszes.Visible = sorok > 0;
+            lnkOsszes.Text = sorok > 0 && db == sorok ? "Kijelölés törlése" : "Összes kijelölése";
+
+            if (kivalasztottDiak == null)
+            {
+                lblTetelekInfo.Text = "Válassz diákot, és itt látod a fizethető tételeit.";
+            }
+            else if (sorok == 0)
+            {
+                lblTetelekInfo.Text = "Ennek a diáknak nincs fizethető tétele.";
+            }
+            else
+            {
+                lblTetelekInfo.Text = db + " tétel kijelölve · a „Most fizet” átírható, ha csak egy részét fizeti ki";
+            }
+        }
+
+        private async void DiakBetoltese(Diak d)
         {
             kivalasztottDiak = d;
 
@@ -67,6 +157,8 @@ namespace DesktopApp.Forms
             lblHatralek.Visible = true;
             lblHatralek.Text = d.Hatralek > 0 ? Ft(d.Hatralek) : "Nincs tartozás";
             lblHatralek.ForeColor = d.Hatralek > 0 ? Color.FromArgb(185, 28, 28) : Color.FromArgb(15, 110, 86);
+
+            await TetelekBetoltese(d);
         }
 
         private void NincsDiak()
@@ -80,8 +172,7 @@ namespace DesktopApp.Forms
             lblHatralek.Visible = false;
 
             dgvTetelek.Rows.Clear();
-            lblTetelekInfo.Text = "Válassz diákot, és itt látod a fizethető tételeit.";
-            lblFizetendo.Text = Ft(0);
+            Osszesites();
             lblVisszajaro.Text = Ft(0);
         }
 
@@ -107,6 +198,8 @@ namespace DesktopApp.Forms
             Segedek.Lekerekit(pnlOsszeg, 8);
             Segedek.Kor(btnDiakMonogram);
             Segedek.Helyorzo(txtDiakKereses, "Keresés: diák neve, kódja vagy osztálya…");
+            colTKerelem.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            colTHatarido.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
 
             NincsDiak();
 
@@ -215,6 +308,68 @@ namespace DesktopApp.Forms
         private void btnQr_Click(object sender, EventArgs e)
         {
             txtDiakKereses.Focus();
+        }
+
+        private void dgvTetelek_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (dgvTetelek.IsCurrentCellDirty && dgvTetelek.CurrentCell.ColumnIndex == colTJelol.Index)
+            {
+                dgvTetelek.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        private void dgvTetelek_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (betoltes || e.RowIndex < 0) { return; }
+
+            DataGridViewRow sor = dgvTetelek.Rows[e.RowIndex];
+            if (e.ColumnIndex == colTJelol.Index)
+            {
+                NyitottTetel t = (NyitottTetel)sor.Tag;
+                betoltes = true;
+                sor.Cells[colTMostFizet.Index].Value = Jelolt(sor) ? t.Hatralek.ToString("N0", magyar) : "";
+                betoltes = false;
+            }
+            Osszesites();
+        }
+
+        private void dgvTetelek_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
+        {
+            if (betoltes || e.ColumnIndex != colTMostFizet.Index) { return; }
+
+            DataGridViewRow sor = dgvTetelek.Rows[e.RowIndex];
+            NyitottTetel t = (NyitottTetel)sor.Tag;
+            string szoveg = Szam(e.FormattedValue.ToString());
+            int osszeg;
+
+            if (szoveg != "" && (!int.TryParse(szoveg, out osszeg) || osszeg < 1 || osszeg > t.Hatralek))
+            {
+                sor.ErrorText = "1 és " + Ft(t.Hatralek) + " között adhatsz meg összeget.";
+                e.Cancel = true;
+            }
+        }
+
+        private void dgvTetelek_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridViewRow sor = dgvTetelek.Rows[e.RowIndex];
+            sor.ErrorText = "";
+            if (e.ColumnIndex != colTMostFizet.Index) { return; }
+
+            int osszeg = MostFizet(sor);
+            betoltes = true;
+            sor.Cells[colTMostFizet.Index].Value = osszeg > 0 ? osszeg.ToString("N0", magyar) : "";
+            sor.Cells[colTJelol.Index].Value = osszeg > 0;
+            betoltes = false;
+            Osszesites();
+        }
+
+        private void lnkOsszes_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            bool mind = dgvTetelek.Rows.Cast<DataGridViewRow>().All(s => Jelolt(s));
+            foreach (DataGridViewRow sor in dgvTetelek.Rows)
+            {
+                sor.Cells[colTJelol.Index].Value = !mind;
+            }
         }
     }
 }
