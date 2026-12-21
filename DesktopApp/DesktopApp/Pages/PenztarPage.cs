@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,15 +16,8 @@ namespace DesktopApp.Forms
 {
     public partial class PenztarPage : UserControl
     {
-        private List<Diak> diakok = new List<Diak>
-        {
-            new Diak { Nev = "Szabó Márk",    Osztaly = "9.A",  Kod = "K7Q2M9XA", Ofo = "Fekete Gábor" },
-            new Diak { Nev = "Kiss Anna",     Osztaly = "9.A",  Kod = "P3W8D2LK", Ofo = "Fekete Gábor" },
-            new Diak { Nev = "Kiss Anna",     Osztaly = "11.C", Kod = "M6R2T9QB", Ofo = "Tóth Ákos" },
-            new Diak { Nev = "Nagy Bence",    Osztaly = "9.B",  Kod = "R5T1N6QZ", Ofo = "Varga Edit" },
-            new Diak { Nev = "Tóth Lili",     Osztaly = "9.B",  Kod = "H2M9C4XA", Ofo = "Varga Edit" },
-            new Diak { Nev = "Horváth Dóra",  Osztaly = "10.A", Kod = "B8K3V7WE", Ofo = "Molnár Péter" }
-        };
+        private List<Diak> diakok = new List<Diak>();
+        private CultureInfo magyar = new CultureInfo("hu-HU");
 
         private Diak kivalasztottDiak;
 
@@ -32,7 +26,31 @@ namespace DesktopApp.Forms
             InitializeComponent();
         }
 
-        // Kiválasztott diák megjelenítése a kártyán
+        private string Ft(int osszeg)
+        {
+            return osszeg.ToString("N0", magyar) + " Ft";
+        }
+
+        private async Task DiakokBetoltese()
+        {
+            try
+            {
+                List<Osztaly> osztalyok = await ApiKliens.OsztalyokLekerese();
+                List<Diak> mind = await ApiKliens.DiakokLekerese();
+
+                diakok = mind.Where(d => d.Aktiv).ToList();
+                foreach (Diak d in diakok)
+                {
+                    Osztaly o = osztalyok.FirstOrDefault(x => x.Id == d.OsztalyId);
+                    d.Ofo = o != null && !string.IsNullOrEmpty(o.Ofo) ? o.Ofo : "–";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a diákokat", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void DiakBetoltese(Diak d)
         {
             kivalasztottDiak = d;
@@ -44,18 +62,29 @@ namespace DesktopApp.Forms
 
             lstTalalatok.Visible = false;
             txtDiakKereses.Text = "";
+
+            lblHatralekCim.Visible = true;
+            lblHatralek.Visible = true;
+            lblHatralek.Text = d.Hatralek > 0 ? Ft(d.Hatralek) : "Nincs tartozás";
+            lblHatralek.ForeColor = d.Hatralek > 0 ? Color.FromArgb(185, 28, 28) : Color.FromArgb(15, 110, 86);
         }
 
-        // Ha még nincs kiválasztva senki
         private void NincsDiak()
         {
             kivalasztottDiak = null;
             btnDiakMonogram.Visible = false;
             lblDiakNev.Text = "Nincs kiválasztott diák";
-            lblDiakInfo.Text = "Keress rá névvel vagy kóddal, vagy olvasd be a QR-kódját.";
+            lblDiakInfo.Text = "Keress rá névvel, kóddal vagy osztállyal, vagy olvasd be a QR-kódját.";
+
+            lblHatralekCim.Visible = false;
+            lblHatralek.Visible = false;
+
+            dgvTetelek.Rows.Clear();
+            lblTetelekInfo.Text = "Válassz diákot, és itt látod a fizethető tételeit.";
+            lblFizetendo.Text = Ft(0);
+            lblVisszajaro.Text = Ft(0);
         }
 
-        // A lista a kereső alá kerül
         private void ListaElhelyezese()
         {
             Point hely = this.PointToClient(txtDiakKereses.Parent.PointToScreen(txtDiakKereses.Location));
@@ -66,19 +95,26 @@ namespace DesktopApp.Forms
             lstTalalatok.BringToFront();
         }
 
-        private void PenztarPage_Load(object sender, EventArgs e)
+        private async void PenztarPage_Load(object sender, EventArgs e)
         {
             Segedek.Mezo(txtDiakKereses, 41);
+            Segedek.Mezo(txtUtalas, 41);
+            Segedek.Mezo(txtKapott, 41);
+            Segedek.Mezo(txtMegjegyzes, 36);
             Segedek.Lekerekit(pnlBefizetes, 10);
             Segedek.Lekerekit(pnlTetelek, 10);
             Segedek.Lekerekit(pnlDiak, 10);
+            Segedek.Lekerekit(pnlOsszeg, 8);
             Segedek.Kor(btnDiakMonogram);
-            Segedek.Helyorzo(txtDiakKereses, "Keresés: diák neve vagy kódja…");
+            Segedek.Helyorzo(txtDiakKereses, "Keresés: diák neve, kódja vagy osztálya…");
 
             NincsDiak();
 
-            this.MouseDown += (s, ev) => lstTalalatok.Visible = false;   // az oldal üres része
+            this.MouseDown += (s, ev) => lstTalalatok.Visible = false;
             KattintasFigyelese(this);
+
+            await DiakokBetoltese();
+            txtDiakKereses.Focus();
         }
 
         private void txtDiakKereses_TextChanged(object sender, EventArgs e)
@@ -91,7 +127,7 @@ namespace DesktopApp.Forms
             {
                 foreach (Diak d in diakok)
                 {
-                    if (d.Nev.ToLower().Contains(keres) || d.Kod.ToLower().Contains(keres))
+                    if (d.Nev.ToLower().Contains(keres) || d.Kod.ToLower().Contains(keres) || d.Osztaly.ToLower() == keres)
                     {
                         lstTalalatok.Items.Add(d);
                     }
@@ -149,18 +185,15 @@ namespace DesktopApp.Forms
         {
             foreach (Control c in szulo.Controls)
             {
-                // a keresőt és a listát (és ami bennük van) kihagyjuk
                 if (c == txtDiakKereses || c == lstTalalatok) { continue; }
 
                 c.MouseDown += (s, e) => lstTalalatok.Visible = false;
-                KattintasFigyelese(c);   // a benne lévő elemekre is
+                KattintasFigyelese(c);
             }
         }
 
         private void txtDiakKereses_Leave(object sender, EventArgs e)
         {
-            // egy pillanatot vár, hogy kiderüljön, hová került a fókusz;
-            // ha a listára kattintottál, ne tűnjön el, különben nem tudnál választani
             BeginInvoke((Action)(() =>
             {
                 if (!lstTalalatok.Focused)
@@ -177,6 +210,11 @@ namespace DesktopApp.Forms
                 ListaElhelyezese();
                 lstTalalatok.Visible = true;
             }
+        }
+
+        private void btnQr_Click(object sender, EventArgs e)
+        {
+            txtDiakKereses.Focus();
         }
     }
 }
