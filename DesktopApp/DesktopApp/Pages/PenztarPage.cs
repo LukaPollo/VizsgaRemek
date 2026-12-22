@@ -23,6 +23,7 @@ namespace DesktopApp.Forms
         private bool betoltes = false;
         private string mod = "cash";
         private int fizetendo = 0;
+        private List<string> hianyzoAdatok = new List<string>();
 
         public PenztarPage()
         {
@@ -164,6 +165,43 @@ namespace DesktopApp.Forms
             btnLeadasok.Font = new Font(btnLeadasok.Font, db > 0 ? FontStyle.Bold : FontStyle.Regular);
         }
 
+        private async Task AdatokEllenorzese()
+        {
+            try
+            {
+                PenztarAllapot allapot = await ApiKliens.PenztarAllapotLekerese();
+                hianyzoAdatok = allapot.Hianyzik;
+            }
+            catch (Exception)
+            {
+                hianyzoAdatok = new List<string>();
+            }
+
+            if (hianyzoAdatok.Count > 0)
+            {
+                lblKovetkezo.Text = "Nem rögzíthető befizetés – hiányzik: " + string.Join(", ", hianyzoAdatok);
+                lblKovetkezo.ForeColor = Color.FromArgb(185, 28, 28);
+            }
+            else
+            {
+                lblKovetkezo.Text = "A bizonylatszámot a rögzítéskor kapja.";
+                lblKovetkezo.ForeColor = Color.FromArgb(107, 114, 128);
+            }
+        }
+
+        private async Task BizonylatNyomtatasa(int id)
+        {
+            try
+            {
+                Bizonylat b = await ApiKliens.BizonylatLekerese(id);
+                BizonylatNyomtato.Elonezet(b, this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nem sikerült betölteni a bizonylatot", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private int Beolvas(TextBox txt)
         {
             int osszeg;
@@ -191,6 +229,7 @@ namespace DesktopApp.Forms
 
             pnlUtalasSor.Visible = mod == "mixed";
             pnlKeszpenzSor.Visible = mod != "transfer";
+            flpMezok.PerformLayout();
             Szamolas();
         }
 
@@ -293,6 +332,7 @@ namespace DesktopApp.Forms
 
             await DiakokBetoltese();
             await LeadasokSzama();
+            await AdatokEllenorzese();
             txtDiakKereses.Focus();
         }
 
@@ -486,6 +526,12 @@ namespace DesktopApp.Forms
 
         private async void btnRogzites_Click(object sender, EventArgs e)
         {
+            if (hianyzoAdatok.Count > 0)
+            {
+                MessageBox.Show("Nem állítható ki bizonylat, mert hiányoznak az iskola adatai: " + string.Join(", ", hianyzoAdatok) + "." + Environment.NewLine + Environment.NewLine
+                    + "Amíg ezek nincsenek megadva, a pénztár nem rögzít befizetést.", "Hiányzó iskolai adatok", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (kivalasztottDiak == null)
             {
                 MessageBox.Show("Előbb válassz diákot.", "Befizetés", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -555,7 +601,11 @@ namespace DesktopApp.Forms
                 {
                     uzenet += Environment.NewLine + "Visszajáró: " + Ft(visszajaro);
                 }
-                MessageBox.Show(uzenet, "Befizetés rögzítve", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                uzenet += Environment.NewLine + Environment.NewLine + "Nyomtatod a bizonylatot?";
+                if (MessageBox.Show(uzenet, "Befizetés rögzítve", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                {
+                    await BizonylatNyomtatasa(b.Id);
+                }
 
                 d.Hatralek = Math.Max(d.Hatralek - b.Osszeg, 0);
                 UrlapTorlese();

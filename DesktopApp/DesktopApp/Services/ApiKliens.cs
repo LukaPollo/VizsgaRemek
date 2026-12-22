@@ -409,5 +409,15 @@ namespace DesktopApp.Services
             string json = await Post("cashdesk/handovers/" + id + "/reject", adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<Bizonylat> BizonylatLekerese(int id)
+        {
+            string json = await Get("cashdesk/receipts/" + id);
+            return JsonConvert.DeserializeObject<Bizonylat>(json);
+        }
+        public static async Task<PenztarAllapot> PenztarAllapotLekerese()
+        {
+            string json = await Get("cashdesk/status");
+            return JsonConvert.DeserializeObject<PenztarAllapot>(json);
+        }
     }
 }

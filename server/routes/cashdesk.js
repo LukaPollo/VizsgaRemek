@@ -28,6 +28,32 @@ async function kovetkezoSzam(kapcsolat, intezmenyId) {
     return ev + '/' + String(utolso + 1).padStart(6, '0');
 }
 
+async function hianyzoAdatok(kapcsolat, intezmenyId) {
+    const [sorok] = await kapcsolat.query('SELECT name, foundation_name, address, tax_number FROM institutions WHERE id = ?', [intezmenyId]);
+    const i = sorok[0];
+    const ures = ertek => !ertek || ertek.trim() === '';
+    const hiany = [];
+    if (ures(i.name)) hiany.push('iskola neve');
+    if (ures(i.foundation_name)) hiany.push('alapítvány neve');
+    if (ures(i.address)) hiany.push('cím');
+    if (ures(i.tax_number)) hiany.push('adószám');
+    return hiany;
+}
+
+function hianyUzenet(hiany) {
+    return 'Nem állítható ki bizonylat, mert hiányoznak az iskola adatai: ' + hiany.join(', ') + '.';
+}
+
+router.get('/status', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const hiany = await hianyzoAdatok(pool, req.user.institutionId);
+        res.json({ hianyzik: hiany });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 router.get('/students/:id/open-items', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [diak] = await pool.query('SELECT id FROM students WHERE id = ? AND institution_id = ?', [req.params.id, req.user.institutionId]);
@@ -81,6 +107,12 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         await kapcsolat.beginTransaction();
 
+        const hiany = await hianyzoAdatok(kapcsolat, req.user.institutionId);
+        if (hiany.length > 0) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: hianyUzenet(hiany) });
+        }
+
         const [diak] = await kapcsolat.query(`SELECT id FROM students WHERE id = ? AND institution_id = ?`, [diakId, req.user.institutionId]);
         if (diak.length === 0) {
             await kapcsolat.rollback();
@@ -128,6 +160,37 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
         res.status(500).json({ error: 'Szerverhiba' });
     } finally {
         kapcsolat.release();
+    }
+});
+
+router.get('/receipts/:id', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const [fej] = await pool.query(`SELECT r.id, r.number AS szam, DATE_FORMAT(r.created_at, '%Y. %m. %d. %H:%i') AS datum,
+                r.cash_amount AS keszpenz, r.transfer_amount AS utalas, r.note AS megjegyzes, r.source AS forras, r.handover_id AS leadasId,
+                DATE_FORMAT(r.cancelled_at, '%Y. %m. %d. %H:%i') AS sztornozva, r.cancel_reason AS sztornoOka,
+                s.name AS diak, s.public_code AS kod, IFNULL(c.name, '–') AS osztaly, u.name AS rogzitette,
+                i.name AS iskola, i.foundation_name AS alapitvany, i.address AS cim, i.tax_number AS adoszam
+            FROM receipts r
+            JOIN students s ON s.id = r.student_id
+            LEFT JOIN classes c ON c.id = s.class_id
+            JOIN users u ON u.id = r.recorded_by
+            JOIN institutions i ON i.id = r.institution_id
+            WHERE r.id = ? AND r.institution_id = ?`, [req.params.id, req.user.institutionId]);
+        if (fej.length === 0) {
+            return res.status(404).json({ error: 'A bizonylat nem található.' });
+        }
+
+        const [tetelek] = await pool.query(`SELECT rq.title AS cim, p.cash_amount AS keszpenz, p.transfer_amount AS utalas
+            FROM payments p
+            JOIN obligations o ON o.id = p.obligation_id
+            JOIN requests rq ON rq.id = o.request_id
+            WHERE p.receipt_id = ?
+            ORDER BY p.id`, [req.params.id]);
+
+        res.json({ ...fej[0], tetelek: tetelek });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
     }
 });
 
@@ -182,6 +245,12 @@ router.post('/handovers/:id/accept', bejelentkezve, csakAdmin, async (req, res) 
     const kapcsolat = await pool.getConnection();
     try {
         await kapcsolat.beginTransaction();
+
+        const hiany = await hianyzoAdatok(kapcsolat, req.user.institutionId);
+        if (hiany.length > 0) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: hianyUzenet(hiany) });
+        }
 
         const [leadasok] = await kapcsolat.query(`SELECT id, expected_amount, status FROM cash_handovers WHERE id = ? AND institution_id = ? FOR UPDATE`, [req.params.id, req.user.institutionId]);
         if (leadasok.length === 0) {

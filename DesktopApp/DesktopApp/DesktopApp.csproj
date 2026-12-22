@@ -78,9 +78,11 @@
     <Compile Include="DTO\Kerelmek\TargyHaladas.cs" />
     <Compile Include="DTO\Kerelmek\Termek.cs" />
     <Compile Include="DTO\Kerelmek\Valtozat.cs" />
+    <Compile Include="DTO\Penztar\Bizonylat.cs" />
     <Compile Include="DTO\Penztar\Leadas.cs" />
     <Compile Include="DTO\Penztar\LeadasTetel.cs" />
     <Compile Include="DTO\Penztar\NyitottTetel.cs" />
+    <Compile Include="DTO\Penztar\PenztarAllapot.cs" />
     <Compile Include="DTO\Penztar\RogzitettBizonylat.cs" />
     <Compile Include="Forms\Diakok\ArchivalasForm.cs">
       <SubType>Form</SubType>
@@ -222,6 +224,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Services\ApiKliens.cs" />
+    <Compile Include="Services\BizonylatNyomtato.cs" />
     <Compile Include="Services\Munkamenet.cs" />
     <Compile Include="Services\Segedek.cs" />
     <EmbeddedResource Include="Forms\Diakok\ArchivalasForm.resx">
