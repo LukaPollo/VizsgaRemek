@@ -168,6 +168,7 @@
             this.btnLeadasok.TabIndex = 0;
             this.btnLeadasok.Text = "Leadások";
             this.btnLeadasok.UseVisualStyleBackColor = false;
+            this.btnLeadasok.Click += new System.EventHandler(this.btnLeadasok_Click);
             //
             // tlpFo
             //

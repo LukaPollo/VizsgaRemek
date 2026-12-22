@@ -145,6 +145,19 @@ namespace DesktopApp.Forms
             }
         }
 
+        private async Task LeadasokSzama()
+        {
+            try
+            {
+                List<Leadas> leadasok = await ApiKliens.LeadasokLekerese();
+                btnLeadasok.Text = leadasok.Count > 0 ? "Leadások (" + leadasok.Count + ")" : "Leadások";
+            }
+            catch (Exception)
+            {
+                btnLeadasok.Text = "Leadások";
+            }
+        }
+
         private int Beolvas(TextBox txt)
         {
             int osszeg;
@@ -273,6 +286,7 @@ namespace DesktopApp.Forms
             KattintasFigyelese(this);
 
             await DiakokBetoltese();
+            await LeadasokSzama();
             txtDiakKereses.Focus();
         }
 
@@ -427,6 +441,20 @@ namespace DesktopApp.Forms
             sor.Cells[colTJelol.Index].Value = osszeg > 0;
             betoltes = false;
             Osszesites();
+        }
+
+        private async void btnLeadasok_Click(object sender, EventArgs e)
+        {
+            using (LeadasokForm ablak = new LeadasokForm())
+            {
+                ablak.ShowDialog(this);
+            }
+
+            await LeadasokSzama();
+            if (kivalasztottDiak != null)
+            {
+                DiakBetoltese(kivalasztottDiak);
+            }
         }
 
         private void btnKeszpenz_Click(object sender, EventArgs e)

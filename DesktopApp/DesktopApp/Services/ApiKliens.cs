@@ -389,5 +389,25 @@ namespace DesktopApp.Services
             string json = await Post("cashdesk/receipts", adatok);
             return JsonConvert.DeserializeObject<RogzitettBizonylat>(json);
         }
+        public static async Task<List<Leadas>> LeadasokLekerese()
+        {
+            string json = await Get("cashdesk/handovers");
+            return JsonConvert.DeserializeObject<List<Leadas>>(json);
+        }
+        public static async Task<List<LeadasTetel>> LeadasTetelei(int id)
+        {
+            string json = await Get("cashdesk/handovers/" + id + "/items");
+            return JsonConvert.DeserializeObject<List<LeadasTetel>>(json);
+        }
+        public static async Task<string> LeadasAtvetele(int id, object adatok)
+        {
+            string json = await Post("cashdesk/handovers/" + id + "/accept", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<string> LeadasVisszadobasa(int id, object adatok)
+        {
+            string json = await Post("cashdesk/handovers/" + id + "/reject", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

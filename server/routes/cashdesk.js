@@ -102,7 +102,9 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
         }
 
         const szam = await kovetkezoSzam(kapcsolat, req.user.institutionId);
-        const [bizonylat] = await kapcsolat.query(`INSERT INTO receipts (institution_id, number, student_id, cash_amount, transfer_amount, note, source, recorded_by) VALUES (?, ?, ?, ?, ?, ?, 'desk', ?)`, [req.user.institutionId, szam, diakId, keszpenz, utalas, megjegyzesErtek || null, req.user.userId]);
+        const [bizonylat] = await kapcsolat.query(`INSERT INTO receipts (institution_id, number, student_id, cash_amount, transfer_amount, note, source, recorded_by)
+            VALUES (?, ?, ?, ?, ?, ?, 'desk', ?)`,
+            [req.user.institutionId, szam, diakId, keszpenz, utalas, megjegyzesErtek || null, req.user.userId]);
 
         let maradekKeszpenz = keszpenz;
         for (const t of tetelek) {
@@ -120,6 +122,165 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
 
         await kapcsolat.commit();
         res.status(201).json({ id: bizonylat.insertId, szam: szam, osszeg: osszesen, message: 'A befizetés rögzítve: ' + szam });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
+router.get('/handovers', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const [sorok] = await pool.query(`SELECT h.id, u.name AS tanar, c.name AS osztaly, h.expected_amount AS osszeg, h.note AS megjegyzes,
+                DATE_FORMAT(h.submitted_at, '%Y. %m. %d. %H:%i') AS leadva,
+                (SELECT COUNT(DISTINCT o.student_id) FROM collections co JOIN obligations o ON o.id = co.obligation_id
+                    WHERE co.handover_id = h.id AND co.cancelled_at IS NULL) AS diakok
+            FROM cash_handovers h
+            JOIN users u ON u.id = h.teacher_id
+            JOIN classes c ON c.id = h.class_id
+            WHERE h.institution_id = ? AND h.status = 'submitted'
+            ORDER BY h.submitted_at`, [req.user.institutionId]);
+        res.json(sorok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.get('/handovers/:id/items', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const [leadas] = await pool.query('SELECT id FROM cash_handovers WHERE id = ? AND institution_id = ?', [req.params.id, req.user.institutionId]);
+        if (leadas.length === 0) {
+            return res.status(404).json({ error: 'A leadás nem található.' });
+        }
+
+        const [sorok] = await pool.query(`SELECT co.id, s.name AS diak, r.title AS kerelem, co.amount AS osszeg,
+                DATE_FORMAT(co.collected_at, '%Y. %m. %d.') AS beszedve
+            FROM collections co
+            JOIN obligations o ON o.id = co.obligation_id
+            JOIN students s ON s.id = o.student_id
+            JOIN requests r ON r.id = o.request_id
+            WHERE co.handover_id = ? AND co.cancelled_at IS NULL
+            ORDER BY s.name, r.title`, [req.params.id]);
+        res.json(sorok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/handovers/:id/accept', bejelentkezve, csakAdmin, async (req, res) => {
+    const { szamolt, indoklas } = req.body;
+    const indoklasErtek = indoklas ? indoklas.trim() : '';
+
+    if (!Number.isInteger(szamolt) || szamolt < 0) {
+        return res.status(400).json({ error: 'Add meg a megszámolt összeget.' });
+    }
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        await kapcsolat.beginTransaction();
+
+        const [leadasok] = await kapcsolat.query(`SELECT id, expected_amount, status FROM cash_handovers WHERE id = ? AND institution_id = ? FOR UPDATE`, [req.params.id, req.user.institutionId]);
+        if (leadasok.length === 0) {
+            await kapcsolat.rollback();
+            return res.status(404).json({ error: 'A leadás nem található.' });
+        }
+        const h = leadasok[0];
+        if (h.status !== 'submitted') {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'Ezt a leadást már feldolgozták.' });
+        }
+        if (szamolt !== h.expected_amount && indoklasErtek.length < 3) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'Eltérésnél add meg az okát.' });
+        }
+
+        const [beszedesek] = await kapcsolat.query(`SELECT co.obligation_id, co.amount, o.student_id, o.due_amount, o.discount, o.paid_amount, o.with_teacher
+            FROM collections co
+            JOIN obligations o ON o.id = co.obligation_id
+            WHERE co.handover_id = ? AND co.cancelled_at IS NULL`, [h.id]);
+        if (beszedesek.length === 0) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'Ebben a leadásban nincs beszedés.' });
+        }
+
+        const diakok = {};
+        for (const b of beszedesek) {
+            if (!diakok[b.student_id]) {
+                diakok[b.student_id] = {};
+            }
+            const kotelezettsegek = diakok[b.student_id];
+            if (!kotelezettsegek[b.obligation_id]) {
+                kotelezettsegek[b.obligation_id] = { ...b, osszeg: 0 };
+            }
+            kotelezettsegek[b.obligation_id].osszeg += b.amount;
+        }
+
+        const szamok = [];
+        for (const diakId of Object.keys(diakok)) {
+            const lista = Object.values(diakok[diakId]);
+            const osszeg = lista.reduce((s, o) => s + o.osszeg, 0);
+            const szam = await kovetkezoSzam(kapcsolat, req.user.institutionId);
+
+            const [bizonylat] = await kapcsolat.query(`INSERT INTO receipts (institution_id, number, student_id, cash_amount, transfer_amount, note, source, handover_id, recorded_by)
+                VALUES (?, ?, ?, ?, 0, ?, 'handover', ?, ?)`,
+                [req.user.institutionId, szam, diakId, osszeg, 'Ofői leadás #' + h.id, h.id, req.user.userId]);
+
+            for (const o of lista) {
+                await kapcsolat.query('INSERT INTO payments (receipt_id, obligation_id, cash_amount, transfer_amount) VALUES (?, ?, ?, 0)',
+                    [bizonylat.insertId, o.obligation_id, o.osszeg]);
+
+                const uj = { ...o, with_teacher: Math.max(o.with_teacher - o.osszeg, 0) };
+                await kapcsolat.query('UPDATE obligations SET with_teacher = ?, status = ? WHERE id = ?',
+                    [uj.with_teacher, ujStatusz(uj, o.discount), o.obligation_id]);
+            }
+            szamok.push(szam);
+        }
+
+        const elteres = szamolt !== h.expected_amount;
+        await kapcsolat.query(`UPDATE cash_handovers SET status = ?, counted_amount = ?, difference_reason = ?, received_by = ?, received_at = NOW() WHERE id = ?`,
+            [elteres ? 'accepted_with_difference' : 'accepted', szamolt, elteres ? indoklasErtek : null, req.user.userId, h.id]);
+
+        await kapcsolat.commit();
+        res.json({ message: 'A leadás átvéve, ' + szamok.length + ' bizonylat készült (' + szamok[0] + (szamok.length > 1 ? ' – ' + szamok[szamok.length - 1] : '') + ').' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
+router.post('/handovers/:id/reject', bejelentkezve, csakAdmin, async (req, res) => {
+    const indoklasErtek = req.body.indoklas ? req.body.indoklas.trim() : '';
+    if (indoklasErtek.length < 3) {
+        return res.status(400).json({ error: 'Add meg, miért dobod vissza a leadást.' });
+    }
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        await kapcsolat.beginTransaction();
+
+        const [leadasok] = await kapcsolat.query(`SELECT id, status FROM cash_handovers WHERE id = ? AND institution_id = ? FOR UPDATE`, [req.params.id, req.user.institutionId]);
+        if (leadasok.length === 0) {
+            await kapcsolat.rollback();
+            return res.status(404).json({ error: 'A leadás nem található.' });
+        }
+        if (leadasok[0].status !== 'submitted') {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'Ezt a leadást már feldolgozták.' });
+        }
+
+        await kapcsolat.query(`UPDATE cash_handovers SET status = 'rejected', difference_reason = ?, received_by = ?, received_at = NOW() WHERE id = ?`,
+            [indoklasErtek, req.user.userId, req.params.id]);
+        await kapcsolat.query('UPDATE collections SET handover_id = NULL WHERE handover_id = ?', [req.params.id]);
+
+        await kapcsolat.commit();
+        res.json({ message: 'A leadás visszadobva. A pénz az osztályfőnöknél marad, újra leadhatja.' });
     } catch (err) {
         await kapcsolat.rollback();
         console.error(err);
