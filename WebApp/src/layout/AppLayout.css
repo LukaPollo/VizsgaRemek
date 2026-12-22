@@ -1,0 +1,94 @@
+/* Tanári felület kerete */
+.side {
+  width: 240px;
+  flex: none;
+  flex-direction: column;
+  padding: 20px 14px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+}
+
+.side .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.side .nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.side .nav-pills {
+  --bs-nav-link-color: var(--ink);
+  --bs-nav-link-hover-color: var(--ink);
+  --bs-nav-pills-link-active-color: var(--blued);
+  --bs-nav-pills-link-active-bg: var(--bluebg);
+}
+
+.side .nav-link {
+  min-height: 42px;
+}
+
+.side .nav-link.active {
+  font-weight: 600;
+}
+
+.cnt {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.abar {
+  padding: 12px clamp(18px, 3vw, 36px);
+}
+
+.bell {
+  width: 44px;
+  height: 44px;
+}
+
+.abar .btn {
+  min-height: 40px;
+}
+
+.inner {
+  padding: clamp(18px, 3vw, 36px);
+}
+
+@media (max-width: 820px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .side {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .side .nav {
+    flex-direction: row;
+  }
+
+  .side .nav-link {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .side .logo,
+  .side .who,
+  .side .side-sep {
+    display: none;
+  }
+
+  .cnt {
+    flex: 1 1 auto;
+  }
+}

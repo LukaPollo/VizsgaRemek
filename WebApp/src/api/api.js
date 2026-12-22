@@ -19,10 +19,12 @@ async function request(path, options = {}) {
   const data = await res.json().catch(() => null)
 
   //error handling
-  if (!res.ok) {
-    const message = typeof data?.error === 'string' ? data.error : data?.error?.message
-    throw new Error(message || 'Hiba történt a kérés során.')
-  }
+if (!res.ok) {
+  const message = typeof data?.error === 'string' ? data.error : data?.error?.message
+  const error = new Error(message || 'Hiba történt a kérés során.')
+  error.status = res.status
+  throw error
+}
 
   return data
 }
