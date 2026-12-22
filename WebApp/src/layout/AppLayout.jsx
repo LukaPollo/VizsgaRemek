@@ -3,14 +3,72 @@ import { getUser, clearSession } from '../api/auth'
 import './AppLayout.css'
 
 function initials(name) {
-  return String(name || '').split(' ').filter(Boolean).map((part) => part[0]).slice(0, 2).join('').toUpperCase()
+  if (!name) {
+    return ''
+  }
+
+  const parts = name.split(' ')
+  let result = ''
+
+  for (const part of parts) {
+    if (part && result.length < 2) {
+      result = result + part[0]
+    }
+  }
+
+  return result.toUpperCase()
 }
 
 export default function AppLayout() {
   const navigate = useNavigate()
   const session = getUser()
-  const user = session?.user
-  const institution = session?.institution
+
+  let user = null
+  let institution = null
+  if (session) {
+    user = session.user
+    institution = session.institution
+  }
+
+  let institutionName = 'Oktatási Pénzügykezelő'
+  let institutionShortName = 'Tanári felület'
+  if (institution) {
+    if (institution.name) {
+      institutionName = institution.name
+    }
+    if (institution.shortName) {
+      institutionShortName = institution.shortName
+    }
+  }
+
+  let userName = 'Tanár'
+  let userEmail = ''
+  let userInitials = ''
+  let schoolYear = ''
+
+  if (user) {
+    if (user.name) {
+      userName = user.name
+      userInitials = initials(user.name)
+    }
+    if (user.email) {
+      userEmail = user.email
+    }
+  }
+
+  if (session && session.schoolYear) {
+    schoolYear = session.schoolYear
+  }
+
+  let emailLine = null
+  if (userEmail) {
+    emailLine = <span className="d-block text-body-secondary">{userEmail}</span>
+  }
+
+  let schoolYearLine = null
+  if (schoolYear) {
+    schoolYearLine = <span className="d-block text-body-secondary">{schoolYear}</span>
+  }
 
   function handleLogout() {
     clearSession()
@@ -27,7 +85,7 @@ export default function AppLayout() {
           <i>OP</i>
           <span>
             Tanári felület
-            <small>{institution?.name || 'Oktatási Pénzügykezelő'}</small>
+            <small>{institutionName}</small>
           </span>
         </NavLink>
 
@@ -100,18 +158,16 @@ export default function AppLayout() {
         </div>
 
         <div className="who mt-auto border-top pt-3 px-2 small">
-          <b className="d-block">{user?.name || 'Tanár'}</b>
-          {user?.email && <span className="d-block text-body-secondary">{user.email}</span>}
-          {session?.schoolYear && (
-            <span className="d-block text-body-secondary">{session.schoolYear}</span>
-          )}
+          <b className="d-block">{userName}</b>
+          {emailLine}
+          {schoolYearLine}
         </div>
       </nav>
 
       <div className="cnt">
         <div className="abar d-flex flex-wrap gap-2 align-items-center justify-content-end bg-card border-bottom">
           <span className="abar-title d-none d-sm-inline me-auto text-body-secondary fw-semibold">
-            {institution?.shortName || 'Tanári felület'}
+            {institutionShortName}
           </span>
 
           <NavLink className="bell btn px-0" to="/tanar/app/ertesitesek" aria-label="Értesítések">
@@ -123,7 +179,7 @@ export default function AppLayout() {
             to="/tanar/app/profil"
             aria-label="Profil"
           >
-            {initials(user?.name)}
+            {userInitials}
           </NavLink>
 
           <button

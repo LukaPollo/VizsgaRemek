@@ -71,6 +71,7 @@ router.post('/login', loginKorlat, async (req, res) => {
         if (tanevek.length > 0) {
             tanev = tanevek[0].title;
         }
+        
 
         const token = jwt.sign({ userId: u.id, institutionId: u.institution_id, role: u.role }, process.env.JWT_SECRET, { expiresIn: '8h' });
 

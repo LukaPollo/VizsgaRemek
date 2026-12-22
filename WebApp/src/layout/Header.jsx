@@ -8,6 +8,16 @@ export default function Header() {
     setOpen(false)
   }
 
+  let menuLabel = 'Menü megnyitása'
+  let menuIcon = 'bi bi-list'
+  let navClass = 'collapse navbar-collapse'
+
+  if (open) {
+    menuLabel = 'Menü bezárása'
+    menuIcon = 'bi bi-x-lg'
+    navClass = 'collapse navbar-collapse show'
+  }
+
   return (
     <header className="top sticky-top border-bottom">
       <div className="container">
@@ -27,15 +37,15 @@ export default function Header() {
           <button
             type="button"
             className="navbar-toggler bg-card p-2 fs-4"
-            aria-label={open ? 'Menü bezárása' : 'Menü megnyitása'}
+            aria-label={menuLabel}
             aria-expanded={open}
             aria-controls="public-nav"
             onClick={() => setOpen(!open)}
           >
-            <i className={open ? 'bi bi-x-lg' : 'bi bi-list'} aria-hidden="true"></i>
+            <i className={menuIcon} aria-hidden="true"></i>
           </button>
 
-          <div id="public-nav" className={`collapse navbar-collapse ${open ? 'show' : ''}`}>
+          <div id="public-nav" className={navClass}>
             <div className="navbar-nav ms-lg-auto align-items-lg-center gap-1 py-2 py-lg-0">
               <NavLink className="nav-link rounded-1" to="/" end onClick={closeMenu}>
                 Főoldal

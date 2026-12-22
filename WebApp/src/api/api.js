@@ -7,24 +7,35 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1'
 async function request(path, options = {}) {
   const token = getAccessToken()
 
+  const headers = {
+    'Content-Type': 'application/json',
+    ...options.headers
+  }
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
+  }
+
   const res = await fetch(BASE_URL + path, {
     ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers
-    }
+    headers
   })
 
   const data = await res.json().catch(() => null)
 
   //error handling
-if (!res.ok) {
-  const message = typeof data?.error === 'string' ? data.error : data?.error?.message
-  const error = new Error(message || 'Hiba történt a kérés során.')
-  error.status = res.status
-  throw error
-}
+  if (!res.ok) {
+    let message = 'Hiba történt a kérés során.'
+    if (data && data.error) {
+      if (typeof data.error === 'string') {
+        message = data.error
+      } else if (data.error.message) {
+        message = data.error.message
+      }
+    }
+    const error = new Error(message)
+    error.status = res.status
+    throw error
+  }
 
   return data
 }

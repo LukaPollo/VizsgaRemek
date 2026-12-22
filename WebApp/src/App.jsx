@@ -32,11 +32,11 @@ import PrintListPage from './pages/PrintListPage'
 import './App.css'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const location = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [location.pathname])
 
   return null
 }

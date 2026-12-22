@@ -3,8 +3,8 @@ import PagePlaceholder from '../components/PagePlaceholder'
 export default function ForgotPasswordPage() {
   return (
     <PagePlaceholder
-      title="ForgotPasswordPage"
-      description="A forgot password page majd ide kerul"
+      title="ForgotPassword"
+      description="A forgotpassword page ide kerül majd."
     />
   )
 }

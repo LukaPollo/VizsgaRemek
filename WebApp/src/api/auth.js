@@ -8,27 +8,51 @@ function clearStorage(storage) {
   storage.removeItem(LEGACY_REFRESH_KEY)
 }
 
-export function saveSession({ token, user, institution, schoolYear } = {}, remember = true) {
-  if (typeof token !== 'string' || !token) {
+export function saveSession(data, remember = true) {
+  if (!data || typeof data.token !== 'string' || !data.token) {
     throw new Error('A belépési válasz nem tartalmaz érvényes tokent.')
   }
 
   clearSession()
 
-  const storage = remember ? localStorage : sessionStorage
-  storage.setItem(TOKEN_KEY, token)
-  storage.setItem(USER_KEY, JSON.stringify({ user, institution, schoolYear }))
+  let storage = sessionStorage
+  if (remember) {
+    storage = localStorage
+  }
+
+  storage.setItem(TOKEN_KEY, data.token)
+  storage.setItem(
+    USER_KEY,
+    JSON.stringify({
+      user: data.user,
+      institution: data.institution,
+      schoolYear: data.schoolYear,
+    }),
+  )
 }
 
 export function getAccessToken() {
-  const token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY)
-  return token && token !== 'undefined' && token !== 'null' ? token : null
+  let token = localStorage.getItem(TOKEN_KEY)
+  if (!token) {
+    token = sessionStorage.getItem(TOKEN_KEY)
+  }
+
+  if (!token || token === 'undefined' || token === 'null') {
+    return null
+  }
+
+  return token
 }
 
 // returns { user, institution, schoolYear }
 export function getUser() {
-  const raw = localStorage.getItem(USER_KEY) || sessionStorage.getItem(USER_KEY)
-  if (!raw) return null
+  let raw = localStorage.getItem(USER_KEY)
+  if (!raw) {
+    raw = sessionStorage.getItem(USER_KEY)
+  }
+  if (!raw) {
+    return null
+  }
 
   try {
     return JSON.parse(raw)
@@ -43,5 +67,8 @@ export function clearSession() {
 }
 
 export function isLoggedIn() {
-  return !!getAccessToken()
+  if (getAccessToken()) {
+    return true
+  }
+  return false
 }
