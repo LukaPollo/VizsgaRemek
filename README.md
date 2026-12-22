@@ -2,6 +2,16 @@
 
 **Trello**: https://trello.com/b/elf2HtpA
 
+### Trello Labels
+* 🟢 `WebApp` (UI / Styling)
+* 🟡 `WebApp` (Logic / API / Auth)
+* 🔵 `DesktopApp`
+* 🟣 `MobileApp`
+* 🟠 `Server` & `Database`
+* 🔴 `Testing / Bug`
+* ⚪ `Docs / Assets`
+
+
 ## Fejlesztők
 
 - **Luka Podiashvili** – web alkalmazás (frontend, backend) és PWA mobilalkalmazás (frontend, backend)
