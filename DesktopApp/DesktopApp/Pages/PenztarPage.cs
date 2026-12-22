@@ -147,15 +147,21 @@ namespace DesktopApp.Forms
 
         private async Task LeadasokSzama()
         {
+            int db = 0;
             try
             {
                 List<Leadas> leadasok = await ApiKliens.LeadasokLekerese();
-                btnLeadasok.Text = leadasok.Count > 0 ? "Leadások (" + leadasok.Count + ")" : "Leadások";
+                db = leadasok.Count;
             }
             catch (Exception)
             {
-                btnLeadasok.Text = "Leadások";
+                db = 0;
             }
+
+            btnLeadasok.Text = db > 0 ? "Leadások (" + db + ")" : "Leadások";
+            btnLeadasok.ForeColor = db > 0 ? Color.FromArgb(185, 28, 28) : Color.FromArgb(31, 41, 55);
+            btnLeadasok.FlatAppearance.BorderColor = db > 0 ? Color.FromArgb(185, 28, 28) : Color.FromArgb(217, 221, 229);
+            btnLeadasok.Font = new Font(btnLeadasok.Font, db > 0 ? FontStyle.Bold : FontStyle.Regular);
         }
 
         private int Beolvas(TextBox txt)

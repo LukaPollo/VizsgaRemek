@@ -1,7 +1,21 @@
 -- Teszt: egy ofői leadás szimulálása (amíg a webes felület nincs kész).
 -- Az osztály nevét írd át, ha kell. Az osztálynak kell, hogy legyen ofője és nyitott kérelme.
-SET @osztaly = (SELECT c.id FROM classes c JOIN school_years sy ON sy.id = c.school_year_id WHERE c.name = '9.A' AND sy.is_active = TRUE LIMIT 1);
-SET @tanar = (SELECT user_id FROM class_teachers WHERE class_id = @osztaly AND is_deputy = FALSE LIMIT 1);
+SET @iskola = 2;
+
+SET @osztaly = (SELECT s.class_id
+  FROM obligations o
+  JOIN students s ON s.id = o.student_id
+  JOIN requests r ON r.id = o.request_id
+  JOIN school_years sy ON sy.id = r.school_year_id
+  WHERE sy.institution_id = @iskola AND r.state = 'open' AND r.teacher_can_collect = TRUE
+    AND o.status IN ('open', 'partial') AND o.paid_amount + o.discount + 2000 <= o.due_amount
+  LIMIT 1);
+
+SET @tanar = COALESCE(
+  (SELECT user_id FROM class_teachers WHERE class_id = @osztaly ORDER BY is_deputy LIMIT 1),
+  (SELECT id FROM users WHERE institution_id = @iskola AND role = 'teacher' LIMIT 1),
+  (SELECT id FROM users WHERE institution_id = @iskola AND role = 'admin' LIMIT 1)
+);
 
 CREATE TEMPORARY TABLE teszt_kot AS
 SELECT o.id, 2000 AS osszeg
