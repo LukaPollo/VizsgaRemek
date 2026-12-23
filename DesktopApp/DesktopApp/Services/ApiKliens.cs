@@ -419,5 +419,15 @@ namespace DesktopApp.Services
             string json = await Get("cashdesk/status");
             return JsonConvert.DeserializeObject<PenztarAllapot>(json);
         }
+        public static async Task<NapiForgalom> NapiForgalomLekerese(string nap)
+        {
+            string json = await Get("cashdesk/day?nap=" + nap);
+            return JsonConvert.DeserializeObject<NapiForgalom>(json);
+        }
+        public static async Task<string> NapLezarasa(object adatok)
+        {
+            string json = await Post("cashdesk/day/close", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
     }
 }

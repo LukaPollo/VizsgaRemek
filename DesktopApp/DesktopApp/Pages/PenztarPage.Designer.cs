@@ -36,7 +36,6 @@
             this.lblCim = new System.Windows.Forms.Label();
             this.flpJobbFelso = new System.Windows.Forms.FlowLayoutPanel();
             this.btnNapiZaras = new System.Windows.Forms.Button();
-            this.btnNapiForgalom = new System.Windows.Forms.Button();
             this.btnLeadasok = new System.Windows.Forms.Button();
             this.tlpFo = new System.Windows.Forms.TableLayoutPanel();
             this.pnlBefizetes = new System.Windows.Forms.Panel();
@@ -113,12 +112,11 @@
             this.flpJobbFelso.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.flpJobbFelso.AutoSize = true;
             this.flpJobbFelso.Controls.Add(this.btnNapiZaras);
-            this.flpJobbFelso.Controls.Add(this.btnNapiForgalom);
             this.flpJobbFelso.Controls.Add(this.btnLeadasok);
             this.flpJobbFelso.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpJobbFelso.Location = new System.Drawing.Point(982, 20);
+            this.flpJobbFelso.Location = new System.Drawing.Point(1060, 20);
             this.flpJobbFelso.Name = "flpJobbFelso";
-            this.flpJobbFelso.Size = new System.Drawing.Size(414, 34);
+            this.flpJobbFelso.Size = new System.Drawing.Size(336, 34);
             this.flpJobbFelso.TabIndex = 1;
             //
             // btnNapiZaras
@@ -129,29 +127,14 @@
             this.btnNapiZaras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNapiZaras.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnNapiZaras.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnNapiZaras.Location = new System.Drawing.Point(280, 0);
+            this.btnNapiZaras.Location = new System.Drawing.Point(142, 0);
             this.btnNapiZaras.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.btnNapiZaras.Name = "btnNapiZaras";
-            this.btnNapiZaras.Size = new System.Drawing.Size(130, 34);
-            this.btnNapiZaras.TabIndex = 2;
-            this.btnNapiZaras.Text = "Napi zárás";
+            this.btnNapiZaras.Size = new System.Drawing.Size(190, 34);
+            this.btnNapiZaras.TabIndex = 1;
+            this.btnNapiZaras.Text = "Napi forgalom és zárás";
             this.btnNapiZaras.UseVisualStyleBackColor = false;
-            //
-            // btnNapiForgalom
-            //
-            this.btnNapiForgalom.BackColor = System.Drawing.Color.White;
-            this.btnNapiForgalom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(221)))), ((int)(((byte)(229)))));
-            this.btnNapiForgalom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnNapiForgalom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNapiForgalom.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnNapiForgalom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnNapiForgalom.Location = new System.Drawing.Point(142, 0);
-            this.btnNapiForgalom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.btnNapiForgalom.Name = "btnNapiForgalom";
-            this.btnNapiForgalom.Size = new System.Drawing.Size(130, 34);
-            this.btnNapiForgalom.TabIndex = 1;
-            this.btnNapiForgalom.Text = "Napi forgalom";
-            this.btnNapiForgalom.UseVisualStyleBackColor = false;
+            this.btnNapiZaras.Click += new System.EventHandler(this.btnNapiZaras_Click);
             //
             // btnLeadasok
             //
@@ -821,7 +804,6 @@
         private System.Windows.Forms.Label lblCim;
         private System.Windows.Forms.FlowLayoutPanel flpJobbFelso;
         private System.Windows.Forms.Button btnNapiZaras;
-        private System.Windows.Forms.Button btnNapiForgalom;
         private System.Windows.Forms.Button btnLeadasok;
         private System.Windows.Forms.TableLayoutPanel tlpFo;
         private System.Windows.Forms.TableLayoutPanel tlpBal;

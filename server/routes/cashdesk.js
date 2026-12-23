@@ -40,6 +40,11 @@ async function hianyzoAdatok(kapcsolat, intezmenyId) {
     return hiany;
 }
 
+async function maLezarva(kapcsolat, intezmenyId) {
+    const [sorok] = await kapcsolat.query('SELECT id FROM cash_closings WHERE institution_id = ? AND day = CURDATE()', [intezmenyId]);
+    return sorok.length > 0;
+}
+
 function hianyUzenet(hiany) {
     return 'Nem állítható ki bizonylat, mert hiányoznak az iskola adatai: ' + hiany.join(', ') + '.';
 }
@@ -47,7 +52,8 @@ function hianyUzenet(hiany) {
 router.get('/status', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const hiany = await hianyzoAdatok(pool, req.user.institutionId);
-        res.json({ hianyzik: hiany });
+        const lezarva = await maLezarva(pool, req.user.institutionId);
+        res.json({ hianyzik: hiany, maLezarva: lezarva });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Szerverhiba' });
@@ -111,6 +117,10 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
         if (hiany.length > 0) {
             await kapcsolat.rollback();
             return res.status(400).json({ error: hianyUzenet(hiany) });
+        }
+        if (await maLezarva(kapcsolat, req.user.institutionId)) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'A mai pénztári nap már le van zárva, ma már nem rögzíthető bizonylat.' });
         }
 
         const [diak] = await kapcsolat.query(`SELECT id FROM students WHERE id = ? AND institution_id = ?`, [diakId, req.user.institutionId]);
@@ -194,6 +204,92 @@ router.get('/receipts/:id', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.get('/day', bejelentkezve, csakAdmin, async (req, res) => {
+    const nap = /^\d{4}-\d{2}-\d{2}$/.test(req.query.nap || '') ? req.query.nap : null;
+    if (!nap) {
+        return res.status(400).json({ error: 'Hibás dátum.' });
+    }
+
+    try {
+        const [bizonylatok] = await pool.query(`SELECT r.id, r.number AS szam, DATE_FORMAT(r.created_at, '%H:%i') AS ido,
+                s.name AS diak, r.cash_amount AS keszpenz, r.transfer_amount AS utalas, r.source AS forras,
+                r.cancelled_at IS NOT NULL AS sztornozott
+            FROM receipts r
+            JOIN students s ON s.id = r.student_id
+            WHERE r.institution_id = ? AND DATE(r.created_at) = ?
+            ORDER BY r.created_at, r.id`, [req.user.institutionId, nap]);
+
+        const lista = bizonylatok.map(b => ({ ...b, sztornozott: b.sztornozott === 1 }));
+        const ervenyes = lista.filter(b => !b.sztornozott);
+        const osszeg = (feltetel, mezo) => ervenyes.filter(feltetel).reduce((s, b) => s + b[mezo], 0);
+
+        const [zarasok] = await pool.query(`SELECT z.expected_cash AS vart, z.counted_cash AS szamolt, z.note AS megjegyzes,
+                u.name AS lezarta, DATE_FORMAT(z.created_at, '%Y. %m. %d. %H:%i') AS idopont
+            FROM cash_closings z
+            JOIN users u ON u.id = z.closed_by
+            WHERE z.institution_id = ? AND z.day = ?`, [req.user.institutionId, nap]);
+
+        const [ma] = await pool.query('SELECT DATE_FORMAT(CURDATE(), \'%Y-%m-%d\') AS ma');
+
+        res.json({
+            bizonylatok: lista,
+            penztarKeszpenz: osszeg(b => b.forras === 'desk', 'keszpenz'),
+            penztarUtalas: osszeg(b => b.forras === 'desk', 'utalas'),
+            leadasKeszpenz: osszeg(b => b.forras === 'handover', 'keszpenz'),
+            darab: ervenyes.length,
+            sztornoDarab: lista.length - ervenyes.length,
+            zaras: zarasok.length > 0 ? zarasok[0] : null,
+            jovobeli: nap > ma[0].ma
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/day/close', bejelentkezve, csakAdmin, async (req, res) => {
+    const { nap, szamolt, megjegyzes } = req.body;
+    const megjegyzesErtek = megjegyzes ? megjegyzes.trim() : '';
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nap || '')) {
+        return res.status(400).json({ error: 'Hibás dátum.' });
+    }
+    if (!Number.isInteger(szamolt) || szamolt < 0) {
+        return res.status(400).json({ error: 'Add meg a megszámolt készpénzt.' });
+    }
+
+    try {
+        const [ma] = await pool.query('SELECT DATE_FORMAT(CURDATE(), \'%Y-%m-%d\') AS ma');
+        if (nap > ma[0].ma) {
+            return res.status(400).json({ error: 'Jövőbeli napot nem lehet lezárni.' });
+        }
+
+        const [zarasok] = await pool.query('SELECT id FROM cash_closings WHERE institution_id = ? AND day = ?', [req.user.institutionId, nap]);
+        if (zarasok.length > 0) {
+            return res.status(400).json({ error: 'Ez a nap már le van zárva.' });
+        }
+
+        const [vartSor] = await pool.query(`SELECT IFNULL(SUM(cash_amount), 0) AS vart FROM receipts
+            WHERE institution_id = ? AND DATE(created_at) = ? AND cancelled_at IS NULL`, [req.user.institutionId, nap]);
+        const vart = Number(vartSor[0].vart);
+
+        if (szamolt !== vart && megjegyzesErtek.length < 3) {
+            return res.status(400).json({ error: 'Eltérésnél add meg az okát a megjegyzésben.' });
+        }
+
+        await pool.query(`INSERT INTO cash_closings (institution_id, day, expected_cash, counted_cash, note, closed_by) VALUES (?, ?, ?, ?, ?, ?)`,
+            [req.user.institutionId, nap, vart, szamolt, megjegyzesErtek || null, req.user.userId]);
+
+        res.status(201).json({ message: 'A nap lezárva. Várt készpénz: ' + vart.toLocaleString('hu-HU') + ' Ft, megszámolt: ' + szamolt.toLocaleString('hu-HU') + ' Ft.' });
+    } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(400).json({ error: 'Ez a nap már le van zárva.' });
+        }
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 router.get('/handovers', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [sorok] = await pool.query(`SELECT h.id, u.name AS tanar, c.name AS osztaly, h.expected_amount AS osszeg, h.note AS megjegyzes,
@@ -250,6 +346,10 @@ router.post('/handovers/:id/accept', bejelentkezve, csakAdmin, async (req, res) 
         if (hiany.length > 0) {
             await kapcsolat.rollback();
             return res.status(400).json({ error: hianyUzenet(hiany) });
+        }
+        if (await maLezarva(kapcsolat, req.user.institutionId)) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'A mai pénztári nap már le van zárva, ma már nem rögzíthető bizonylat.' });
         }
 
         const [leadasok] = await kapcsolat.query(`SELECT id, expected_amount, status FROM cash_handovers WHERE id = ? AND institution_id = ? FOR UPDATE`, [req.params.id, req.user.institutionId]);

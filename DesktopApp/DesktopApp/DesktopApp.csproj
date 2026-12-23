@@ -81,6 +81,9 @@
     <Compile Include="DTO\Penztar\Bizonylat.cs" />
     <Compile Include="DTO\Penztar\Leadas.cs" />
     <Compile Include="DTO\Penztar\LeadasTetel.cs" />
+    <Compile Include="DTO\Penztar\NapiBizonylat.cs" />
+    <Compile Include="DTO\Penztar\NapiForgalom.cs" />
+    <Compile Include="DTO\Penztar\NapiZaras.cs" />
     <Compile Include="DTO\Penztar\NyitottTetel.cs" />
     <Compile Include="DTO\Penztar\PenztarAllapot.cs" />
     <Compile Include="DTO\Penztar\RogzitettBizonylat.cs" />
@@ -185,6 +188,12 @@
     </Compile>
     <Compile Include="Forms\Penztar\LeadasokForm.Designer.cs">
       <DependentUpon>LeadasokForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Penztar\NapiZarasForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Penztar\NapiZarasForm.Designer.cs">
+      <DependentUpon>NapiZarasForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\DiakokPage.cs">
       <SubType>UserControl</SubType>

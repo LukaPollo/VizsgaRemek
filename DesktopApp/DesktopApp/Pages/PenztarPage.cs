@@ -24,6 +24,7 @@ namespace DesktopApp.Forms
         private string mod = "cash";
         private int fizetendo = 0;
         private List<string> hianyzoAdatok = new List<string>();
+        private bool maLezarva = false;
 
         public PenztarPage()
         {
@@ -171,13 +172,20 @@ namespace DesktopApp.Forms
             {
                 PenztarAllapot allapot = await ApiKliens.PenztarAllapotLekerese();
                 hianyzoAdatok = allapot.Hianyzik;
+                maLezarva = allapot.MaLezarva;
             }
             catch (Exception)
             {
                 hianyzoAdatok = new List<string>();
+                maLezarva = false;
             }
 
-            if (hianyzoAdatok.Count > 0)
+            if (maLezarva)
+            {
+                lblKovetkezo.Text = "A mai pénztári nap le van zárva, ma már nem rögzíthető befizetés.";
+                lblKovetkezo.ForeColor = Color.FromArgb(185, 28, 28);
+            }
+            else if (hianyzoAdatok.Count > 0)
             {
                 lblKovetkezo.Text = "Nem rögzíthető befizetés – hiányzik: " + string.Join(", ", hianyzoAdatok);
                 lblKovetkezo.ForeColor = Color.FromArgb(185, 28, 28);
@@ -503,6 +511,16 @@ namespace DesktopApp.Forms
             }
         }
 
+        private async void btnNapiZaras_Click(object sender, EventArgs e)
+        {
+            using (NapiZarasForm ablak = new NapiZarasForm())
+            {
+                ablak.ShowDialog(this);
+            }
+
+            await AdatokEllenorzese();
+        }
+
         private void btnKeszpenz_Click(object sender, EventArgs e)
         {
             ModValtas("cash");
@@ -526,6 +544,11 @@ namespace DesktopApp.Forms
 
         private async void btnRogzites_Click(object sender, EventArgs e)
         {
+            if (maLezarva)
+            {
+                MessageBox.Show("A mai pénztári nap már le van zárva, ma már nem rögzíthető befizetés.", "Lezárt nap", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (hianyzoAdatok.Count > 0)
             {
                 MessageBox.Show("Nem állítható ki bizonylat, mert hiányoznak az iskola adatai: " + string.Join(", ", hianyzoAdatok) + "." + Environment.NewLine + Environment.NewLine
