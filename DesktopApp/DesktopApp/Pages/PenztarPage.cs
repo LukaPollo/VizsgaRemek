@@ -7,13 +7,13 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DesktopApp.DTO;
+using DesktopApp.Forms;
 
 
-namespace DesktopApp.Forms
+namespace DesktopApp.Pages
 {
     public partial class PenztarPage : UserControl
     {
@@ -301,7 +301,7 @@ namespace DesktopApp.Forms
             kivalasztottDiak = null;
             btnDiakMonogram.Visible = false;
             lblDiakNev.Text = "Nincs kiválasztott diák";
-            lblDiakInfo.Text = "Keress rá névvel, kóddal vagy osztállyal, vagy olvasd be a QR-kódját.";
+            lblDiakInfo.Text = "Keress rá névvel, belső kóddal vagy osztállyal.";
 
             lblHatralekCim.Visible = false;
             lblHatralek.Visible = false;
@@ -401,43 +401,8 @@ namespace DesktopApp.Forms
             DiakBetoltese(d);
         }
 
-        private string QrSzoveg(string szoveg)
-        {
-            string tisztitott = szoveg.Trim().ToLower().Replace('ö', '0');
-            return Regex.IsMatch(tisztitott, "^[0-9a-f]{32}$") ? tisztitott : null;
-        }
-
-        private async void QrBeolvasas(string token)
-        {
-            lstTalalatok.Visible = false;
-            txtDiakKereses.Text = "";
-
-            try
-            {
-                int diakId = await ApiKliens.DiakQrAlapjan(token);
-                DiakMegnyitasa(diakId);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "QR-kód", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtDiakKereses.Focus();
-            }
-        }
-
         private void txtDiakKereses_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
-            {
-                string qr = QrSzoveg(txtDiakKereses.Text);
-                if (qr != null)
-                {
-                    e.Handled = true;
-                    e.SuppressKeyPress = true;
-                    QrBeolvasas(qr);
-                    return;
-                }
-            }
-
             if (!lstTalalatok.Visible) { return; }
 
             if (e.KeyCode == Keys.Down && lstTalalatok.SelectedIndex < lstTalalatok.Items.Count - 1)
@@ -498,16 +463,6 @@ namespace DesktopApp.Forms
             {
                 ListaElhelyezese();
                 lstTalalatok.Visible = true;
-            }
-        }
-
-        private void btnQr_Click(object sender, EventArgs e)
-        {
-            txtDiakKereses.Text = "";
-            txtDiakKereses.Focus();
-            if (kivalasztottDiak == null)
-            {
-                lblDiakInfo.Text = "Olvasd be a diák QR-kódját a kézi olvasóval: a kód a keresőbe kerül, és a diák magától betöltődik.";
             }
         }
 

@@ -21,10 +21,6 @@ export function diakKod() {
     return kod;
 };
 
-export function qrToken() {
-    return crypto.randomBytes(16).toString('hex');
-};
-
 export function ideiglenesJelszo() {
     const betuk = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let jelszo = '';

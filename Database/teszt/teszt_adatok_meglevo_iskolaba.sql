@@ -27,20 +27,20 @@ SET @o9a = (SELECT id FROM classes WHERE school_year_id = @tanev AND name = '9.A
 SET @o9b = (SELECT id FROM classes WHERE school_year_id = @tanev AND name = '9.B');
 SET @o10a = (SELECT id FROM classes WHERE school_year_id = @tanev AND name = '10.A');
 
--- Diákok (a belső kódot és a QR-tokent a MySQL generálja, így nem ütközhetnek)
-INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES
-(@iskola, @o9a,  'Kiss Anna',      NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9a,  'Nagy Bence',     NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9a,  'Tóth Lili',      NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9a,  'Szabó Márk',     NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9b,  'Kovács Zsófia',  NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9b,  'Horváth Dániel', NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9b,  'Varga Eszter',   NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o9b,  'Molnár Péter',   NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o10a, 'Farkas Réka',    NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o10a, 'Balogh Ádám',    NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o10a, 'Papp Nóra',      NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', '')),
-(@iskola, @o10a, 'Lakatos Bálint', NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)), REPLACE(UUID(), '-', ''));
+-- Diákok (a belső kódot a MySQL generálja, így nem ütközhetnek)
+INSERT INTO students (institution_id, class_id, name, om_id, public_code) VALUES
+(@iskola, @o9a,  'Kiss Anna',      NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9a,  'Nagy Bence',     NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9a,  'Tóth Lili',      NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9a,  'Szabó Márk',     NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9b,  'Kovács Zsófia',  NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9b,  'Horváth Dániel', NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9b,  'Varga Eszter',   NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o9b,  'Molnár Péter',   NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o10a, 'Farkas Réka',    NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o10a, 'Balogh Ádám',    NULL,          UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o10a, 'Papp Nóra',      NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))),
+(@iskola, @o10a, 'Lakatos Bálint', NULL, UPPER(LEFT(REPLACE(UUID(), '-', ''), 8)));
 
 -- 1. kérelem: piszkozat (még nincsenek kötelezettségek)
 INSERT INTO requests (school_year_id, type, title, description, amount, due_date, created_by)

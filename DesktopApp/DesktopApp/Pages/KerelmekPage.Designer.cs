@@ -97,6 +97,7 @@
             this.tsmiLezaras = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiUjranyitas = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiVisszavonas = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiKerelemTorles = new System.Windows.Forms.ToolStripMenuItem();
             this.cmsDiak = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmiKedvezmeny = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiVisszaadva = new System.Windows.Forms.ToolStripMenuItem();
@@ -784,9 +785,10 @@
             this.tsmiMegnyitas,
             this.tsmiLezaras,
             this.tsmiUjranyitas,
-            this.tsmiVisszavonas});
+            this.tsmiVisszavonas,
+            this.tsmiKerelemTorles});
             this.cmsKerelem.Name = "cmsKerelem";
-            this.cmsKerelem.Size = new System.Drawing.Size(153, 120);
+            this.cmsKerelem.Size = new System.Drawing.Size(153, 142);
             // 
             // tsmiSzerkesztes
             // 
@@ -829,6 +831,14 @@
             this.tsmiVisszavonas.Size = new System.Drawing.Size(152, 22);
             this.tsmiVisszavonas.Text = "Visszavonás…";
             this.tsmiVisszavonas.Click += new System.EventHandler(this.tsmiVisszavonas_Click);
+            // 
+            // tsmiKerelemTorles
+            // 
+            this.tsmiKerelemTorles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.tsmiKerelemTorles.Name = "tsmiKerelemTorles";
+            this.tsmiKerelemTorles.Size = new System.Drawing.Size(152, 22);
+            this.tsmiKerelemTorles.Text = "Törlés…";
+            this.tsmiKerelemTorles.Click += new System.EventHandler(this.tsmiKerelemTorles_Click);
             // 
             // cmsDiak
             // 
@@ -999,6 +1009,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiMegnyitas;
         private System.Windows.Forms.ToolStripMenuItem tsmiLezaras;
         private System.Windows.Forms.ToolStripMenuItem tsmiVisszavonas;
+        private System.Windows.Forms.ToolStripMenuItem tsmiKerelemTorles;
         private System.Windows.Forms.Label lblDiakUres;
         private System.Windows.Forms.ToolStripMenuItem tsmiUjranyitas;
         private System.Windows.Forms.ContextMenuStrip cmsDiak;

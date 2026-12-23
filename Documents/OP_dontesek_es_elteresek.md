@@ -44,7 +44,7 @@ A teljes szerkezet az `op_hasznalt_tablak.sql` fájlban van. A fájl biztonságo
 | `school_years` | Tanévek, iskolánként egy aktív |
 | `classes` | Osztályok tanévenként (pl. `9.A`, `11.BH`, `1/9.E`) |
 | `class_teachers` | Ofő és helyettes osztályonként (`is_deputy`) |
-| `students` | Diákok: `status` = `active` / `graduated` / `left`; belső kód (8 karakter), QR-token |
+| `students` | Diákok: `status` = `active` / `graduated` / `left`; belső kód (8 karakter) |
 | `invitations` | Meghívókódok (diáknál nyomtatva, 14 napig érvényes) |
 | `requests` | Kérelmek |
 | `request_classes` | Mely osztályoknak szól a kérelem |
@@ -101,11 +101,11 @@ A specifikáció „ütemezve” és „teljesítve” állapota nincs megvalós
 | Lezárás | Nyitottból | Új befizetés nem érkezhet, a meglévő tartozások megmaradnak (a hátralékba beleszámítanak). |
 | Újranyitás | Lezártból | Vissza nyitott állapotba (pl. ha véletlenül zárták le). |
 | Visszavonás | Piszkozatból vagy nyitottból | Minden kötelezettség `cancelled` lesz. Akik fizettek, azoknak vissza kell adni a pénzt (lásd 4.5). Végleges. |
-| Törlés | – | Egyelőre nincs (terv: csak piszkozat, vagy olyan visszavont kérelem, amire senki nem fizetett). |
+| Törlés | Csak piszkozatból | A kérelem az osztályaival és tételeivel együtt végleg törlődik. Megnyitott, lezárt vagy visszavont kérelem nem törölhető (a megnyitott visszavonható). |
 
 A **típus** piszkozatban sem módosítható: létrehozáskor kell eldönteni, mert ez határozza meg, hogy a kérelem összeggel vagy tárgyakkal működik. Rossz típus esetén a piszkozat visszavonható, és újat lehet létrehozni.
 
-Desktop: kártyás lista keresővel és állapotszűrővel; jobb klikkes menü a kártyán (Szerkesztés, Megnyitás, Lezárás, Újranyitás, Visszavonás), dupla kattintásra szerkesztés.
+Desktop: kártyás lista keresővel és állapotszűrővel; jobb klikkes menü a kártyán (Szerkesztés, Megnyitás, Lezárás, Újranyitás, Visszavonás, piszkozatnál Törlés), dupla kattintásra szerkesztés.
 
 ### 4.2 Diákok fül
 
@@ -191,7 +191,7 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 
 ### 5.2 Hol rögzítünk befizetést
 
-- **Pénztár oldal (desktop):** diák keresése vagy QR → nyitott tételek → „Most fizet” → készpénz és utalás megadása → bizonylat (`receipts` + `payments`). A Kérelmek oldalon nincs külön befizetőablak, ott a befizetések csak megjelennek.
+- **Pénztár oldal (desktop):** diák keresése (név, belső kód, osztály) vagy „Pénztárba” a Diákok oldalról → nyitott tételek → „Most fizet” → készpénz és utalás megadása → bizonylat (`receipts` + `payments`). A Kérelmek oldalon nincs külön befizetőablak, ott a befizetések csak megjelennek.
 - **Osztályfőnök (web / PWA):** rögzíti, kitől mennyi készpénzt kapott.
 
 ### 5.3 Az ofőnél lévő pénz
@@ -207,6 +207,16 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 - Fizetendő = `due_amount − discount` (elengedett és visszavont sornál 0).
 - Hátralék = `max(0, due_amount − discount − paid_amount)`, csak `open`, `with_teacher` és `partial` kötelezettségeknél, nyitott és lezárt kérelmekben.
 
+### 5.5 Pénztár – döntések
+
+- **Bizonylatszám:** `2026/000042` formátum, iskolánként és évenként sorszámozva. Egy befizetés = egy bizonylat (`receipts`), tételenként egy sor (`payments`). Vegyes fizetésnél a készpénz sorban fedezi a tételeket, a maradék utalás.
+- **Kötelező iskolai adatok:** amíg az `institutions` táblában nincs kitöltve az iskola neve, az alapítvány neve, a cím és az adószám, nem állítható ki bizonylat (sem befizetés, sem leadás átvétele). Ezeket a szerver ellenőrzi.
+- **Ofői leadás:** az ofő indítja a weben (`cash_handovers`), a pénztáros megszámolja és átveszi. Diákonként egy bizonylat készül (`source = 'handover'`). Eltérésnél kötelező az ok; a bizonylatok a beszedések szerint készülnek, a különbözetet az ofővel kell rendezni. Indoklással vissza is dobható, ilyenkor a pénz az ofőnél marad.
+- **Napi zárás:** a várt készpénz a nap nem sztornózott bizonylatainak készpénz része. Eltérésnél kötelező a megjegyzés, egy nap egyszer zárható, a zárás nem vonható vissza. A mai nap lezárása után aznap nem rögzíthető bizonylat.
+- **Időzóna:** a MySQL szolgáltatás a Railway-en `TZ=Europe/Budapest` beállítással fut, így a dátumok és a „mai nap” magyar idő szerint számolódnak.
+- **QR-kód:** kikerült a rendszerből. A pénztárban nincs olvasó, a diákot név, belső kód vagy osztály alapján keresik (a `students.qr_token` oszlop törölve).
+- **Nyomtatás:** a bizonylat A4-es lapon két példányban (befizetőé, pénztáré), a fejlécben az alapítvány és az iskola adataival.
+
 ---
 
 ## 6. Megvalósított végpontok (eddig)
@@ -220,6 +230,7 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 | `POST /requests/:id/close` | Lezárás |
 | `POST /requests/:id/reopen` | Újranyitás |
 | `POST /requests/:id/cancel` | Visszavonás |
+| `DELETE /requests/:id` | Piszkozat törlése |
 | `GET /requests/:id/obligations` | Diákonkénti sorok: összeg, kedvezmény, indoklás, ofőnél, állapot, visszaadva, készpénz, utalás |
 | `PUT /obligations/:id/discount` | Kedvezmény vagy elengedés (specifikációban: `PATCH /obligations/:id`) |
 | `POST /obligations/:id/refund` | Visszafizetés rögzítése (admin) |
@@ -234,6 +245,11 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 | `GET /students`, `POST`, `PUT /:id`, `/:id/archive`, `/:id/account`, `/:id/password`, `/import`, `DELETE /:id`, `/invitations` | Diákok kezelése |
 | `GET /school-years/active`, `POST /school-years/rollover` | Aktív tanév, tanévváltás |
 | `POST /auth/redeem-invite` | Meghívókód beváltása |
+| `GET /cashdesk/status` | Hiányzó iskolai adatok, le van-e zárva a mai nap |
+| `GET /cashdesk/students/:id/open-items` | A diák fizethető tételei |
+| `POST /cashdesk/receipts`, `GET /cashdesk/receipts/:id` | Befizetés rögzítése bizonylatszámmal, egy bizonylat adatai (nyomtatáshoz) |
+| `GET /cashdesk/handovers`, `GET /cashdesk/handovers/:id/items`, `POST …/accept`, `POST …/reject` | Ofői leadások listája, tételei, átvétele, visszadobása |
+| `GET /cashdesk/day`, `POST /cashdesk/day/close` | Napi forgalom, napi zárás |
 
 ---
 
@@ -241,11 +257,12 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 
 ### Kérelmek
 - Éles használat előtt: `Database/teszt/teszt_adatok_torlese.sql`, valamint a kézzel létrehozott tesztkérelmek (pl. Jegyzetcsomag) és tárgyak (pl. Jegyzet) törlése.
-- (Opcionális) Kérelem törlése (piszkozat, illetve fizetés nélküli visszavont kérelem); „Mentés és megnyitás” gomb; pótkör; ofői jóváhagyás.
+- (Opcionális) „Mentés és megnyitás” gomb; pótkör; ofői jóváhagyás.
 
-### Pénztár (következő)
-- Diák keresése / QR, nyitott tételek, „Most fizet”, készpénz + utalás, visszajáró, bizonylatszám (`2026/000419` formátum, iskolánként), bizonylat nyomtatása.
-- „Diák adatlapja” kártya (fülek: Befizetések, Kérelmek, Tárgyak, Adatok); „Pénztárba” menüpont a Diákok oldalon.
+### Pénzügyek (következő)
+- Bizonylatok oldal: az összes bizonylat kereséssel (név, bizonylatszám, diákkód), dátum- és forrásszűrővel, letöltés PDF-ben (egy vagy több bizonylat).
+- Sztornó a Bizonylatok oldalon: indoklással, a bizonylat megmarad „sztornózva” jelöléssel, az összeg visszakerül a hátralékba.
+- (Opcionális) „Diák adatlapja” kártya (fülek: Befizetések, Kérelmek, Tárgyak, Adatok).
 
 ### Osztályfőnök (web / PWA)
 - Beszedés rögzítése (csak készpénz) → `with_teacher` nő, állapot „Ofőnél”.

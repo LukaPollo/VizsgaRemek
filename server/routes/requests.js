@@ -546,6 +546,29 @@ router.post('/:id/cancel', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.delete('/:id', bejelentkezve, csakAdmin, async (req, res) => {
+    try {
+        const k = await kerelemKeresese(pool, req.params.id, req.user.institutionId);
+        if (k === null) {
+            return res.status(404).json({ error: 'A kérelem nem található.' });
+        }
+        if (k.state !== 'draft') {
+            return res.status(400).json({ error: 'Csak piszkozatot lehet törölni. A megnyitott kérelmet vissza lehet vonni.' });
+        }
+
+        const [kotelezettsegek] = await pool.query('SELECT COUNT(*) AS db FROM obligations WHERE request_id = ?', [k.id]);
+        if (kotelezettsegek[0].db > 0) {
+            return res.status(400).json({ error: 'Ehhez a kérelemhez már tartoznak diákok, nem törölhető.' });
+        }
+
+        await pool.query('DELETE FROM requests WHERE id = ?', [k.id]);
+        res.json({ message: 'A piszkozat törölve.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 router.put('/:id', bejelentkezve, csakAdmin, async (req, res) => {
     const { cim, osszeg, hatarido, osztalyIdk, ofoBeszedhet, leiras, tetelek } = req.body;
     const leirasErtek = leiras && leiras.trim() ? leiras.trim() : null;

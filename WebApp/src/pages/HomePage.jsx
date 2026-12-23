@@ -138,7 +138,6 @@ export default function HomePage() {
               <ul className="mb-0 ps-4">
                 <li>mennyit kell fizetni, és meddig</li>
                 <li>rendelés (póló, jegyzet, kulcs)</li>
-                <li>QR-kód a pénztárhoz</li>
                 <li>a tárgyak átvételének aláírása</li>
               </ul>
               <Link className="btn btn-primary mt-auto align-self-start" to="/diak">

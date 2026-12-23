@@ -1,4 +1,4 @@
-﻿namespace DesktopApp.Forms
+﻿namespace DesktopApp.Pages
 {
     partial class PenztarPage
     {
@@ -79,7 +79,6 @@
             this.lblDiakInfo = new System.Windows.Forms.Label();
             this.lblDiakNev = new System.Windows.Forms.Label();
             this.btnDiakMonogram = new System.Windows.Forms.Label();
-            this.btnQr = new System.Windows.Forms.Button();
             this.txtDiakKereses = new System.Windows.Forms.TextBox();
             this.lstTalalatok = new System.Windows.Forms.ListBox();
             this.flpJobbFelso.SuspendLayout();
@@ -646,7 +645,6 @@
             this.pnlDiak.Controls.Add(this.lblDiakInfo);
             this.pnlDiak.Controls.Add(this.lblDiakNev);
             this.pnlDiak.Controls.Add(this.btnDiakMonogram);
-            this.pnlDiak.Controls.Add(this.btnQr);
             this.pnlDiak.Controls.Add(this.txtDiakKereses);
             this.pnlDiak.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDiak.Location = new System.Drawing.Point(0, 0);
@@ -715,23 +713,6 @@
             this.btnDiakMonogram.Text = "SM";
             this.btnDiakMonogram.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
-            // btnQr
-            //
-            this.btnQr.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnQr.BackColor = System.Drawing.Color.White;
-            this.btnQr.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(213)))), ((int)(((byte)(219)))));
-            this.btnQr.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(244)))), ((int)(((byte)(246)))));
-            this.btnQr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnQr.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnQr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnQr.Location = new System.Drawing.Point(666, 16);
-            this.btnQr.Name = "btnQr";
-            this.btnQr.Size = new System.Drawing.Size(110, 41);
-            this.btnQr.TabIndex = 1;
-            this.btnQr.Text = "QR beolvasás";
-            this.btnQr.UseVisualStyleBackColor = false;
-            this.btnQr.Click += new System.EventHandler(this.btnQr_Click);
-            //
             // txtDiakKereses
             //
             this.txtDiakKereses.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
@@ -741,7 +722,7 @@
             this.txtDiakKereses.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.txtDiakKereses.Location = new System.Drawing.Point(16, 16);
             this.txtDiakKereses.Name = "txtDiakKereses";
-            this.txtDiakKereses.Size = new System.Drawing.Size(640, 25);
+            this.txtDiakKereses.Size = new System.Drawing.Size(760, 25);
             this.txtDiakKereses.TabIndex = 0;
             this.txtDiakKereses.TextChanged += new System.EventHandler(this.txtDiakKereses_TextChanged);
             this.txtDiakKereses.Enter += new System.EventHandler(this.txtDiakKereses_Enter);
@@ -811,7 +792,6 @@
         private System.Windows.Forms.Panel pnlBefizetes;
         private System.Windows.Forms.Panel pnlTetelek;
         private System.Windows.Forms.TextBox txtDiakKereses;
-        private System.Windows.Forms.Button btnQr;
         private System.Windows.Forms.Label btnDiakMonogram;
         private System.Windows.Forms.Label lblDiakInfo;
         private System.Windows.Forms.Label lblDiakNev;
