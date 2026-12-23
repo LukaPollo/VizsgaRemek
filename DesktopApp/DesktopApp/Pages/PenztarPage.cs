@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DesktopApp.DTO;
@@ -25,6 +26,8 @@ namespace DesktopApp.Forms
         private int fizetendo = 0;
         private List<string> hianyzoAdatok = new List<string>();
         private bool maLezarva = false;
+        private bool diakokBetoltve = false;
+        private int varakozoDiakId = 0;
 
         public PenztarPage()
         {
@@ -341,7 +344,14 @@ namespace DesktopApp.Forms
             await DiakokBetoltese();
             await LeadasokSzama();
             await AdatokEllenorzese();
+            diakokBetoltve = true;
             txtDiakKereses.Focus();
+
+            if (varakozoDiakId > 0)
+            {
+                DiakMegnyitasa(varakozoDiakId);
+                varakozoDiakId = 0;
+            }
         }
 
         private void txtDiakKereses_TextChanged(object sender, EventArgs e)
@@ -374,8 +384,60 @@ namespace DesktopApp.Forms
             }
         }
 
+        public void DiakMegnyitasa(int diakId)
+        {
+            if (!diakokBetoltve)
+            {
+                varakozoDiakId = diakId;
+                return;
+            }
+
+            Diak d = diakok.FirstOrDefault(x => x.Id == diakId);
+            if (d == null)
+            {
+                MessageBox.Show("Ez a diák nem található az aktív diákok között.", "Pénztár", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            DiakBetoltese(d);
+        }
+
+        private string QrSzoveg(string szoveg)
+        {
+            string tisztitott = szoveg.Trim().ToLower().Replace('ö', '0');
+            return Regex.IsMatch(tisztitott, "^[0-9a-f]{32}$") ? tisztitott : null;
+        }
+
+        private async void QrBeolvasas(string token)
+        {
+            lstTalalatok.Visible = false;
+            txtDiakKereses.Text = "";
+
+            try
+            {
+                int diakId = await ApiKliens.DiakQrAlapjan(token);
+                DiakMegnyitasa(diakId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "QR-kód", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDiakKereses.Focus();
+            }
+        }
+
         private void txtDiakKereses_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.Enter)
+            {
+                string qr = QrSzoveg(txtDiakKereses.Text);
+                if (qr != null)
+                {
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    QrBeolvasas(qr);
+                    return;
+                }
+            }
+
             if (!lstTalalatok.Visible) { return; }
 
             if (e.KeyCode == Keys.Down && lstTalalatok.SelectedIndex < lstTalalatok.Items.Count - 1)
@@ -441,7 +503,12 @@ namespace DesktopApp.Forms
 
         private void btnQr_Click(object sender, EventArgs e)
         {
+            txtDiakKereses.Text = "";
             txtDiakKereses.Focus();
+            if (kivalasztottDiak == null)
+            {
+                lblDiakInfo.Text = "Olvasd be a diák QR-kódját a kézi olvasóval: a kód a keresőbe kerül, és a diák magától betöltődik.";
+            }
         }
 
         private void dgvTetelek_CurrentCellDirtyStateChanged(object sender, EventArgs e)

@@ -432,6 +432,8 @@ namespace DesktopApp.Pages
             bool vanFiok = d.Fiok != "nincs";
             bool letiltva = d.Fiok == "letiltva";
 
+            tsmiPenztar.Visible = d.Aktiv;
+
             tsmiUjJelszo.Visible = vanFiok && d.Aktiv && !letiltva;
 
             tsmiFiok.Visible = vanFiok && (d.Aktiv || !letiltva);
@@ -608,6 +610,14 @@ namespace DesktopApp.Pages
                 {
                     await AdatokBetoltese();
                 }
+            }
+        }
+
+        private void tsmiPenztar_Click(object sender, EventArgs e)
+        {
+            if (dgvDiakok.CurrentRow != null)
+            {
+                ((MainForm)FindForm()).PenztarbaDiakkal(((Diak)dgvDiakok.CurrentRow.Tag).Id);
             }
         }
     }

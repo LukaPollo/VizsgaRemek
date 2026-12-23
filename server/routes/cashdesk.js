@@ -60,6 +60,27 @@ router.get('/status', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.get('/students/by-qr/:token', bejelentkezve, csakAdmin, async (req, res) => {
+    const token = (req.params.token || '').trim().toLowerCase();
+    if (!/^[0-9a-f]{32}$/.test(token)) {
+        return res.status(400).json({ error: 'Ez nem diák QR-kód.' });
+    }
+
+    try {
+        const [sorok] = await pool.query(`SELECT id, status FROM students WHERE qr_token = ? AND institution_id = ?`, [token, req.user.institutionId]);
+        if (sorok.length === 0) {
+            return res.status(404).json({ error: 'Ismeretlen QR-kód: ilyen diák nincs az iskolában.' });
+        }
+        if (sorok[0].status !== 'active') {
+            return res.status(400).json({ error: 'Ez a diák már nem aktív (végzett vagy elment).' });
+        }
+        res.json({ id: sorok[0].id });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
 router.get('/students/:id/open-items', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [diak] = await pool.query('SELECT id FROM students WHERE id = ? AND institution_id = ?', [req.params.id, req.user.institutionId]);

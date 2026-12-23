@@ -429,5 +429,10 @@ namespace DesktopApp.Services
             string json = await Post("cashdesk/day/close", adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<int> DiakQrAlapjan(string token)
+        {
+            string json = await Get("cashdesk/students/by-qr/" + token);
+            return JsonConvert.DeserializeObject<Diak>(json).Id;
+        }
     }
 }

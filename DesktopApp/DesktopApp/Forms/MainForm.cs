@@ -99,6 +99,15 @@ namespace DesktopApp
 
             Kiemel(gomb);
         }
+        public void PenztarbaDiakkal(int diakId)
+        {
+            Megnyit(btnPenztar);
+            PenztarPage penztar = pnlContent.Controls[0] as PenztarPage;
+            if (penztar != null)
+            {
+                penztar.DiakMegnyitasa(diakId);
+            }
+        }
 
         private void Kiemel(Button gomb)
         {
