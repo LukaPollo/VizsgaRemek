@@ -173,6 +173,81 @@ router.post('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
     }
 });
 
+router.get('/receipts', bejelentkezve, csakAdmin, async (req, res) => {
+    const datumMinta = /^\d{4}-\d{2}-\d{2}$/;
+    if (!datumMinta.test(req.query.tol || '') || !datumMinta.test(req.query.ig || '')) {
+        return res.status(400).json({ error: 'Hibás dátum.' });
+    }
+
+    try {
+        const [sorok] = await pool.query(`SELECT r.id, r.number AS szam, DATE_FORMAT(r.created_at, '%Y. %m. %d. %H:%i') AS datum,
+                s.name AS diak, s.public_code AS kod, IFNULL(c.name, '–') AS osztaly,
+                r.cash_amount AS keszpenz, r.transfer_amount AS utalas, r.source AS forras, r.note AS megjegyzes,
+                r.cancelled_at IS NOT NULL AS sztornozott, r.cancel_reason AS sztornoOka, u.name AS rogzitette
+            FROM receipts r
+            JOIN students s ON s.id = r.student_id
+            LEFT JOIN classes c ON c.id = s.class_id
+            JOIN users u ON u.id = r.recorded_by
+            WHERE r.institution_id = ? AND DATE(r.created_at) BETWEEN ? AND ?
+            ORDER BY r.created_at DESC, r.id DESC
+            LIMIT 2000`, [req.user.institutionId, req.query.tol, req.query.ig]);
+        res.json(sorok.map(s => ({ ...s, sztornozott: s.sztornozott === 1 })));
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.post('/receipts/:id/cancel', bejelentkezve, csakAdmin, async (req, res) => {
+    const indoklas = req.body.indoklas ? req.body.indoklas.trim() : '';
+    if (indoklas.length < 3) {
+        return res.status(400).json({ error: 'Add meg a sztornó okát.' });
+    }
+
+    const kapcsolat = await pool.getConnection();
+    try {
+        await kapcsolat.beginTransaction();
+
+        const [bizonylatok] = await kapcsolat.query(`SELECT id, number, cancelled_at FROM receipts WHERE id = ? AND institution_id = ? FOR UPDATE`, [req.params.id, req.user.institutionId]);
+        if (bizonylatok.length === 0) {
+            await kapcsolat.rollback();
+            return res.status(404).json({ error: 'A bizonylat nem található.' });
+        }
+        const b = bizonylatok[0];
+        if (b.cancelled_at !== null) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'Ez a bizonylat már sztornózva van.' });
+        }
+
+        const [tetelek] = await kapcsolat.query(`SELECT p.cash_amount, p.transfer_amount, o.id, o.due_amount, o.discount, o.paid_amount, o.with_teacher, o.status
+            FROM payments p
+            JOIN obligations o ON o.id = p.obligation_id
+            WHERE p.receipt_id = ?
+            FOR UPDATE`, [b.id]);
+        if (tetelek.some(t => t.status === 'cancelled')) {
+            await kapcsolat.rollback();
+            return res.status(400).json({ error: 'A bizonylat egy visszavont kérelemhez tartozik. Ott a pénzt visszafizetéssel kell rendezni, nem sztornóval.' });
+        }
+
+        for (const t of tetelek) {
+            const uj = { ...t, paid_amount: Math.max(t.paid_amount - t.cash_amount - t.transfer_amount, 0) };
+            const allapot = t.status === 'waived' ? 'waived' : ujStatusz(uj, t.discount);
+            await kapcsolat.query('UPDATE obligations SET paid_amount = ?, status = ? WHERE id = ?', [uj.paid_amount, allapot, t.id]);
+        }
+
+        await kapcsolat.query('UPDATE receipts SET cancelled_at = NOW(), cancelled_by = ?, cancel_reason = ? WHERE id = ?', [req.user.userId, indoklas, b.id]);
+
+        await kapcsolat.commit();
+        res.json({ message: 'A(z) ' + b.number + ' bizonylat sztornózva. Az összeg visszakerült a diák hátralékába.' });
+    } catch (err) {
+        await kapcsolat.rollback();
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    } finally {
+        kapcsolat.release();
+    }
+});
+
 router.get('/receipts/:id', bejelentkezve, csakAdmin, async (req, res) => {
     try {
         const [fej] = await pool.query(`SELECT r.id, r.number AS szam, DATE_FORMAT(r.created_at, '%Y. %m. %d. %H:%i') AS datum,
@@ -301,6 +376,50 @@ router.get('/handovers', bejelentkezve, csakAdmin, async (req, res) => {
             JOIN classes c ON c.id = h.class_id
             WHERE h.institution_id = ? AND h.status = 'submitted'
             ORDER BY h.submitted_at`, [req.user.institutionId]);
+        res.json(sorok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.get('/handovers/history', bejelentkezve, csakAdmin, async (req, res) => {
+    const datumMinta = /^\d{4}-\d{2}-\d{2}$/;
+    if (!datumMinta.test(req.query.tol || '') || !datumMinta.test(req.query.ig || '')) {
+        return res.status(400).json({ error: 'Hibás dátum.' });
+    }
+
+    try {
+        const [sorok] = await pool.query(`SELECT h.id, DATE_FORMAT(h.submitted_at, '%Y. %m. %d. %H:%i') AS leadva,
+                c.name AS osztaly, t.name AS tanar, h.expected_amount AS vart, h.counted_amount AS szamolt,
+                h.status AS allapot, h.note AS megjegyzes, h.difference_reason AS ok,
+                a.name AS atvette, DATE_FORMAT(h.received_at, '%Y. %m. %d. %H:%i') AS atveve
+            FROM cash_handovers h
+            JOIN classes c ON c.id = h.class_id
+            JOIN users t ON t.id = h.teacher_id
+            LEFT JOIN users a ON a.id = h.received_by
+            WHERE h.institution_id = ? AND DATE(h.submitted_at) BETWEEN ? AND ?
+            ORDER BY h.submitted_at DESC, h.id DESC`, [req.user.institutionId, req.query.tol, req.query.ig]);
+        res.json(sorok);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Szerverhiba' });
+    }
+});
+
+router.get('/closings', bejelentkezve, csakAdmin, async (req, res) => {
+    const datumMinta = /^\d{4}-\d{2}-\d{2}$/;
+    if (!datumMinta.test(req.query.tol || '') || !datumMinta.test(req.query.ig || '')) {
+        return res.status(400).json({ error: 'Hibás dátum.' });
+    }
+
+    try {
+        const [sorok] = await pool.query(`SELECT DATE_FORMAT(z.day, '%Y. %m. %d.') AS nap, z.expected_cash AS vart, z.counted_cash AS szamolt,
+                z.note AS megjegyzes, u.name AS lezarta, DATE_FORMAT(z.created_at, '%H:%i') AS ido
+            FROM cash_closings z
+            JOIN users u ON u.id = z.closed_by
+            WHERE z.institution_id = ? AND z.day BETWEEN ? AND ?
+            ORDER BY z.day DESC`, [req.user.institutionId, req.query.tol, req.query.ig]);
         res.json(sorok);
     } catch (err) {
         console.error(err);

@@ -1,10 +1,12 @@
 ﻿using DesktopApp.DTO;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +17,7 @@ namespace DesktopApp.Services
     public static class BizonylatNyomtato
     {
         private static CultureInfo magyar = new CultureInfo("hu-HU");
+        private const string PdfNyomtato = "Microsoft Print to PDF";
 
         private static Font cimBetu = new Font("Segoe UI", 12F, FontStyle.Bold);
         private static Font felkover = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -32,22 +35,62 @@ namespace DesktopApp.Services
             return osszeg.ToString("N0", magyar) + " Ft";
         }
 
-        public static void Elonezet(Bizonylat b, IWin32Window szulo)
+        public static void PdfMentes(List<Bizonylat> lista, string fajl)
         {
-            using (PrintDocument dokumentum = new PrintDocument())
-            using (PrintPreviewDialog elonezet = new PrintPreviewDialog())
+            bool vanPdf = PrinterSettings.InstalledPrinters.Cast<string>().Contains(PdfNyomtato);
+            if (!vanPdf)
             {
-                dokumentum.DocumentName = "Bizonylat " + b.Szam;
-                dokumentum.DefaultPageSettings.Margins = new Margins(50, 50, 40, 40);
-                dokumentum.PrintPage += (s, e) => Rajzol(e.Graphics, b, e.MarginBounds);
-
-                elonezet.Document = dokumentum;
-                elonezet.Width = 1000;
-                elonezet.Height = 900;
-                elonezet.StartPosition = FormStartPosition.CenterParent;
-                elonezet.UseAntiAlias = true;
-                elonezet.ShowDialog(szulo);
+                throw new Exception("A „Microsoft Print to PDF” nyomtató nincs telepítve ezen a gépen. Windows beállítások → Nyomtatók és szkennerek alatt lehet hozzáadni.");
             }
+
+            if (File.Exists(fajl))
+            {
+                File.Delete(fajl);
+            }
+
+            using (PrintDocument dokumentum = new PrintDocument())
+            {
+                int kovetkezo = 0;
+                dokumentum.DocumentName = Path.GetFileNameWithoutExtension(fajl);
+                dokumentum.PrinterSettings.PrinterName = PdfNyomtato;
+                dokumentum.PrinterSettings.PrintToFile = true;
+                dokumentum.PrinterSettings.PrintFileName = fajl;
+                dokumentum.DefaultPageSettings.Margins = new Margins(50, 50, 40, 40);
+                dokumentum.PrintController = new StandardPrintController();
+                dokumentum.PrintPage += (s, e) =>
+                {
+                    Rajzol(e.Graphics, lista[kovetkezo], e.MarginBounds);
+                    kovetkezo++;
+                    e.HasMorePages = kovetkezo < lista.Count;
+                };
+                dokumentum.Print();
+            }
+        }
+
+        public static void Letoltes(List<Bizonylat> lista, string javasoltNev, IWin32Window szulo)
+        {
+            using (SaveFileDialog mentes = new SaveFileDialog())
+            {
+                mentes.Title = "Bizonylat mentése PDF-ben";
+                mentes.Filter = "PDF fájl (*.pdf)|*.pdf";
+                mentes.FileName = javasoltNev;
+                mentes.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                if (mentes.ShowDialog(szulo) != DialogResult.OK) { return; }
+
+                PdfMentes(lista, mentes.FileName);
+
+                string kerdes = (lista.Count == 1 ? "A bizonylat elmentve:" : lista.Count + " bizonylat elmentve:") + Environment.NewLine + mentes.FileName
+                    + Environment.NewLine + Environment.NewLine + "Megnyitod?";
+                if (MessageBox.Show(szulo, kerdes, "Mentés kész", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                {
+                    Process.Start(mentes.FileName);
+                }
+            }
+        }
+
+        public static string FajlNev(string szam)
+        {
+            return "Bizonylat_" + szam.Replace("/", "-") + ".pdf";
         }
 
         private static void Rajzol(Graphics g, Bizonylat b, Rectangle ter)

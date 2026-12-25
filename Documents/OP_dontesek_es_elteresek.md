@@ -215,7 +215,9 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 - **Napi zárás:** a várt készpénz a nap nem sztornózott bizonylatainak készpénz része. Eltérésnél kötelező a megjegyzés, egy nap egyszer zárható, a zárás nem vonható vissza. A mai nap lezárása után aznap nem rögzíthető bizonylat.
 - **Időzóna:** a MySQL szolgáltatás a Railway-en `TZ=Europe/Budapest` beállítással fut, így a dátumok és a „mai nap” magyar idő szerint számolódnak.
 - **QR-kód:** kikerült a rendszerből. A pénztárban nincs olvasó, a diákot név, belső kód vagy osztály alapján keresik (a `students.qr_token` oszlop törölve).
-- **Nyomtatás:** a bizonylat A4-es lapon két példányban (befizetőé, pénztáré), a fejlécben az alapítvány és az iskola adataival.
+- **Bizonylat PDF-ben:** A4-es lapon két példányban (befizetőé, pénztáré), a fejlécben az alapítvány és az iskola adataival. A PDF a Windows beépített „Microsoft Print to PDF” nyomtatójával készül, külső csomag nélkül.
+- **Sztornó:** csak a Pénzügyek → Bizonylatok fülön, indoklással. A bizonylat megmarad (`cancelled_at`, `cancelled_by`, `cancel_reason`), a tételek összege visszakerül a hátralékba, az állapot újraszámolódik. Visszavont kérelemhez tartozó bizonylat nem sztornózható (ott visszafizetés van). A már lezárt nap zárása nem változik.
+- **Pénzügyek oldal:** a specifikáció füleiből a Bizonylatok, a Leadások (előzmény) és a Napi zárások készült el. A Bank (kivonat importálása), a Kiadások és a Limitek nem készült el: a banki CSV formátuma nem ismert, a kiadások és limitek pedig nem részei a befizetések kezelésének. A Visszatérítések fül később jöhet.
 
 ---
 
@@ -250,6 +252,8 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 | `POST /cashdesk/receipts`, `GET /cashdesk/receipts/:id` | Befizetés rögzítése bizonylatszámmal, egy bizonylat adatai (nyomtatáshoz) |
 | `GET /cashdesk/handovers`, `GET /cashdesk/handovers/:id/items`, `POST …/accept`, `POST …/reject` | Ofői leadások listája, tételei, átvétele, visszadobása |
 | `GET /cashdesk/day`, `POST /cashdesk/day/close` | Napi forgalom, napi zárás |
+| `GET /cashdesk/receipts?tol&ig`, `POST /cashdesk/receipts/:id/cancel` | Bizonylatok listája időszakra, sztornó indoklással |
+| `GET /cashdesk/handovers/history?tol&ig`, `GET /cashdesk/closings?tol&ig` | Leadások és napi zárások előzményei |
 
 ---
 
@@ -259,10 +263,10 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 - Éles használat előtt: `Database/teszt/teszt_adatok_torlese.sql`, valamint a kézzel létrehozott tesztkérelmek (pl. Jegyzetcsomag) és tárgyak (pl. Jegyzet) törlése.
 - (Opcionális) „Mentés és megnyitás” gomb; pótkör; ofői jóváhagyás.
 
-### Pénzügyek (következő)
-- Bizonylatok oldal: az összes bizonylat kereséssel (név, bizonylatszám, diákkód), dátum- és forrásszűrővel, letöltés PDF-ben (egy vagy több bizonylat).
-- Sztornó a Bizonylatok oldalon: indoklással, a bizonylat megmarad „sztornózva” jelöléssel, az összeg visszakerül a hátralékba.
+### Pénzügyek
+- (Opcionális) Visszatérítések fül: a visszavont kérelmek és kauciók visszajáró pénze egy listában.
 - (Opcionális) „Diák adatlapja” kártya (fülek: Befizetések, Kérelmek, Tárgyak, Adatok).
+- Apróság: a keresők helyőrzője ablakváltás után néha fekete (javítás: natív `EM_SETCUEBANNER`).
 
 ### Osztályfőnök (web / PWA)
 - Beszedés rögzítése (csak készpénz) → `with_teacher` nő, állapot „Ofőnél”.

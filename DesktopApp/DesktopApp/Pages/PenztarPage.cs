@@ -200,12 +200,12 @@ namespace DesktopApp.Pages
             }
         }
 
-        private async Task BizonylatNyomtatasa(int id)
+        private async Task BizonylatLetoltese(int id)
         {
             try
             {
                 Bizonylat b = await ApiKliens.BizonylatLekerese(id);
-                BizonylatNyomtato.Elonezet(b, this);
+                BizonylatNyomtato.Letoltes(new List<Bizonylat> { b }, BizonylatNyomtato.FajlNev(b.Szam), this);
             }
             catch (Exception ex)
             {
@@ -646,10 +646,10 @@ namespace DesktopApp.Pages
                 {
                     uzenet += Environment.NewLine + "Visszajáró: " + Ft(visszajaro);
                 }
-                uzenet += Environment.NewLine + Environment.NewLine + "Nyomtatod a bizonylatot?";
+                uzenet += Environment.NewLine + Environment.NewLine + "Letöltöd a bizonylatot PDF-ben?";
                 if (MessageBox.Show(uzenet, "Befizetés rögzítve", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                 {
-                    await BizonylatNyomtatasa(b.Id);
+                    await BizonylatLetoltese(b.Id);
                 }
 
                 d.Hatralek = Math.Max(d.Hatralek - b.Osszeg, 0);

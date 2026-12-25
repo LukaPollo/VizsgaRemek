@@ -85,6 +85,10 @@ namespace DesktopApp
             {
                 oldal = new DiakokPage();
             }
+            else if (gomb == btnPenzugyek)
+            {
+                oldal = new PenzugyekPage();
+            }
             else
             {
                 oldal = new Label { Text = gomb.Text + " – hamarosan", Font = new Font("Segoe UI", 16) };

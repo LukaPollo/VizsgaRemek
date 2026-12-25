@@ -141,12 +141,20 @@ Itt rögzíted a diákok befizetéseit.
 - **Diák kiválasztása:** írd be a nevét, a belső kódját vagy az osztályát (pl. `9.a`), és válaszd ki a listából (nyilakkal és Enterrel is megy). A Diákok oldalon jobb klikk → „Pénztárba” is ide hoz, a diák már kiválasztva.
 - **Nyitott tételek:** a diák összes fizethető tétele, alapból mind kipipálva a teljes hátralékkal. A „Most fizet” mezőbe kisebb összeget is írhatsz (részfizetés). A lejárt határidő piros.
 - **Befizetés:** válaszd a fizetési módot (Készpénz, Utalás vagy Vegyes). Készpénznél írd be a kapott összeget, a program kiszámolja a visszajárót. Vegyesnél add meg, mennyi ment utalással.
-- **Rögzítés:** a „Befizetés rögzítése és bizonylat” gomb megerősítés után elmenti a befizetést, bizonylatszámot ad (pl. `2026/000042`), és felajánlja a bizonylat nyomtatását (két példány egy lapon).
+- **Rögzítés:** a „Befizetés rögzítése és bizonylat” gomb megerősítés után elmenti a befizetést, bizonylatszámot ad (pl. `2026/000042`), és felajánlja a bizonylat letöltését PDF-ben (két példány egy lapon).
 - **Leadások:** ha egy osztályfőnök leadta a beszedett készpénzt, a gomb piros és mutatja a darabszámot. Az ablakban megszámolod, átveszed (eltérésnél indoklással) vagy visszadobod.
 - **Napi forgalom és zárás:** a nap bizonylatai és összesítője, a kassza megszámolása és a nap lezárása. Lezárt nap után aznap már nem lehet befizetést rögzíteni.
 
 Bizonylat csak akkor állítható ki, ha az iskola adatai (név, alapítvány neve, cím, adószám) meg vannak adva. Ha valami hiányzik, a gomb alatt pirosan látszik.
 
-## 6. További oldalak
+## 6. Pénzügyek
 
-Az **Irányítópult**, a **Pénzügyek**, a **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.
+Három fül, felül közös dátumszűrővel (alapból a hónap eleje és a mai nap között):
+
+- **Bizonylatok:** az összes bizonylat. Kereshetsz névre, bizonylatszámra vagy diákkódra, és szűrhetsz forrásra (pénztár vagy ofői leadás). A sztornózottak csak a „Sztornózottak is” pipával látszanak, áthúzva. Egy vagy több kijelölt bizonylatot PDF-ben letölthetsz (dupla kattintás: egy bizonylat). A **Sztornó…** gombbal egy bizonylat indoklással visszavonható: nem törlődik, de az összege visszakerül a diák hátralékába. Visszavont kérelemhez tartozó bizonylat nem sztornózható.
+- **Leadások:** az ofők leadásai visszamenőleg, a várt és a megszámolt összeggel, az eltérés okával és azzal, hogy ki vette át. Átvenni a Pénztárban lehet.
+- **Napi zárások:** a lezárt napok, a várt és a megszámolt készpénzzel, az eltéréssel és a megjegyzéssel.
+
+## 7. További oldalak
+
+Az **Irányítópult**, a **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.

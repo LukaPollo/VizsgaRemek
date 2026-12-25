@@ -434,5 +434,25 @@ namespace DesktopApp.Services
             string json = await Post("cashdesk/day/close", adatok);
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<List<BizonylatSor>> BizonylatokLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/receipts?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<BizonylatSor>>(json);
+        }
+        public static async Task<string> BizonylatSztornozasa(int id, string indoklas)
+        {
+            string json = await Post("cashdesk/receipts/" + id + "/cancel", new { indoklas = indoklas });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<List<LeadasElozmeny>> LeadasElozmenyLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/handovers/history?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<LeadasElozmeny>>(json);
+        }
+        public static async Task<List<ZarasSor>> ZarasokLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/closings?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<ZarasSor>>(json);
+        }
     }
 }
