@@ -59,7 +59,7 @@ router.get('/', bejelentkezve, csakAdmin, async (req, res) => {
         const [napok] = await pool.query(`SELECT DATE_FORMAT(DATE(created_at), '%Y-%m-%d') AS nap, SUM(cash_amount + transfer_amount) AS osszeg
             FROM receipts
             WHERE institution_id = ? AND cancelled_at IS NULL AND created_at >= CURDATE() - INTERVAL 6 DAY
-            GROUP BY DATE(created_at)`, [iskola]);
+            GROUP BY nap`, [iskola]);
 
         const [esemenyek] = await pool.query(`SELECT e.tipus, DATE_FORMAT(e.ido, '%Y-%m-%d %H:%i') AS idopont, e.cim, e.extra, e.osszeg FROM (
                 SELECT 'bizonylat' AS tipus, r.created_at AS ido, r.number AS cim, s.name AS extra, r.cash_amount + r.transfer_amount AS osszeg
