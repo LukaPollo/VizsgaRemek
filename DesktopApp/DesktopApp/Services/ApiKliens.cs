@@ -454,5 +454,10 @@ namespace DesktopApp.Services
             string json = await Get("cashdesk/closings?tol=" + tol + "&ig=" + ig);
             return JsonConvert.DeserializeObject<List<ZarasSor>>(json);
         }
+        public static async Task<IranyitopultAdatok> IranyitopultLekerese()
+        {
+            string json = await Get("dashboard");
+            return JsonConvert.DeserializeObject<IranyitopultAdatok>(json);
+        }
     }
 }

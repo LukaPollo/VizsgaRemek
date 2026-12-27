@@ -23,6 +23,8 @@ A jelszó legalább 8 karakter, betű és szám is legyen benne. Ha a munkamenet
 
 Bal oldalon a menü (Irányítópult, Kérelmek, Pénztár, Pénzügyek, Diákok és osztályok, Statisztika, Adminisztráció), fent az iskola és az aktív tanév, jobb felül a bejelentkezett felhasználó.
 
+Belépés után az **Irányítópult** nyílik meg. Felül öt kártya: a mai befizetések, a nyitott kérelmek (és hány jár le 7 napon belül), a teljes hátralék, a kasszában lévő készpénz (a még le nem zárt napokból) és a kiadásra váró tárgyak. Alatta az elmúlt 7 nap eseményei (bizonylatok és sztornók, ofői beszedések és leadások, zárások, kérelmek létrehozása, megnyitása és lezárása, leadott rendelések, visszafizetések, új diákok és aktivált fiókok), a közelgő határidők a befizetett diákok számával, és egy oszlopdiagram az elmúlt 7 nap befizetéseiről. A **Frissítés** gomb újratölti az adatokat.
+
 ---
 
 ## 3. Diákok és osztályok
@@ -157,4 +159,4 @@ Három fül, felül közös dátumszűrővel (alapból a hónap eleje és a mai 
 
 ## 7. További oldalak
 
-Az **Irányítópult**, a **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.
+A **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.

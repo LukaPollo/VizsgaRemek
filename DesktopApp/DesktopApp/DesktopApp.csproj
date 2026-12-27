@@ -86,6 +86,10 @@
     <Compile Include="DTO\Penztar\NapiZaras.cs" />
     <Compile Include="DTO\Penztar\NyitottTetel.cs" />
     <Compile Include="DTO\Penztar\PenztarAllapot.cs" />
+    <Compile Include="DTO\Iranyitopult\Esemeny.cs" />
+    <Compile Include="DTO\Iranyitopult\HataridoSor.cs" />
+    <Compile Include="DTO\Iranyitopult\IranyitopultAdatok.cs" />
+    <Compile Include="DTO\Iranyitopult\NapiBefizetes.cs" />
     <Compile Include="DTO\Penzugyek\BizonylatSor.cs" />
     <Compile Include="DTO\Penzugyek\LeadasElozmeny.cs" />
     <Compile Include="DTO\Penzugyek\ZarasSor.cs" />

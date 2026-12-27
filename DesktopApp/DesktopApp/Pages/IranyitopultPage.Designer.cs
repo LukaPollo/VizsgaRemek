@@ -1,4 +1,4 @@
-﻿namespace DesktopApp
+﻿namespace DesktopApp.Pages
 {
     partial class IranyitopultPage
     {
@@ -50,7 +50,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.guna2Panel1 = new System.Windows.Forms.Panel();
             this.lblMaiAlso = new System.Windows.Forms.Label();
-            this.lblKerelemErtek = new System.Windows.Forms.Label();
+            this.lblMaiErtek = new System.Windows.Forms.Label();
             this.lblMaiCim = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
@@ -72,7 +72,7 @@
             this.colEsemeny = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label2 = new System.Windows.Forms.Label();
             this.lblKerelemAlso = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.lblKerelemErtek = new System.Windows.Forms.Label();
             this.lblKerelemCim = new System.Windows.Forms.Label();
             this.lblHatralekAlso = new System.Windows.Forms.Label();
             this.lblHatralekErtek = new System.Windows.Forms.Label();
@@ -263,7 +263,7 @@
             // guna2Panel1
             // 
             this.guna2Panel1.Controls.Add(this.lblMaiAlso);
-            this.guna2Panel1.Controls.Add(this.lblKerelemErtek);
+            this.guna2Panel1.Controls.Add(this.lblMaiErtek);
             this.guna2Panel1.Controls.Add(this.lblMaiCim);
             this.guna2Panel1.Controls.Add(this.panel1);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -286,17 +286,17 @@
             this.lblMaiAlso.TabIndex = 3;
             this.lblMaiAlso.Text = "12 bizonylat";
             // 
-            // lblKerelemErtek
+            // lblMaiErtek
             // 
-            this.lblKerelemErtek.AutoSize = true;
-            this.lblKerelemErtek.BackColor = System.Drawing.Color.Transparent;
-            this.lblKerelemErtek.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.lblKerelemErtek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.lblKerelemErtek.Location = new System.Drawing.Point(18, 32);
-            this.lblKerelemErtek.Name = "lblKerelemErtek";
-            this.lblKerelemErtek.Size = new System.Drawing.Size(126, 32);
-            this.lblKerelemErtek.TabIndex = 2;
-            this.lblKerelemErtek.Text = "142 500 Ft";
+            this.lblMaiErtek.AutoSize = true;
+            this.lblMaiErtek.BackColor = System.Drawing.Color.Transparent;
+            this.lblMaiErtek.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblMaiErtek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.lblMaiErtek.Location = new System.Drawing.Point(18, 32);
+            this.lblMaiErtek.Name = "lblMaiErtek";
+            this.lblMaiErtek.Size = new System.Drawing.Size(126, 32);
+            this.lblMaiErtek.TabIndex = 2;
+            this.lblMaiErtek.Text = "142 500 Ft";
             // 
             // lblMaiCim
             // 
@@ -346,7 +346,7 @@
             // 
             this.guna2Panel2.Controls.Add(this.lblKerelemAlso);
             this.guna2Panel2.Controls.Add(this.guna2Panel3);
-            this.guna2Panel2.Controls.Add(this.label6);
+            this.guna2Panel2.Controls.Add(this.lblKerelemErtek);
             this.guna2Panel2.Controls.Add(this.lblKerelemCim);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel2.BackColor = System.Drawing.Color.White;
@@ -479,6 +479,7 @@
             this.btnFrissites.Size = new System.Drawing.Size(90, 34);
             this.btnFrissites.TabIndex = 3;
             this.btnFrissites.Text = "Frissítés";
+            this.btnFrissites.Click += new System.EventHandler(this.btnFrissites_Click);
             // 
             // tlpAlso
             // 
@@ -546,14 +547,14 @@
             // 
             dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(91)))), ((int)(((byte)(100)))), ((int)(((byte)(117)))));
             this.colIdo.DefaultCellStyle = dataGridViewCellStyle4;
-            this.colIdo.FillWeight = 12F;
+            this.colIdo.FillWeight = 17F;
             this.colIdo.HeaderText = "Idő";
             this.colIdo.Name = "colIdo";
             this.colIdo.ReadOnly = true;
             // 
             // colEsemeny
             // 
-            this.colEsemeny.FillWeight = 88F;
+            this.colEsemeny.FillWeight = 83F;
             this.colEsemeny.HeaderText = "Esemény";
             this.colEsemeny.Name = "colEsemeny";
             this.colEsemeny.ReadOnly = true;
@@ -581,17 +582,17 @@
             this.lblKerelemAlso.TabIndex = 6;
             this.lblKerelemAlso.Text = "3 lejár ezen a héten";
             // 
-            // label6
+            // lblKerelemErtek
             // 
-            this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.label6.Location = new System.Drawing.Point(18, 32);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(40, 32);
-            this.label6.TabIndex = 5;
-            this.label6.Text = "12";
+            this.lblKerelemErtek.AutoSize = true;
+            this.lblKerelemErtek.BackColor = System.Drawing.Color.Transparent;
+            this.lblKerelemErtek.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.lblKerelemErtek.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
+            this.lblKerelemErtek.Location = new System.Drawing.Point(18, 32);
+            this.lblKerelemErtek.Name = "lblKerelemErtek";
+            this.lblKerelemErtek.Size = new System.Drawing.Size(40, 32);
+            this.lblKerelemErtek.TabIndex = 5;
+            this.lblKerelemErtek.Text = "12";
             // 
             // lblKerelemCim
             // 
@@ -627,7 +628,7 @@
             this.lblHatralekErtek.Name = "lblHatralekErtek";
             this.lblHatralekErtek.Size = new System.Drawing.Size(126, 32);
             this.lblHatralekErtek.TabIndex = 8;
-            this.lblHatralekErtek.Text = "\t184 500 Ft\t";
+            this.lblHatralekErtek.Text = "184 500 Ft";
             // 
             // lblHatralekCim
             // 
@@ -663,7 +664,7 @@
             this.lblKasszaErtek.Name = "lblKasszaErtek";
             this.lblKasszaErtek.Size = new System.Drawing.Size(113, 32);
             this.lblKasszaErtek.TabIndex = 11;
-            this.lblKasszaErtek.Text = "\t96 200 Ft\t\t";
+            this.lblKasszaErtek.Text = "96 200 Ft";
             // 
             // lblKasszaCim
             // 
@@ -675,7 +676,7 @@
             this.lblKasszaCim.Name = "lblKasszaCim";
             this.lblKasszaCim.Size = new System.Drawing.Size(97, 15);
             this.lblKasszaCim.TabIndex = 10;
-            this.lblKasszaCim.Text = "\tPénztár egyenleg";
+            this.lblKasszaCim.Text = "Pénztár egyenleg";
             // 
             // lblKiadasAlso
             // 
@@ -686,7 +687,7 @@
             this.lblKiadasAlso.Name = "lblKiadasAlso";
             this.lblKiadasAlso.Size = new System.Drawing.Size(232, 15);
             this.lblKiadasAlso.TabIndex = 15;
-            this.lblKiadasAlso.Text = "póló, nyakkendő, kulcs\t";
+            this.lblKiadasAlso.Text = "póló, nyakkendő, kulcs";
             // 
             // lblKiadasErtek
             // 
@@ -784,10 +785,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colFizetett;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartBefizetesek;
         private System.Windows.Forms.Label lblMaiAlso;
-        private System.Windows.Forms.Label lblKerelemErtek;
+        private System.Windows.Forms.Label lblMaiErtek;
         private System.Windows.Forms.Label lblMaiCim;
         private System.Windows.Forms.Label lblKerelemAlso;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblKerelemErtek;
         private System.Windows.Forms.Label lblKerelemCim;
         private System.Windows.Forms.Label lblHatralekAlso;
         private System.Windows.Forms.Label lblHatralekErtek;

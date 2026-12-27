@@ -217,6 +217,7 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 - **QR-kód:** kikerült a rendszerből. A pénztárban nincs olvasó, a diákot név, belső kód vagy osztály alapján keresik (a `students.qr_token` oszlop törölve).
 - **Bizonylat PDF-ben:** A4-es lapon két példányban (befizetőé, pénztáré), a fejlécben az alapítvány és az iskola adataival. A PDF a Windows beépített „Microsoft Print to PDF” nyomtatójával készül, külső csomag nélkül.
 - **Sztornó:** csak a Pénzügyek → Bizonylatok fülön, indoklással. A bizonylat megmarad (`cancelled_at`, `cancelled_by`, `cancel_reason`), a tételek összege visszakerül a hátralékba, az állapot újraszámolódik. Visszavont kérelemhez tartozó bizonylat nem sztornózható (ott visszafizetés van). A már lezárt nap zárása nem változik.
+- **Irányítópult:** a „Pénztár egyenleg” a még le nem zárt napok nem sztornózott bizonylatainak készpénz része (zárás után nullázódik). A „Kiadásra vár” a beérkezett, de diáknak még ki nem osztott tárgyak darabszáma (`received`, `sent`, `with_teacher`). Az eseményfolyamhoz nincs külön naplótábla: a meglévő táblák időpontjaiból áll össze az elmúlt 7 napra (bizonylat és sztornó, ofői beszedés és annak visszavonása, leadás, átvétel, visszadobás, napi zárás, kérelem létrehozása, megnyitása, lezárása és visszavonása, rendelések kérelmenként és naponként összesítve, visszafizetés, új diák, fiókaktiválás). A tárgyak állapotváltásai (átadás, kiosztás, aláírás) nem jelennek meg, mert ezeknek nincs időpontja. A banki import esemény nincs benne, mert a banki import nem készült el.
 - **Pénzügyek oldal:** a specifikáció füleiből a Bizonylatok, a Leadások (előzmény) és a Napi zárások készült el. A Bank (kivonat importálása), a Kiadások és a Limitek nem készült el: a banki CSV formátuma nem ismert, a kiadások és limitek pedig nem részei a befizetések kezelésének. A Visszatérítések fül később jöhet.
 
 ---
@@ -254,6 +255,7 @@ A specifikáció előre beosztott részletterve (pl. 3 × 10 000 Ft saját hatá
 | `GET /cashdesk/day`, `POST /cashdesk/day/close` | Napi forgalom, napi zárás |
 | `GET /cashdesk/receipts?tol&ig`, `POST /cashdesk/receipts/:id/cancel` | Bizonylatok listája időszakra, sztornó indoklással |
 | `GET /cashdesk/handovers/history?tol&ig`, `GET /cashdesk/closings?tol&ig` | Leadások és napi zárások előzményei |
+| `GET /dashboard` | Irányítópult: kártyák, események (7 nap), közelgő határidők, napi befizetések (7 nap) |
 
 ---
 
