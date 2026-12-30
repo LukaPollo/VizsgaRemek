@@ -23,6 +23,8 @@ A jelszó legalább 8 karakter, betű és szám is legyen benne. Ha a munkamenet
 
 Bal oldalon a menü (Irányítópult, Kérelmek, Pénztár, Pénzügyek, Diákok és osztályok, Statisztika, Adminisztráció), fent az iskola és az aktív tanév, jobb felül a bejelentkezett felhasználó.
 
+Belépés után az **Irányítópult** nyílik meg. Felül öt kártya: a mai befizetések, a nyitott kérelmek (és hány jár le 7 napon belül), a teljes hátralék, a kasszában lévő készpénz (a még le nem zárt napokból) és a kiadásra váró tárgyak. Alatta az elmúlt 7 nap eseményei (bizonylatok és sztornók, ofői beszedések és leadások, zárások, kérelmek létrehozása, megnyitása és lezárása, leadott rendelések, visszafizetések, új diákok és aktivált fiókok), a közelgő határidők a befizetett diákok számával, és egy oszlopdiagram az elmúlt 7 nap befizetéseiről. A **Frissítés** gomb újratölti az adatokat.
+
 ---
 
 ## 3. Diákok és osztályok
@@ -38,6 +40,7 @@ Bal oldalon az osztályok évfolyamonként, jobbra a kiválasztott osztály diá
 - **+ Új diák** (ha ki van választva egy osztály): név, OM-azonosító, osztály. A program minden diáknak egyedi **belső kódot** ad.
 - **Keresés**: név, OM-azonosító vagy belső kód alapján.
 - Dupla kattintás vagy jobb klikk → **Szerkesztés…**
+- **Pénztárba** (jobb klikk): megnyitja a Pénztárt ezzel a diákkal.
 - **Archiválás…** (jobb klikk): ha a diák végzett vagy év közben elment. Figyelmeztet, ha még van hátraléka, és az app fiókját is letiltja. Az archivált diákok az **Archiváltak mutatása** pipával látszanak, és **Visszaállítás**-sal újra aktívak lesznek.
 - **Törlés…**: csak tévedésből felvett diáknál, akinek még nincs app fiókja. Ha a diák elment, archiválni kell, nem törölni.
 
@@ -77,7 +80,7 @@ Egy kérelem az, amit a diákoktól kérünk: pénzt, rendelést vagy egy tárgy
 | **Lezárt** | Új rendelés nem adható le, de a tartozások megmaradnak. | Újranyitható. |
 | **Visszavont** | A kérelem megszűnt, senkinek nem kell fizetnie. | Végleges. A befizetett pénzt vissza kell adni. |
 
-A kártyán jobb klikkel érhetők el: **Szerkesztés…**, **Megnyitás…**, **Lezárás…**, **Újranyitás**, **Visszavonás…**. Dupla kattintás a kártyán: szerkesztés.
+A kártyán jobb klikkel érhetők el: **Szerkesztés…**, **Megnyitás…**, **Lezárás…**, **Újranyitás**, **Visszavonás…**, piszkozatnál **Törlés…** (végleges, csak piszkozatot lehet törölni). Dupla kattintás a kártyán: szerkesztés.
 
 ### Új kérelem
 **+ Új kérelem** → típus, név, határidő, osztályok (vagy **Minden osztály**), leírás, és hogy **az osztályfőnök is beszedheti-e készpénzben**.
@@ -135,8 +138,25 @@ A kérelem a határidő után nem zárul le magától, csak jelzés jelenik meg:
 
 ## 5. Pénztár
 
-*Készül.* Itt lehet majd a diák befizetését rögzíteni: diák keresése név, kód vagy QR alapján, a nyitott tételei, befizetés készpénzzel és/vagy utalással, visszajáró, bizonylat nyomtatása.
+Itt rögzíted a diákok befizetéseit.
 
-## 6. További oldalak
+- **Diák kiválasztása:** írd be a nevét, a belső kódját vagy az osztályát (pl. `9.a`), és válaszd ki a listából (nyilakkal és Enterrel is megy). A Diákok oldalon jobb klikk → „Pénztárba” is ide hoz, a diák már kiválasztva.
+- **Nyitott tételek:** a diák összes fizethető tétele, alapból mind kipipálva a teljes hátralékkal. A „Most fizet” mezőbe kisebb összeget is írhatsz (részfizetés). A lejárt határidő piros.
+- **Befizetés:** válaszd a fizetési módot (Készpénz, Utalás vagy Vegyes). Készpénznél írd be a kapott összeget, a program kiszámolja a visszajárót. Vegyesnél add meg, mennyi ment utalással.
+- **Rögzítés:** a „Befizetés rögzítése és bizonylat” gomb megerősítés után elmenti a befizetést, bizonylatszámot ad (pl. `2026/000042`), és felajánlja a bizonylat letöltését PDF-ben (két példány egy lapon).
+- **Leadások:** ha egy osztályfőnök leadta a beszedett készpénzt, a gomb piros és mutatja a darabszámot. Az ablakban megszámolod, átveszed (eltérésnél indoklással) vagy visszadobod.
+- **Napi forgalom és zárás:** a nap bizonylatai és összesítője, a kassza megszámolása és a nap lezárása. Lezárt nap után aznap már nem lehet befizetést rögzíteni.
 
-Az **Irányítópult**, a **Pénzügyek**, a **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.
+Bizonylat csak akkor állítható ki, ha az iskola adatai (név, alapítvány neve, cím, adószám) meg vannak adva. Ha valami hiányzik, a gomb alatt pirosan látszik.
+
+## 6. Pénzügyek
+
+Három fül, felül közös dátumszűrővel (alapból a hónap eleje és a mai nap között):
+
+- **Bizonylatok:** az összes bizonylat. Kereshetsz névre, bizonylatszámra vagy diákkódra, és szűrhetsz forrásra (pénztár vagy ofői leadás). A sztornózottak csak a „Sztornózottak is” pipával látszanak, áthúzva. Egy vagy több kijelölt bizonylatot PDF-ben letölthetsz (dupla kattintás: egy bizonylat). A **Sztornó…** gombbal egy bizonylat indoklással visszavonható: nem törlődik, de az összege visszakerül a diák hátralékába. Visszavont kérelemhez tartozó bizonylat nem sztornózható.
+- **Leadások:** az ofők leadásai visszamenőleg, a várt és a megszámolt összeggel, az eltérés okával és azzal, hogy ki vette át. Átvenni a Pénztárban lehet.
+- **Napi zárások:** a lezárt napok, a várt és a megszámolt készpénzzel, az eltéréssel és a megjegyzéssel.
+
+## 7. További oldalak
+
+A **Statisztika** és az **Adminisztráció** (tanárok meghívása) később készül el.

@@ -9,5 +9,6 @@ namespace DesktopApp.DTO
     public class PenztarAllapot
     {
         public List<string> Hianyzik { get; set; }
+        public bool MaLezarva { get; set; }
     }
 }

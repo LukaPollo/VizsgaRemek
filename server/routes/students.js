@@ -3,7 +3,7 @@ import pool from '../src/db.js';
 import bcrypt from 'bcryptjs';
 import { bejelentkezve } from '../middleware/authmiddleware.js';
 import { csakAdmin } from '../middleware/adminmiddleware.js';
-import { diakKod, qrToken, ideiglenesJelszo, hash } from '../components/kodok.js';
+import { diakKod, ideiglenesJelszo, hash } from '../components/kodok.js';
 
 const router = express.Router();
 
@@ -79,7 +79,7 @@ router.post('/', bejelentkezve, csakAdmin, async (req, res) => {
 
         const kod = await szabadKod();
 
-        const [eredmeny] = await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES (?, ?, ?, ?, ?, ?)`, [req.user.institutionId, osztalyId, nev.trim(), omAzonosito || null, kod, qrToken()]);
+        const [eredmeny] = await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code) VALUES (?, ?, ?, ?, ?)`, [req.user.institutionId, osztalyId, nev.trim(), omAzonosito || null, kod]);
 
         res.status(201).json({ id: eredmeny.insertId, message: 'A diák felvéve.' });
     } catch (err) {
@@ -249,7 +249,7 @@ router.post('/import', bejelentkezve, csakAdmin, async (req, res) => {
                 continue;
             }
             const kod = await szabadKod();
-            await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES (?, ?, ?, ?, ?, ?)`, [req.user.institutionId, s.osztalyId, s.nev.trim(), (s.omAzonosito || '').trim() || null, kod, qrToken()]);
+            await pool.query(`INSERT INTO students (institution_id, class_id, name, om_id, public_code) VALUES (?, ?, ?, ?, ?)`, [req.user.institutionId, s.osztalyId, s.nev.trim(), (s.omAzonosito || '').trim() || null, kod]);
             felvett++;
         }
 

@@ -191,6 +191,7 @@ namespace DesktopApp.Pages
             tsmiVisszavonas.Visible = aktiv;
             tssKerelem.Visible = aktiv;
             tsmiUjranyitas.Visible = k.Allapot == "closed";
+            tsmiKerelemTorles.Visible = k.Allapot == "draft";
         }
 
         private async void KerelmekPage_Load(object sender, EventArgs e)
@@ -882,6 +883,25 @@ namespace DesktopApp.Pages
             }
 
             await AllapotValtas(ApiKliens.KerelemVisszavonasa(k.Id), "Nem sikerült visszavonni");
+        }
+
+        private async void tsmiKerelemTorles_Click(object sender, EventArgs e)
+        {
+            Kerelem k = KijeloltKerelem();
+            if (k == null)
+            {
+                return;
+            }
+
+            DialogResult valasz = MessageBox.Show(
+                "A(z) „" + k.Cim + "” piszkozat végleg törlődik. Ezt nem lehet visszavonni.\n\nTörlöd?",
+                "Piszkozat törlése", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (valasz != DialogResult.Yes)
+            {
+                return;
+            }
+
+            await AllapotValtas(ApiKliens.KerelemTorlese(k.Id), "Nem sikerült törölni");
         }
 
         private async void tsmiUjranyitas_Click(object sender, EventArgs e)

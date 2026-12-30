@@ -134,7 +134,6 @@ CREATE TABLE IF NOT EXISTS students (
   name VARCHAR(120) NOT NULL,
   om_id CHAR(11) NULL, -- oktatási azonosító (a diák appban nem jelenik meg)
   public_code CHAR(8) NOT NULL UNIQUE, -- belső diákkód: keresés, utalási közlemény
-  qr_token CHAR(32) NOT NULL UNIQUE, -- a diák QR-kódja a pénztárhoz
   status ENUM('active','graduated','left') NOT NULL DEFAULT 'active', -- aktív / végzett / elment
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

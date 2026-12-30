@@ -297,6 +297,11 @@ namespace DesktopApp.Services
             string json = await Post("requests/" + id + "/reopen", new { });
             return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
         }
+        public static async Task<string> KerelemTorlese(int id)
+        {
+            string json = await Delete("requests/" + id);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
         public static async Task<string> KedvezmenyMentese(int id, object adat)
         {
             string json = await Put("obligations/" + id + "/discount", adat);
@@ -418,6 +423,41 @@ namespace DesktopApp.Services
         {
             string json = await Get("cashdesk/status");
             return JsonConvert.DeserializeObject<PenztarAllapot>(json);
+        }
+        public static async Task<NapiForgalom> NapiForgalomLekerese(string nap)
+        {
+            string json = await Get("cashdesk/day?nap=" + nap);
+            return JsonConvert.DeserializeObject<NapiForgalom>(json);
+        }
+        public static async Task<string> NapLezarasa(object adatok)
+        {
+            string json = await Post("cashdesk/day/close", adatok);
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<List<BizonylatSor>> BizonylatokLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/receipts?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<BizonylatSor>>(json);
+        }
+        public static async Task<string> BizonylatSztornozasa(int id, string indoklas)
+        {
+            string json = await Post("cashdesk/receipts/" + id + "/cancel", new { indoklas = indoklas });
+            return JsonConvert.DeserializeObject<SzerverValasz>(json).Message;
+        }
+        public static async Task<List<LeadasElozmeny>> LeadasElozmenyLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/handovers/history?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<LeadasElozmeny>>(json);
+        }
+        public static async Task<List<ZarasSor>> ZarasokLekerese(string tol, string ig)
+        {
+            string json = await Get("cashdesk/closings?tol=" + tol + "&ig=" + ig);
+            return JsonConvert.DeserializeObject<List<ZarasSor>>(json);
+        }
+        public static async Task<IranyitopultAdatok> IranyitopultLekerese()
+        {
+            string json = await Get("dashboard");
+            return JsonConvert.DeserializeObject<IranyitopultAdatok>(json);
         }
     }
 }

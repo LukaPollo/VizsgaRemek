@@ -35,20 +35,20 @@ SET @o9b = LAST_INSERT_ID();
 INSERT INTO classes (school_year_id, name, grade) VALUES (@tanev, '10.A', 10);
 SET @o10a = LAST_INSERT_ID();
 
--- Diákok (belső kód: 8 karakter, QR token: 32 karakter, mindkettő egyedi)
-INSERT INTO students (institution_id, class_id, name, om_id, public_code, qr_token) VALUES
-(@iskola, @o9a,  'Kiss Anna',      '71234567890', 'VZTJRQ9L', 'b1fd0210d55e0f85926cc50475064a1e'),
-(@iskola, @o9a,  'Nagy Bence',     '71234567891', 'VZSJJXCD', '26f9a5d65c2476168384a5fe9b3fe351'),
-(@iskola, @o9a,  'Tóth Lili',      NULL,          'M7SS8LKV', 'fd145c2b89254109f334aaefe3f79d95'),
-(@iskola, @o9a,  'Szabó Márk',     '71234567892', 'BJNPYZZP', '0b555065187a6ede7b9ce207dcf60084'),
-(@iskola, @o9b,  'Kovács Zsófia',  '71234567893', 'WWB4J76Y', 'fa25617f53333b4fea9d4f7311c07ba3'),
-(@iskola, @o9b,  'Horváth Dániel', NULL,          'HHF2BW8Z', 'e20e2ab824657dfab768b726ad70f882'),
-(@iskola, @o9b,  'Varga Eszter',   '71234567894', '4JMS6ND4', 'b27371ffd340eab2bf5d500fcb20bf81'),
-(@iskola, @o9b,  'Molnár Péter',   '71234567895', '5PEZV98R', '0b54ab26327c1dffef69a85b5bdbcebf'),
-(@iskola, @o10a, 'Farkas Réka',    '71234567896', 'BQGS9SU4', '0bb2a52cd8643b66e422c303425d9588'),
-(@iskola, @o10a, 'Balogh Ádám',    NULL,          '88JM9P9L', '629663d12ebc35cd34996078e6dd08ca'),
-(@iskola, @o10a, 'Papp Nóra',      '71234567897', 'EZTQZFTL', 'c2d29cec10af8dc2fe3593a902c9c045'),
-(@iskola, @o10a, 'Lakatos Bálint', '71234567898', 'HCQN77UD', 'a7e66d5242ebc1db5b3c2f7b8299fad8');
+-- Diákok (belső kód: 8 karakter, egyedi)
+INSERT INTO students (institution_id, class_id, name, om_id, public_code) VALUES
+(@iskola, @o9a,  'Kiss Anna',      '71234567890', 'VZTJRQ9L'),
+(@iskola, @o9a,  'Nagy Bence',     '71234567891', 'VZSJJXCD'),
+(@iskola, @o9a,  'Tóth Lili',      NULL,          'M7SS8LKV'),
+(@iskola, @o9a,  'Szabó Márk',     '71234567892', 'BJNPYZZP'),
+(@iskola, @o9b,  'Kovács Zsófia',  '71234567893', 'WWB4J76Y'),
+(@iskola, @o9b,  'Horváth Dániel', NULL,          'HHF2BW8Z'),
+(@iskola, @o9b,  'Varga Eszter',   '71234567894', '4JMS6ND4'),
+(@iskola, @o9b,  'Molnár Péter',   '71234567895', '5PEZV98R'),
+(@iskola, @o10a, 'Farkas Réka',    '71234567896', 'BQGS9SU4'),
+(@iskola, @o10a, 'Balogh Ádám',    NULL,          '88JM9P9L'),
+(@iskola, @o10a, 'Papp Nóra',      '71234567897', 'EZTQZFTL'),
+(@iskola, @o10a, 'Lakatos Bálint', '71234567898', 'HCQN77UD');
 
 -- 1. kérelem: piszkozat (még nincsenek kötelezettségek)
 INSERT INTO requests (school_year_id, type, title, description, amount, due_date, created_by)

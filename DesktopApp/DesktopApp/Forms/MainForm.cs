@@ -85,6 +85,10 @@ namespace DesktopApp
             {
                 oldal = new DiakokPage();
             }
+            else if (gomb == btnPenzugyek)
+            {
+                oldal = new PenzugyekPage();
+            }
             else
             {
                 oldal = new Label { Text = gomb.Text + " – hamarosan", Font = new Font("Segoe UI", 16) };
@@ -98,6 +102,15 @@ namespace DesktopApp
             pnlContent.Controls.Add(oldal);
 
             Kiemel(gomb);
+        }
+        public void PenztarbaDiakkal(int diakId)
+        {
+            Megnyit(btnPenztar);
+            PenztarPage penztar = pnlContent.Controls[0] as PenztarPage;
+            if (penztar != null)
+            {
+                penztar.DiakMegnyitasa(diakId);
+            }
         }
 
         private void Kiemel(Button gomb)

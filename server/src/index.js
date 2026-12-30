@@ -14,6 +14,7 @@ import requests from '../routes/requests.js';
 import obligations from '../routes/obligations.js';
 import products from '../routes/products.js';
 import cashdesk from '../routes/cashdesk.js';
+import dashboard from '../routes/dashboard.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -38,6 +39,7 @@ app.use(API + '/requests', requests);
 app.use(API + '/obligations', obligations);
 app.use(API + '/products', products);
 app.use(API + '/cashdesk', cashdesk);
+app.use(API + '/dashboard', dashboard);
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
