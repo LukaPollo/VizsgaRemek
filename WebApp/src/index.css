@@ -15,35 +15,21 @@
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--ink);
   --bs-body-font-family: Inter, system-ui, sans-serif;
-  --bs-body-line-height: 1.55;
   --bs-secondary-color: var(--mut);
   --bs-secondary-bg: var(--soft);
   --bs-tertiary-bg: var(--soft);
   --bs-border-color: var(--line);
-  --bs-border-color-translucent: var(--line);
-  --bs-emphasis-color: var(--ink);
   --bs-primary: var(--blue);
   --bs-primary-rgb: 61, 111, 224;
   --bs-link-color: var(--blued);
   --bs-link-hover-color: var(--blued);
-  --bs-border-radius-sm: 8px;
   --bs-border-radius: 10px;
   --bs-border-radius-lg: 12px;
   --bs-border-radius-xl: 16px;
-  --bs-border-radius-xxl: 18px;
-  --bs-box-shadow-lg: 0 24px 60px rgba(10, 30, 80, 0.35);
   --bs-success-bg-subtle: #dcf3e3;
   --bs-success-border-subtle: transparent;
   --bs-success-text-emphasis: #14532d;
   --bs-danger-text-emphasis: var(--red);
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
 }
 
 body {
@@ -72,95 +58,108 @@ summary {
   cursor: pointer;
 }
 
-.bg-soft {
-  background-color: var(--soft);
+.soft {
+  background: var(--soft);
 }
 
-.bg-card {
-  background-color: var(--card);
-}
-
-.text-blue {
+.blue {
   color: var(--blued);
 }
 
-.bg-blue-soft {
-  background-color: var(--bluebg);
+.bluebg {
+  background: var(--bluebg);
 }
 
-.font-inter {
-  font-family: Inter, system-ui, sans-serif;
-}
-
-.avatar {
+.av {
   width: 40px;
   height: 40px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.me {
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
 }
 
 .card {
-  --bs-card-bg: var(--card);
-  --bs-card-border-radius: var(--bs-border-radius-xl);
-  --bs-card-inner-border-radius: calc(var(--bs-border-radius-xl) - 1px);
-}
-
-.navbar {
-  --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--ink);
-  --bs-navbar-active-color: var(--blued);
-  --bs-navbar-toggler-border-color: var(--line);
-  --bs-navbar-toggler-focus-width: 0;
+  background: var(--card);
+  border-radius: 16px;
 }
 
 /* gombok */
 .btn {
-  --bs-btn-padding-x: 1.25rem;
-  --bs-btn-padding-y: 0.5rem;
-  --bs-btn-font-weight: 600;
-  --bs-btn-border-radius: 0.625rem;
-  --bs-btn-color: var(--ink);
-  --bs-btn-bg: var(--card);
-  --bs-btn-border-color: var(--line);
-  --bs-btn-hover-color: var(--ink);
-  --bs-btn-hover-bg: var(--card);
-  --bs-btn-hover-border-color: var(--line);
-  --bs-btn-active-color: var(--ink);
-  --bs-btn-active-bg: var(--soft);
-  --bs-btn-active-border-color: var(--line);
-  --bs-btn-disabled-color: var(--ink);
-  --bs-btn-disabled-bg: var(--card);
-  --bs-btn-disabled-border-color: var(--line);
-  --bs-btn-disabled-opacity: 0.6;
-  --bs-btn-focus-box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 8px;
   min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.btn:hover,
+.btn:active {
+  background: var(--soft);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.6;
 }
 
 .btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-active-color: #fff;
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-bg: var(--blue);
-  --bs-btn-border-color: var(--blue);
-  --bs-btn-hover-bg: #2c56b8;
-  --bs-btn-hover-border-color: #2c56b8;
-  --bs-btn-active-bg: #2c56b8;
-  --bs-btn-active-border-color: #2c56b8;
-  --bs-btn-disabled-bg: var(--blue);
-  --bs-btn-disabled-border-color: var(--blue);
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  background: #2c56b8;
+  border-color: #2c56b8;
+  color: #fff;
 }
 
 /* urlapok */
 .form-control,
 .form-select {
   min-height: 46px;
+  background-color: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--card);
+  color: var(--ink);
+  border-color: var(--blue);
+  box-shadow: none;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--soft);
+  color: var(--mut);
 }
 
 .form-select {
-  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237c879c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237c879c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 12px;
 }
 
 .form-check-input:checked {
@@ -178,15 +177,38 @@ summary {
 }
 
 .auth .container {
-  padding-block: clamp(36px, 5vw, 72px);
+  padding: 60px 12px;
 }
 
-.auth-lead {
-  font-size: 1.125rem;
+.sub {
+  font-size: 18px;
 }
 
-.auth-card {
+.box {
   max-width: 480px;
+}
+
+.step {
+  padding: 4px 12px;
+  border-radius: 50rem;
+  background: var(--soft);
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step.on {
+  background: var(--bluebg);
+  color: var(--blued);
+}
+
+.linkbtn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--blued);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .t-g {
@@ -209,29 +231,38 @@ summary {
   color: #b91c1c;
 }
 
-.icon-box {
+.ico {
   width: 48px;
   height: 48px;
   border-radius: 12px;
   background: var(--bluebg);
   color: var(--blued);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.page-placeholder {
+.ph {
   max-width: 900px;
-  margin-inline: auto;
-  padding: clamp(36px, 5vw, 72px) max(5vw, 16px);
+  margin: 0 auto;
+  padding: 60px 5vw;
 }
 
-.inner .page-placeholder {
+.inner .ph {
   max-width: 720px;
-  margin-inline: 0;
+  margin: 0;
   padding: 0;
 }
 
 .big404 {
-  font: 800 clamp(80px, 14vw, 160px) / 1 'Inter Tight', sans-serif;
+  font-size: 140px;
+  font-weight: 800;
+  line-height: 1;
   color: var(--bluebg);
+}
+
+@media (max-width: 600px) {
+  .big404 {
+    font-size: 90px;
+  }
 }

@@ -9,14 +9,16 @@ function clearStorage(storage) {
 }
 
 export function saveSession(data, remember = true) {
-  if (!data || typeof data.token !== 'string' || !data.token) {
+  if (!data || typeof data.token !== 'string' || !data.token)
+  {
     throw new Error('A belépési válasz nem tartalmaz érvényes tokent.')
   }
 
   clearSession()
 
   let storage = sessionStorage
-  if (remember) {
+  if (remember)
+  {
     storage = localStorage
   }
 
@@ -33,24 +35,26 @@ export function saveSession(data, remember = true) {
 
 export function getAccessToken() {
   let token = localStorage.getItem(TOKEN_KEY)
-  if (!token) {
+  if (!token)
+  {
     token = sessionStorage.getItem(TOKEN_KEY)
   }
-
-  if (!token || token === 'undefined' || token === 'null') {
+  if (!token || token === 'undefined' || token === 'null')
+  {
     return null
   }
-
   return token
 }
 
 // returns { user, institution, schoolYear }
 export function getUser() {
   let raw = localStorage.getItem(USER_KEY)
-  if (!raw) {
+  if (!raw)
+  {
     raw = sessionStorage.getItem(USER_KEY)
   }
-  if (!raw) {
+  if (!raw)
+  {
     return null
   }
 
@@ -67,7 +71,8 @@ export function clearSession() {
 }
 
 export function isLoggedIn() {
-  if (getAccessToken()) {
+  if (getAccessToken())
+  {
     return true
   }
   return false

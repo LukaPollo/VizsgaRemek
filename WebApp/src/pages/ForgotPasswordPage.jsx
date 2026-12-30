@@ -2,9 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiGet, apiPost } from '../api/api'
 
-function errorMessage(err) {
-  if (err.status === 429) return 'Túl sok próbálkozás, próbálja újra pár perc múlva.'
-  if (err.status) return err.message
+function getError(err) {
+  if (err.status === 429)
+  {
+    return 'Túl sok próbálkozás, próbálja újra pár perc múlva.'
+  }
+  if (err.status)
+  {
+    return err.message
+  }
   return 'Nem sikerült elérni a szervert. Próbálja újra később.'
 }
 
@@ -12,149 +18,157 @@ export default function ForgotPasswordPage() {
   const [step, setStep] = useState(1)
   const [done, setDone] = useState(false)
 
-  const [institutions, setInstitutions] = useState([])
-  const [institutionsLoading, setInstitutionsLoading] = useState(true)
-  const [institutionsError, setInstitutionsError] = useState('')
+  const [schools, setSchools] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [loadErr, setLoadErr] = useState('')
 
-  let savedCode = localStorage.getItem('op_last_institution')
-  if (!savedCode) {
-    savedCode = ''
+  let saved = localStorage.getItem('op_last_institution')
+  if (!saved)
+  {
+    saved = ''
   }
-  const [selectedCode, setSelectedCode] = useState(savedCode)
+  const [picked, setPicked] = useState(saved)
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [password, setPassword] = useState('')
-  const [passwordAgain, setPasswordAgain] = useState('')
+  const [again, setAgain] = useState('')
 
   const [error, setError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+  const [busy, setBusy] = useState(false)
 
-  function loadInstitutions() {
+  function loadSchools() {
     apiGet('/institutions')
       .then((data) => {
-        setInstitutions(data)
-        setInstitutionsLoading(false)
+        setSchools(data)
+        setLoading(false)
       })
       .catch(() => {
-        setInstitutionsError('Az iskolák betöltése nem sikerült.')
-        setInstitutionsLoading(false)
+        setLoadErr('Az iskolák betöltése nem sikerült.')
+        setLoading(false)
       })
   }
 
   useEffect(() => {
-    loadInstitutions()
+    loadSchools()
   }, [])
 
-  let institutionCode = ''
-  if (institutions.some((item) => item.code === selectedCode)) {
-    institutionCode = selectedCode
-  } 
-  else if (institutions.length > 0) {
-    institutionCode = institutions[0].code
+  let school = ''
+  if (schools.some((item) => item.code === picked))
+  {
+    school = picked
+  }
+  else if (schools.length > 0)
+  {
+    school = schools[0].code
   }
 
-  function retryInstitutions() {
-    setInstitutionsLoading(true)
-    setInstitutionsError('')
-    loadInstitutions()
+  function retry() {
+    setLoading(true)
+    setLoadErr('')
+    loadSchools()
   }
 
-  async function handleSendCode(e) {
+  async function handleSend(e) {
     e.preventDefault()
     setError('')
 
-    if (!institutionCode) {
-      if (institutionsLoading) {
+    if (!school)
+    {
+      if (loading)
+      {
         setError('Az iskolák még töltődnek.')
-      } 
-      else {
+      }
+      else
+      {
         setError('Válassz iskolát.')
       }
       return
     }
-    if (!email.trim()) {
+    if (!email.trim())
+    {
       setError('Add meg az e-mail címed.')
       return
     }
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()))
+    {
       setError('Adj meg egy érvényes e-mail címet.')
       return
     }
 
-    setSubmitting(true)
+    setBusy(true)
 
     try {
       await apiPost('/auth/forgot-password', {
-        institutionCode,
+        institutionCode: school,
         email: email.trim(),
       })
       setStep(2)
-    } 
-    catch (err) {
-      setError(errorMessage(err))
-    } 
-    finally {
-      setSubmitting(false)
+    } catch (err) {
+      setError(getError(err))
+    } finally {
+      setBusy(false)
     }
   }
 
-  async function handleResetPassword(e) {
+  async function handleReset(e) {
     e.preventDefault()
     setError('')
 
-    if (!/^\d{6}$/.test(code.trim())) {
+    if (!/^\d{6}$/.test(code.trim()))
+    {
       setError('A kód 6 számjegy.')
       return
     }
-    if (password.length < 8) {
+    if (password.length < 8)
+    {
       setError('A jelszó legalább 8 karakter legyen.')
       return
     }
-    if (password !== passwordAgain) {
+    if (password !== again)
+    {
       setError('A két jelszó nem egyezik.')
       return
     }
 
-    setSubmitting(true)
+    setBusy(true)
 
     try {
       await apiPost('/auth/reset-password', {
-        institutionCode,
+        institutionCode: school,
         email: email.trim(),
         code: code.trim(),
         password,
       })
       setDone(true)
-    } 
-    catch (err) {
-      setError(errorMessage(err))
-    } 
-    finally {
-      setSubmitting(false)
+    } catch (err) {
+      setError(getError(err))
+    } finally {
+      setBusy(false)
     }
   }
 
-  function backToEmail() {
+  function back() {
     setStep(1)
     setError('')
     setCode('')
     setPassword('')
-    setPasswordAgain('')
+    setAgain('')
   }
 
-  if (done) {
+  if (done)
+  {
     return (
-      <section className="auth bg-soft">
+      <section className="auth soft">
         <div className="container">
           <div className="row row-cols-1 row-cols-lg-2 g-4 g-lg-5 align-items-start">
             <div>
               <h1 className="fs-1">Elfelejtett jelszó</h1>
-              <p className="auth-lead text-body-secondary">
+              <p className="sub text-body-secondary">
                 Kódot küldünk az e-mail címedre, azzal adhatsz meg új jelszót.
               </p>
             </div>
 
-            <div className="card auth-card w-100 p-4">
+            <div className="card box w-100 p-4">
               <div className="alert alert-success rounded-3 mb-0" role="status">
                 <b>A jelszavad megváltozott.</b>
                 <br />
@@ -169,63 +183,68 @@ export default function ForgotPasswordPage() {
     )
   }
 
-  let selectOptions = null
-  if (institutionsLoading) {
-    selectOptions = <option value="">Iskolák betöltése…</option>
-  } 
-  else if (institutions.length === 0) {
-    selectOptions = <option value="">Nincs elérhető iskola</option>
+  let options = null
+  if (loading)
+  {
+    options = <option value="">Iskolák betöltése…</option>
+  }
+  else if (schools.length === 0)
+  {
+    options = <option value="">Nincs elérhető iskola</option>
   }
 
-  let institutionsErrorMessage = null
-  if (institutionsError) {
-    institutionsErrorMessage = (
+  let loadMsg = null
+  if (loadErr)
+  {
+    loadMsg = (
       <p className="text-danger-emphasis small mb-0" role="alert">
-        {institutionsError}{' '}
-        <button
-          type="button"
-          className="border-0 bg-transparent p-0 text-blue fw-semibold text-decoration-underline"
-          onClick={retryInstitutions}
-        >
+        {loadErr}{' '}
+        <button type="button" className="linkbtn" onClick={retry}>
           Újrapróbálom
         </button>
       </p>
     )
   }
 
-  let errorText = null
-  if (error) {
-    errorText = (
+  let errMsg = null
+  if (error)
+  {
+    errMsg = (
       <p className="text-danger-emphasis small mb-0" role="alert">
         {error}
       </p>
     )
   }
 
-  let stepOneClass = 'rounded-pill small fw-semibold px-3 py-1 bg-soft text-body-secondary'
-  if (step === 1) {
-    stepOneClass = 'rounded-pill small fw-semibold px-3 py-1 bg-blue-soft text-blue'
+  let c1 = 'step'
+  if (step === 1)
+  {
+    c1 = 'step on'
   }
 
-  let stepTwoClass = 'rounded-pill small fw-semibold px-3 py-1 bg-soft text-body-secondary'
-  if (step === 2) {
-    stepTwoClass = 'rounded-pill small fw-semibold px-3 py-1 bg-blue-soft text-blue'
+  let c2 = 'step'
+  if (step === 2)
+  {
+    c2 = 'step on'
   }
 
   let sendText = 'Kód küldése'
-  if (submitting) {
+  if (busy)
+  {
     sendText = 'Küldés…'
   }
 
-  let resetText = 'Jelszó módosítása'
-  if (submitting) {
-    resetText = 'Módosítás…'
+  let saveText = 'Jelszó módosítása'
+  if (busy)
+  {
+    saveText = 'Módosítás…'
   }
 
   let form = null
-  if (step === 1) {
+  if (step === 1)
+  {
     form = (
-      <form className="d-grid gap-3" onSubmit={handleSendCode} noValidate>
+      <form className="d-grid gap-3" onSubmit={handleSend} noValidate>
         <div>
           <label className="form-label small fw-semibold" htmlFor="forgot-institution">
             Iskola
@@ -233,12 +252,12 @@ export default function ForgotPasswordPage() {
           <select
             id="forgot-institution"
             className="form-select"
-            value={institutionCode}
-            onChange={(e) => setSelectedCode(e.target.value)}
-            disabled={institutionsLoading || institutions.length === 0}
+            value={school}
+            onChange={(e) => setPicked(e.target.value)}
+            disabled={loading || schools.length === 0}
           >
-            {selectOptions}
-            {institutions.map((item) => (
+            {options}
+            {schools.map((item) => (
               <option key={item.code} value={item.code}>
                 {item.name}
               </option>
@@ -246,7 +265,7 @@ export default function ForgotPasswordPage() {
           </select>
         </div>
 
-        {institutionsErrorMessage}
+        {loadMsg}
 
         <div>
           <label className="form-label small fw-semibold" htmlFor="forgot-email">
@@ -262,20 +281,18 @@ export default function ForgotPasswordPage() {
           />
         </div>
 
-        {errorText}
+        {errMsg}
 
-        <button
-          className="btn btn-primary w-100"
-          type="submit"
-          disabled={submitting || !institutionCode}
-        >
+        <button className="btn btn-primary w-100" type="submit" disabled={busy || !school}>
           {sendText}
         </button>
       </form>
     )
-  } else {
+  }
+  else
+  {
     form = (
-      <form className="d-grid gap-3" onSubmit={handleResetPassword} noValidate>
+      <form className="d-grid gap-3" onSubmit={handleReset} noValidate>
         <p className="text-body-secondary mb-0">
           Ha a cím létezik, 6 jegyű kódot küldtünk rá. 15 percig érvényes.
         </p>
@@ -319,23 +336,19 @@ export default function ForgotPasswordPage() {
             className="form-control"
             type="password"
             autoComplete="new-password"
-            value={passwordAgain}
-            onChange={(e) => setPasswordAgain(e.target.value)}
+            value={again}
+            onChange={(e) => setAgain(e.target.value)}
           />
         </div>
 
-        {errorText}
+        {errMsg}
 
-        <button className="btn btn-primary w-100" type="submit" disabled={submitting}>
-          {resetText}
+        <button className="btn btn-primary w-100" type="submit" disabled={busy}>
+          {saveText}
         </button>
 
         <div>
-          <button
-            type="button"
-            className="border-0 bg-transparent p-0 text-blue fw-semibold text-decoration-underline"
-            onClick={backToEmail}
-          >
+          <button type="button" className="linkbtn" onClick={back}>
             Vissza az e-mail megadásához
           </button>
         </div>
@@ -344,20 +357,20 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <section className="auth bg-soft">
+    <section className="auth soft">
       <div className="container">
         <div className="row row-cols-1 row-cols-lg-2 g-4 g-lg-5 align-items-start">
           <div>
             <h1 className="fs-1">Elfelejtett jelszó</h1>
-            <p className="auth-lead text-body-secondary">
+            <p className="sub text-body-secondary">
               Kódot küldünk az e-mail címedre, azzal adhatsz meg új jelszót.
             </p>
           </div>
 
-          <div className="card auth-card w-100 p-4">
+          <div className="card box w-100 p-4">
             <div className="d-flex flex-wrap gap-2 mb-3">
-              <span className={stepOneClass}>1. E-mail</span>
-              <span className={stepTwoClass}>2. Kód és új jelszó</span>
+              <span className={c1}>1. E-mail</span>
+              <span className={c2}>2. Kód és új jelszó</span>
             </div>
 
             {form}

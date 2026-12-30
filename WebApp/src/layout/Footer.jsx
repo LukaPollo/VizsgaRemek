@@ -38,7 +38,7 @@ export default function Footer() {
             <a href="mailto:info@oktatasipenzugykezelo.hu">info@oktatasipenzugykezelo.hu</a>
           </div>
           <div className="col-12">
-            <small className="footer-note d-block border-top pt-3">
+            <small className="fnote d-block border-top pt-3">
               Vizsgaremek · Podiashvili Luka, Molnár Patrik · 2026
             </small>
           </div>

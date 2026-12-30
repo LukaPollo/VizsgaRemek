@@ -8,7 +8,7 @@ export default function HomePage() {
           <div className="row align-items-center g-4">
             <div className="col-lg-6">
               <h1 className="display-4 fw-bold lh-1">Az iskolai pénzgyűjtés, végre egy helyen</h1>
-              <p className="hero-text mt-3">
+              <p className="htxt mt-3">
                 Gólyatábor, iskolapóló, szekrénykulcs-kaució: a pénzügyes kiadja a kérelmet, az
                 osztályfőnök látja, ki fizetett, a diák pedig a telefonján követi a tartozását és
                 átveszi a tárgyát. Excel-táblák és kézi összesítés nélkül.
@@ -28,13 +28,13 @@ export default function HomePage() {
                 className="flow bg-white text-dark rounded-5 p-4 shadow-lg"
                 aria-label="Példa: egy kérelem útja"
               >
-                <h3 className="h6 font-inter text-secondary fw-semibold mb-3">
+                <h3 className="h6 text-secondary fw-semibold mb-3">
                   Gólyatábor 2027 · 9.A · 25 000 Ft / fő
                 </h3>
 
                 <div className="row align-items-center g-2 py-2 py-lg-3 border-top">
                   <div className="col-auto">
-                    <span className="avatar rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0">
+                    <span className="av">
                       KA
                     </span>
                   </div>
@@ -51,7 +51,7 @@ export default function HomePage() {
 
                 <div className="row align-items-center g-2 py-2 py-lg-3 border-top">
                   <div className="col-auto">
-                    <span className="avatar rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0">
+                    <span className="av">
                       NB
                     </span>
                   </div>
@@ -66,7 +66,7 @@ export default function HomePage() {
 
                 <div className="row align-items-center g-2 py-2 py-lg-3 border-top">
                   <div className="col-auto">
-                    <span className="avatar rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0">
+                    <span className="av">
                       SM
                     </span>
                   </div>
@@ -83,7 +83,7 @@ export default function HomePage() {
 
                 <div className="row align-items-center g-2 py-2 py-lg-3 border-top">
                   <div className="col-auto">
-                    <span className="avatar rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0">
+                    <span className="av">
                       TL
                     </span>
                   </div>
@@ -117,20 +117,6 @@ export default function HomePage() {
 
           <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
             <article className="card h-100 p-4 gap-3">
-              <span className="icon-box">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <rect x="6" y="2" width="12" height="20" rx="3" />
-                  <path d="M11 18h2" />
-                </svg>
-              </span>
               <h3 className="fs-4 mb-0">Diákoknak</h3>
               <p className="text-body-secondary mb-0">
                 Telefonos alkalmazás, telepítés áruház nélkül.
@@ -147,20 +133,6 @@ export default function HomePage() {
             </article>
 
             <article className="card h-100 p-4 gap-3">
-              <span className="icon-box">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="M3 9l9-5 9 5-9 5-9-5z" />
-                  <path d="M7 11v5c3 2 7 2 10 0v-5" />
-                </svg>
-              </span>
               <h3 className="fs-4 mb-0">Tanároknak</h3>
               <p className="text-body-secondary mb-0">
                 Webes felület az osztályfőnököknek, telefonról is.
@@ -177,20 +149,6 @@ export default function HomePage() {
             </article>
 
             <article className="card h-100 p-4 gap-3">
-              <span className="icon-box">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="4" width="18" height="13" rx="2" />
-                  <path d="M8 21h8M12 17v4" />
-                </svg>
-              </span>
               <h3 className="fs-4 mb-0">Iskoláknak</h3>
               <p className="text-body-secondary mb-0">
                 Windowsos program a pénzügyesnek és a rendszergazdának.
@@ -209,7 +167,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band bg-soft" id="hogyan">
+      <section className="band soft" id="hogyan">
         <div className="container">
           <div className="row">
             <div className="col-lg-10 col-xl-8">
@@ -265,7 +223,7 @@ export default function HomePage() {
             <div className="card h-100 p-4">
               <h3 className="fs-5 mb-1">Fizetési</h3>
               <p className="text-body-secondary mb-3">Mindenki ugyanannyit fizet.</p>
-              <div className="bg-soft rounded-2 p-3 small">
+              <div className="soft rounded-2 p-3 small">
                 Gólyatábor 2027 · 25 000 Ft / fő
               </div>
             </div>
@@ -274,7 +232,7 @@ export default function HomePage() {
               <p className="text-body-secondary mb-3">
                 A diák választja ki, mit és hány darabot kér.
               </p>
-              <div className="bg-soft rounded-2 p-3 small">
+              <div className="soft rounded-2 p-3 small">
                 Iskolapóló XS–6XL · 4 500 Ft, nyakkendő 2 500 Ft
               </div>
             </div>
@@ -283,13 +241,13 @@ export default function HomePage() {
               <p className="text-body-secondary mb-3">
                 Kaució egy tárgyért, amit vissza kell hozni.
               </p>
-              <div className="bg-soft rounded-2 p-3 small">Szekrénykulcs · 3 000 Ft kaució</div>
+              <div className="soft rounded-2 p-3 small">Szekrénykulcs · 3 000 Ft kaució</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band bg-soft">
+      <section className="band soft">
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-10 col-xl-8">

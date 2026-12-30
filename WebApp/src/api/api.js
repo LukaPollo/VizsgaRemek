@@ -11,7 +11,8 @@ async function request(path, options = {}) {
     'Content-Type': 'application/json',
     ...options.headers
   }
-  if (token) {
+  if (token)
+  {
     headers.Authorization = `Bearer ${token}`
   }
 
@@ -23,12 +24,17 @@ async function request(path, options = {}) {
   const data = await res.json().catch(() => null)
 
   //error handling
-  if (!res.ok) {
+  if (!res.ok)
+  {
     let message = 'Hiba történt a kérés során.'
-    if (data && data.error) {
-      if (typeof data.error === 'string') {
+    if (data && data.error)
+    {
+      if (typeof data.error === 'string')
+      {
         message = data.error
-      } else if (data.error.message) {
+      }
+      else if (data.error.message)
+      {
         message = data.error.message
       }
     }

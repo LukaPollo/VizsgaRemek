@@ -12,21 +12,18 @@ export default function Header() {
   let menuIcon = 'bi bi-list'
   let navClass = 'collapse navbar-collapse'
 
-  if (open) {
+  if (open)
+  {
     menuLabel = 'Menü bezárása'
     menuIcon = 'bi bi-x-lg'
     navClass = 'collapse navbar-collapse show'
   }
 
   return (
-    <header className="top sticky-top border-bottom">
+    <header className="top sticky-top">
       <div className="container">
         <nav className="navbar navbar-expand-lg px-0" aria-label="Fő menü">
-          <Link
-            className="logo d-flex align-items-center gap-2 me-auto p-0 fw-bold text-reset text-decoration-none"
-            to="/"
-            onClick={closeMenu}
-          >
+          <Link className="logo" to="/" onClick={closeMenu}>
             <i>OP</i>
             <span>
               Oktatási Pénzügykezelő
@@ -36,7 +33,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="navbar-toggler bg-card p-2 fs-4"
+            className="navbar-toggler p-2 fs-4"
             aria-label={menuLabel}
             aria-expanded={open}
             aria-controls="public-nav"
@@ -46,26 +43,22 @@ export default function Header() {
           </button>
 
           <div id="public-nav" className={navClass}>
-            <div className="navbar-nav ms-lg-auto align-items-lg-center gap-1 py-2 py-lg-0">
-              <NavLink className="nav-link rounded-1" to="/" end onClick={closeMenu}>
+            <div className="navbar-nav">
+              <NavLink className="nav-link" to="/" end onClick={closeMenu}>
                 Főoldal
               </NavLink>
-              <NavLink className="nav-link rounded-1" to="/diak" onClick={closeMenu}>
+              <NavLink className="nav-link" to="/diak" onClick={closeMenu}>
                 Diákoknak
               </NavLink>
-              <NavLink className="nav-link rounded-1" to="/tanar" end onClick={closeMenu}>
+              <NavLink className="nav-link" to="/tanar" end onClick={closeMenu}>
                 Tanároknak
               </NavLink>
-              <NavLink className="nav-link rounded-1" to="/admin" onClick={closeMenu}>
+              <NavLink className="nav-link" to="/admin" onClick={closeMenu}>
                 Iskoláknak
               </NavLink>
             </div>
 
-            <Link
-              className="btn btn-primary align-self-start align-self-lg-center ms-lg-3 mt-2 mt-lg-0"
-              to="/tanar/belepes"
-              onClick={closeMenu}
-            >
+            <Link className="btn btn-primary login" to="/tanar/belepes" onClick={closeMenu}>
               Tanári belépés
             </Link>
           </div>
