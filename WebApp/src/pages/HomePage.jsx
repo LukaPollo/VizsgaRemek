@@ -115,53 +115,59 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            <article className="card h-100 p-4 gap-3">
-              <h3 className="fs-4 mb-0">Diákoknak</h3>
-              <p className="text-body-secondary mb-0">
-                Telefonos alkalmazás, telepítés áruház nélkül.
-              </p>
-              <ul className="mb-0 ps-4">
-                <li>mennyit kell fizetni, és meddig</li>
-                <li>rendelés (póló, jegyzet, kulcs)</li>
-                <li>a tárgyak átvételének aláírása</li>
-              </ul>
-              <Link className="btn btn-primary mt-auto align-self-start" to="/diak">
-                Diák oldal
-              </Link>
-            </article>
+          <div className="row g-5">
+            <div className="col-12 col-md-6 col-xl-4">
+              <article className="card h-100 p-4 gap-3">
+                <h3 className="fs-4 mb-0">Diákoknak</h3>
+                <p className="text-body-secondary mb-0">
+                  Telefonos alkalmazás, telepítés áruház nélkül.
+                </p>
+                <ul className="mb-0 ps-4">
+                  <li>mennyit kell fizetni, és meddig</li>
+                  <li>rendelés (póló, jegyzet, kulcs)</li>
+                  <li>a tárgyak átvételének aláírása</li>
+                </ul>
+                <Link className="btn btn-primary mt-auto align-self-start" to="/diak">
+                  Diák oldal
+                </Link>
+              </article>
+            </div>
 
-            <article className="card h-100 p-4 gap-3">
-              <h3 className="fs-4 mb-0">Tanároknak</h3>
-              <p className="text-body-secondary mb-0">
-                Webes felület az osztályfőnököknek, telefonról is.
-              </p>
-              <ul className="mb-0 ps-4">
-                <li>ki fizetett az osztályból</li>
-                <li>készpénz átvétele a diákoktól</li>
-                <li>tárgyak kiosztása</li>
-                <li>visszafizetések követése</li>
-              </ul>
-              <Link className="btn btn-primary mt-auto align-self-start" to="/tanar">
-                Tanár oldal
-              </Link>
-            </article>
+            <div className="col-12 col-md-6 col-xl-4">
+              <article className="card h-100 p-4 gap-3">
+                <h3 className="fs-4 mb-0">Tanároknak</h3>
+                <p className="text-body-secondary mb-0">
+                  Webes felület az osztályfőnököknek, telefonról is.
+                </p>
+                <ul className="mb-0 ps-4">
+                  <li>ki fizetett az osztályból</li>
+                  <li>készpénz átvétele a diákoktól</li>
+                  <li>tárgyak kiosztása</li>
+                  <li>visszafizetések követése</li>
+                </ul>
+                <Link className="btn btn-primary mt-auto align-self-start" to="/tanar">
+                  Tanár oldal
+                </Link>
+              </article>
+            </div>
 
-            <article className="card h-100 p-4 gap-3">
-              <h3 className="fs-4 mb-0">Iskoláknak</h3>
-              <p className="text-body-secondary mb-0">
-                Windowsos program a pénzügyesnek és a rendszergazdának.
-              </p>
-              <ul className="mb-0 ps-4">
-                <li>diákok, osztályok, tanévváltás</li>
-                <li>kérelmek kiadása és követése</li>
-                <li>pénztár, bizonylat</li>
-                <li>tárgykatalógus, rendelések</li>
-              </ul>
-              <Link className="btn btn-primary mt-auto align-self-start" to="/admin">
-                Letöltés és regisztráció
-              </Link>
-            </article>
+            <div className="col-12 col-md-6 col-xl-4">
+              <article className="card h-100 p-4 gap-3">
+                <h3 className="fs-4 mb-0">Iskoláknak</h3>
+                <p className="text-body-secondary mb-0">
+                  Windowsos program a pénzügyesnek és a rendszergazdának.
+                </p>
+                <ul className="mb-0 ps-4">
+                  <li>diákok, osztályok, tanévváltás</li>
+                  <li>kérelmek kiadása és követése</li>
+                  <li>pénztár, bizonylat</li>
+                  <li>tárgykatalógus, rendelések</li>
+                </ul>
+                <Link className="btn btn-primary mt-auto align-self-start" to="/admin">
+                  Letöltés és regisztráció
+                </Link>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -218,29 +224,35 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            <div className="card h-100 p-4">
-              <h3 className="fs-5 mb-1">Fizetési</h3>
-              <p className="text-body-secondary mb-3">Mindenki ugyanannyit fizet.</p>
-              <div className="soft rounded-2 p-3 small">
-                Gólyatábor 2027 · 25 000 Ft / fő
+          <div className="row g-5">
+            <div className="col-12 col-md-6 col-xl-4">
+              <div className="card h-100 p-4">
+                <h3 className="fs-5 mb-1">Fizetési</h3>
+                <p className="text-body-secondary mb-3">Mindenki ugyanannyit fizet.</p>
+                <div className="soft rounded-2 p-3 small">
+                  Gólyatábor 2027 · 25 000 Ft / fő
+                </div>
               </div>
             </div>
-            <div className="card h-100 p-4">
-              <h3 className="fs-5 mb-1">Rendelési</h3>
-              <p className="text-body-secondary mb-3">
-                A diák választja ki, mit és hány darabot kér.
-              </p>
-              <div className="soft rounded-2 p-3 small">
-                Iskolapóló XS–6XL · 4 500 Ft, nyakkendő 2 500 Ft
+            <div className="col-12 col-md-6 col-xl-4">
+              <div className="card h-100 p-4">
+                <h3 className="fs-5 mb-1">Rendelési</h3>
+                <p className="text-body-secondary mb-3">
+                  A diák választja ki, mit és hány darabot kér.
+                </p>
+                <div className="soft rounded-2 p-3 small">
+                  Iskolapóló XS–6XL · 4 500 Ft, nyakkendő 2 500 Ft
+                </div>
               </div>
             </div>
-            <div className="card h-100 p-4">
-              <h3 className="fs-5 mb-1">Kauciós</h3>
-              <p className="text-body-secondary mb-3">
-                Kaució egy tárgyért, amit vissza kell hozni.
-              </p>
-              <div className="soft rounded-2 p-3 small">Szekrénykulcs · 3 000 Ft kaució</div>
+            <div className="col-12 col-md-6 col-xl-4">
+              <div className="card h-100 p-4">
+                <h3 className="fs-5 mb-1">Kauciós</h3>
+                <p className="text-body-secondary mb-3">
+                  Kaució egy tárgyért, amit vissza kell hozni.
+                </p>
+                <div className="soft rounded-2 p-3 small">Szekrénykulcs · 3 000 Ft kaució</div>
+              </div>
             </div>
           </div>
         </div>
