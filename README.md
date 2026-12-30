@@ -11,73 +11,67 @@
 * 🔴 `Testing / Bug`
 * ⚪ `Docs / Assets`
 
-
 ## Fejlesztők
 
 - **Luka Podiashvili** – web alkalmazás (frontend, backend) és PWA mobilalkalmazás (frontend, backend)
 - **Molnár Patrik** – desktop alkalmazás (frontend, backend) és PWA mobilalkalmazás (frontend, backend)
 
-A három kliens egy közös szervert és egy közös adatbázist használ, ezért a backend jelentős része, valamint a mobil PWA fejlesztése is közös munka a két fejlesztő között.
+A három kliens ugyanazt a szervert és adatbázist használja, ezért a backend nagy részét és a mobil PWA-t is közösen csináljuk.
 
-## A projekt
+## Mi ez és miért készül
 
-### Miért készül
+Az iskolákban a pénzgyűjtés (gólyatábor, pólók, osztálykirándulás, osztálypénz) általában Excel-táblákban és kézi összesítésben történik. Ebből az lesz, hogy senki nem látja pontosan, ki fizetett, mi jár kinek, és kinél van épp a pénz. Az osztályfőnök, a pénzügyes és a diákok külön-külön vezetik ugyanazt az adatot.
 
-Az iskolai pénzgyűjtés (gólyatábor, pólók, osztálykirándulás, osztálypénz) jellemzően osztályonkénti Excel-táblákban és kézi összesítésben zajlik. Nincs egységes rálátás arra, ki fizetett, kinél van még pénz, és mi jár kinek – az osztályfőnök, a gazdasági ügyintéző és a diákok sosem látják ugyanazt az adatot ugyanabban a pillanatban.
+Az OP ezt akarja egy helyre tenni. Egy kérelem a kiadástól a befizetésig, illetve a tárgy átvételéig végig követhető, és mindhárom felület ugyanazt az adatot mutatja. A cél, hogy ne kelljen kézzel egyeztetni a táblákat.
 
-### Célja
+## Felépítés
 
-Az OP egy olyan iskolai pénzügy- és tárgykezelő rendszer, amely a diákoktól beszedett pénzt és a számukra kiosztott tárgyakat egyetlen, valós időben frissülő adatbázisban tartja, három felületen keresztül. A cél, hogy egy kérelem (fizetés, rendelés vagy kaució) a kiadásától a bizonylatig, illetve a tárgy átvételéig és aláírásáig végig, kézi egyeztetés nélkül követhető legyen.
+Van egy központi szerver, és három kliens beszél vele:
 
-## Architektúra
+- **Desktop (C#, Windows)** – a pénzügyes és a rendszergazda programja
+- **Web (böngésző)** – az osztályfőnökök felülete
+- **PWA (telefon)** – a diákok felülete
 
-Egy központi szerver és három kliens épül rá, mindegyik ugyanazt az adatot éri el HTTPS-en (REST) és WebSocketen keresztül:
-
-- **Desktop (C#, Windows)** – a gazdasági ügyintéző és a rendszergazda munkahelye
-- **Web (böngésző, mobilbarát)** – az osztályfőnökök felülete
-- **PWA (telefonos app)** – a diákok (és opcionálisan a szülők) felülete
-
-Mivel a szerver az internetről is elérhető, minden kérést jogosultság szerint szűr: az osztályfőnök csak a saját osztálya, a diák csak a saját adatait kapja meg.
+Minden kliens a REST API-n keresztül éri el az adatot, közvetlen adatbázis-kapcsolat nincs egyikben sem. A szerver minden kérésnél ellenőrzi a bejelentkezett felhasználót és a jogosultságát. Az osztályfőnök csak a saját osztályát éri el, a diák csak a saját adatait.
 
 ## Technológiák
 
-**Szerver**
-Node.js, Express, TypeScript, Prisma, Zod, Socket.IO – típusos adatséma, amelyből az API-leírás generálható, és valós idejű eseménykezelés. MySQL – több kliens egyidejű írásához és tranzakciókhoz.
+### Szerver és adatbázis
 
-**Web (osztályfőnök)**
-Vue 3 / React + Vite, TypeScript, Tailwind CSS – gyors, mobilbarát felület, amely PWA-ként is telepíthető.
+Node.js + Express 5, MySQL (`mysql2`), Railway-en hosztolva. A táblák és jelenleg tesztadatok SQL fájlokban vannak a `Database` mappában. Hitelesítés JWT tokennel, jelszó hash-elés `bcryptjs`-szel, kérés-limitálás `express-rate-limit`-tel, CORS és `dotenv`. Az e-maileket (jelszó-visszaállítás, iskolaregisztráció) a Resend API-n keresztül küldi a `mailer.js`.
 
-**Desktop (pénzügyes, admin)**
-C# (.NET Framework), WinForms + Guna.UI2, SocketIOClient, QuestPDF, ClosedXML – modern megjelenés kész vezérlőkkel, egyszerű bizonylat- (PDF) és Excel-export.
+### WebApp (osztályfőnök)
 
-**PWA (diák)**
-Vue 3 / React + Vite, Service Worker, Web Push – egy kódbázis telefonra és gépre is, telepíthető és offline is használható.
+React 19 + Vite 8, Bootstrap 5.3 és Bootstrap Icons, React Router. A saját stílusok sima CSS-ben vannak, világos és sötét témával. Jelenleg a főoldal, a tanári belépés, az elfelejtett jelszó és a tanári felület váza működik, a többi oldal még placeholder. Részletek a `WebApp/README.md`-ben.
 
-**Közös**
-OpenAPI 3.1, Docker Compose, GitHub Actions – egy szerződés mindhárom kliensnek, egy paranccsal induló szerver, automatikus build és teszt.
+### DesktopApp (pénzügyes, admin)
 
-## Adatbázis és API
+C# WinForms, .NET Framework 4.8, Newtonsoft.Json. A program `HttpClient`-tel hívja a szerver API-ját, és a Windows beépített PDF nyomtatójával készít bizonylatokat. Itt kezelik a diákokat, osztályokat, kérelmeket, a pénztárat és a tanévváltást.
 
-A MySQL adatbázist Railway-n hosztoljuk: a szerver innen érhető el felhőből, így sem a fejlesztés, sem a vizsgai bemutató nem függ egy helyi gép futásától.
+### MobileApp (diák)
 
-A szerver egyetlen verziózott REST API-t ad ki (`/api/v1`), ezt hívja mindhárom kliens – nincs külön adatbázis-kapcsolat egyik oldalon sem. A hitelesítés JWT tokennel történik, a listázó végpontok közös szűrő- és lapozási paramétereket (osztály, kérelem, fizetési mód, állapot) fogadnak, a pénzt vagy tárgyat mozgató műveletek pedig Idempotency-Key fejléccel védettek, hogy egy hálózati hiba utáni ismételt kérés ne hozzon létre duplikációt. A valós idejű frissítést a REST mellett egy WebSocket-csatorna adja: a szerver szerepkör szerinti szobákba küldi az eseményeket, így a desktop, a web és a PWA néhány másodpercen belül ugyanazt az állapotot látja.
+PWA, egyelőre még készül. A WebApp-pal azonos stackre épül: React 19 + Vite 8, React Router, Bootstrap 5.3 + Bootstrap Icons, sima JavaScript. A PWA részt a `vite-plugin-pwa` adja (manifest, service worker, offline app shell, telepíthetőség). Az API-t ugyanúgy `fetch`-csel és JWT tokennel éri el, a QR-kódot `react-qr-code` rajzolja ki. Web Push és aláírás később, ha kell.
+
+### API
+
+A szerver a `/api/v1` alatt ad REST végpontokat (auth, institutions, registrations, students, teachers, classes, school-years, requests, obligations, products, cashdesk, dashboard, health). A válaszok JSON-ben jönnek, a védett végpontok Bearer tokenes JWT-t várnak.
 
 ## Felületek és szerepkörök
 
-| Felület | Kinek | Fő feladat |
+| Felület | Kinek | Mit csinál |
 |---|---|---|
-| Desktop | Pénzügyes, rendszergazda | Kérelmek kiadása, befizetések és bizonylatok, statisztika, adminisztráció |
-| Web | Osztályfőnök | Beszedés rögzítése, leadás, kiosztás, emlékeztetés, osztálystatisztika |
-| PWA | Diák (és szülő) | Mit kell fizetnie vagy rendelnie, befizetései, átvétel aláírása |
+| Desktop | Pénzügyes, rendszergazda | Kérelmek kiadása, befizetések és bizonylatok, készpénz leadás/zárás, diákok és osztályok, tanévváltás |
+| Web | Osztályfőnök | Beszedés rögzítése, leadás, tárgyak kiosztása, osztálystatisztika |
+| PWA | Diák | Mit kell fizetnie vagy rendelnie, befizetései, átvétel aláírása |
 
-## A kérelem – a rendszer központi fogalma
+## A kérelem
 
-Minden, amit a diáktól pénzben vagy válaszban várunk, egy kérelem, amelynek három típusa van:
+Minden, amiért a diáktól pénzt vagy választ várunk, egy kérelem. Három típusa van:
 
 | Típus | Példa | Mit csinál a diák |
 |---|---|---|
-| Fizetési | Gólyatábor, osztálypénz | Fizet; ha szükséges, előbb jelentkezik |
-| Rendelési | Póló, nyakkendő | Kiválasztja a tárgyat és méretet, fizet, aláírja az átvételt |
-| Kauciós | Szekrénykulcs, laptop | Kauciót fizet, aláír, tanév végén visszaadja |
+| Fizetési | Gólyatábor, osztálypénz | Fizet |
+| Rendelési | Póló, nyakkendő | Kiválasztja a tárgyat és a méretet, fizet, aláírja az átvételt |
+| Kauciós | Szekrénykulcs, laptop | Kauciót fizet, aláír, tanév végén visszaadja a tárgyat |
 
-<sub>README verzió: 1.0</sub>
+<sub>README verzió: 1.2</sub>
